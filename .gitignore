@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+/tmp/
+_dl/
+*.console.log
+.DS_Store
+DRAFT_NOTES.md

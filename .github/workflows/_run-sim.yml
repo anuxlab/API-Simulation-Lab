@@ -1,0 +1,78 @@
+# Reusable workflow: runs a list of simulator experiments as a parallel matrix,
+# uploads raw outputs as artifacts, then a single serialized job commits them back to the repo.
+name: _reusable-run-sim
+on:
+  workflow_call:
+    inputs:
+      experiments: {type: string, required: true, description: "JSON array of experiment IDs"}
+      tag:         {type: string, required: true}
+      scale:       {type: string, default: "standard"}
+      seeds:       {type: string, default: ""}
+      commit:      {type: boolean, default: true}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      stamp: ${{ steps.s.outputs.stamp }}
+    steps:
+      - id: s
+        run: echo "stamp=$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        exp: ${{ fromJSON(inputs.experiments) }}
+    env:
+      PYTHONPATH: src
+      RUN_DIR: results/runs/${{ needs.prepare.outputs.stamp }}_${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Run ${{ matrix.exp }}
+        run: |
+          SEEDS_ARG=""; [ -n "${{ inputs.seeds }}" ] && SEEDS_ARG="--seeds ${{ inputs.seeds }}"
+          python -m apisim run "${{ matrix.exp }}" --scale "${{ inputs.scale }}" $SEEDS_ARG --out "$RUN_DIR" 2>&1 | tee "run_${{ matrix.exp }}.console.log"
+          cp "run_${{ matrix.exp }}.console.log" "$RUN_DIR/${{ matrix.exp }}/console.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.exp }}
+          path: ${{ env.RUN_DIR }}/${{ matrix.exp }}
+          retention-days: 30
+
+  publish:
+    needs: [prepare, run]
+    if: ${{ always() && inputs.commit && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency: {group: publish-results, cancel-in-progress: false}   # serialise commits across workflows
+    permissions: {contents: write}
+    env:
+      PYTHONPATH: src
+      DEST: results/runs/${{ needs.prepare.outputs.stamp }}_${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "results-*", path: _dl}
+      - name: Assemble, index, commit
+        run: |
+          mkdir -p "$DEST"
+          for d in _dl/results-*; do e="${d#_dl/results-}"; mkdir -p "$DEST/$e"; cp -r "$d"/. "$DEST/$e/"; done
+          python -m apisim report
+          { echo "## ${{ inputs.tag }} · ${{ needs.prepare.outputs.stamp }}"; cat results/INDEX.md; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results README.md
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "results(${{ inputs.tag }}): ${{ needs.prepare.outputs.stamp }} [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((RANDOM % 10 + 5))
+          done

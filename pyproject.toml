@@ -1,0 +1,9 @@
+[project]
+name = "api-chaos-lab"
+version = "0.1.0"
+description = "Zero-dependency discrete-event simulator + hybrid test-bench for API overload, resilience, security-abuse and agentic/data-pipeline scenarios"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+[tool.setuptools.packages.find]
+where = ["src"]
