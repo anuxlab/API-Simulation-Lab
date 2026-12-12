@@ -1,0 +1,27 @@
+{
+  "experiment": "E04",
+  "title": "Variable-rate traffic: ramp, sine wave, triangle",
+  "level": 1,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "ramp_up",
+      "p": "ramp"
+    },
+    {
+      "name": "sine",
+      "p": "sine"
+    },
+    {
+      "name": "triangle",
+      "p": "tri"
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "31163fb14936",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Latency tracks instantaneous load with hysteresis: the queue built while \u03c1>1 drains only after load falls below capacity.",
+  "expected": "Ramp and triangle profiles produce a queue peak that lags the load peak; a sine wave with mean utilisation 70% still breaks the SLO for a sizeable share of requests because each crest (>500 rps) leaves a backlog that drains slowly (hysteresis)."
+}

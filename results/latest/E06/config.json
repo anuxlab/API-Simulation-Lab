@@ -1,0 +1,47 @@
+{
+  "experiment": "E06",
+  "title": "Service-time distributions at identical mean",
+  "level": 1,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "const",
+      "d": {
+        "type": "const"
+      }
+    },
+    {
+      "name": "uniform",
+      "d": {
+        "type": "uniform"
+      }
+    },
+    {
+      "name": "exp",
+      "d": {
+        "type": "exp"
+      }
+    },
+    {
+      "name": "lognormal_cv2",
+      "d": {
+        "type": "lognormal",
+        "cv": 2.0
+      }
+    },
+    {
+      "name": "pareto_a1.8",
+      "d": {
+        "type": "pareto",
+        "alpha": 1.8
+      }
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "31163fb14936",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Same mean service time and utilisation, different variability: p99 latency is dominated by the service-time tail (Pollaczek\u2013Khinchine).",
+  "expected": "p99: const < uniform < exp < lognormal(cv=2) < pareto(\u03b1=1.8) at \u03c1=0.8."
+}

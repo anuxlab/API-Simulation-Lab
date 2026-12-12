@@ -1,0 +1,26 @@
+2026-12-12 03:55:14,229 START X01 | Open-loop vs closed-loop load generation under overload | scale=full seeds=10 sha=31163fb14936
+2026-12-12 03:55:16,396 variant=open_750rps seed=1 wall=2.17s p99_ms=79.3k good_pct=0.4 max_queue=60.2k
+2026-12-12 03:55:18,692 variant=open_750rps seed=2 wall=2.30s p99_ms=79.3k good_pct=0.4 max_queue=60.1k
+2026-12-12 03:55:20,962 variant=open_750rps seed=3 wall=2.27s p99_ms=79.3k good_pct=0.5 max_queue=60.2k
+2026-12-12 03:55:23,300 variant=open_750rps seed=4 wall=2.34s p99_ms=79.3k good_pct=0.3 max_queue=59.8k
+2026-12-12 03:55:25,627 variant=open_750rps seed=5 wall=2.33s p99_ms=79.3k good_pct=0.4 max_queue=60.0k
+2026-12-12 03:55:27,958 variant=open_750rps seed=6 wall=2.33s p99_ms=79.3k good_pct=0.4 max_queue=60.3k
+2026-12-12 03:55:30,265 variant=open_750rps seed=7 wall=2.31s p99_ms=79.3k good_pct=0.4 max_queue=59.9k
+2026-12-12 03:55:32,558 variant=open_750rps seed=8 wall=2.29s p99_ms=77.7k good_pct=0.4 max_queue=59.3k
+2026-12-12 03:55:34,874 variant=open_750rps seed=9 wall=2.32s p99_ms=77.7k good_pct=0.4 max_queue=59.3k
+2026-12-12 03:55:37,199 variant=open_750rps seed=10 wall=2.33s p99_ms=79.3k good_pct=0.4 max_queue=59.9k
+2026-12-12 03:55:38,835 variant=closed_750users_think1s seed=1 wall=1.64s p99_ms=657.7 good_pct=47.3 max_queue=420.0
+2026-12-12 03:55:40,435 variant=closed_750users_think1s seed=2 wall=1.60s p99_ms=657.7 good_pct=47.4 max_queue=435.0
+2026-12-12 03:55:42,063 variant=closed_750users_think1s seed=3 wall=1.63s p99_ms=644.8 good_pct=57.2 max_queue=418.0
+2026-12-12 03:55:43,660 variant=closed_750users_think1s seed=4 wall=1.60s p99_ms=644.8 good_pct=48.4 max_queue=465.0
+2026-12-12 03:55:45,268 variant=closed_750users_think1s seed=5 wall=1.61s p99_ms=632.1 good_pct=51.7 max_queue=405.0
+2026-12-12 03:55:46,850 variant=closed_750users_think1s seed=6 wall=1.58s p99_ms=657.7 good_pct=50.1 max_queue=451.0
+2026-12-12 03:55:48,466 variant=closed_750users_think1s seed=7 wall=1.62s p99_ms=657.7 good_pct=54.0 max_queue=406.0
+2026-12-12 03:55:50,139 variant=closed_750users_think1s seed=8 wall=1.67s p99_ms=644.8 good_pct=56.8 max_queue=453.0
+2026-12-12 03:55:51,767 variant=closed_750users_think1s seed=9 wall=1.63s p99_ms=657.7 good_pct=50.3 max_queue=437.0
+2026-12-12 03:55:53,646 variant=closed_750users_think1s seed=10 wall=1.88s p99_ms=644.8 good_pct=51.9 max_queue=420.0
+2026-12-12 03:55:53,646 VERDICT PASS open-loop p99 ≫ closed-loop p99 
+2026-12-12 03:55:53,646 VERDICT PASS closed-loop queue bounded by #users 
+2026-12-12 03:55:53,665 DONE X01 in 39.4s -> results/runs/20261212-035506_fundamentals/X01
+
+== 1 experiments | checks passed 2 | failed 0
