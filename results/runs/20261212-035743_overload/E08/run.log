@@ -1,0 +1,35 @@
+2026-12-12 03:57:49,090 INFO START E08 | Gradual overload (ramp 50 → 1,000 rps): find the knee, observe goodput collapse | scale=full seeds=10 sha=7da9aa075acf
+2026-12-12 03:57:50,953 INFO variant=unbounded seed=1 wall=1.86s knee_rps=491.4 good_rps=142.7 rejected_pct=0.0
+2026-12-12 03:57:53,100 INFO variant=unbounded seed=2 wall=2.15s knee_rps=485.4 good_rps=145.6 rejected_pct=0.0
+2026-12-12 03:57:55,217 INFO variant=unbounded seed=3 wall=2.12s knee_rps=487.4 good_rps=146.2 rejected_pct=0.0
+2026-12-12 03:57:57,401 INFO variant=unbounded seed=4 wall=2.18s knee_rps=525.0 good_rps=152.3 rejected_pct=0.0
+2026-12-12 03:57:59,482 INFO variant=unbounded seed=5 wall=2.08s knee_rps=513.1 good_rps=153.4 rejected_pct=0.0
+2026-12-12 03:58:01,635 INFO variant=unbounded seed=6 wall=2.15s knee_rps=515.1 good_rps=148.8 rejected_pct=0.0
+2026-12-12 03:58:03,777 INFO variant=unbounded seed=7 wall=2.14s knee_rps=491.4 good_rps=151.0 rejected_pct=0.0
+2026-12-12 03:58:05,938 INFO variant=unbounded seed=8 wall=2.16s knee_rps=509.2 good_rps=148.9 rejected_pct=0.0
+2026-12-12 03:58:08,088 INFO variant=unbounded seed=9 wall=2.15s knee_rps=515.1 good_rps=147.5 rejected_pct=0.0
+2026-12-12 03:58:10,243 INFO variant=unbounded seed=10 wall=2.16s knee_rps=515.1 good_rps=147.3 rejected_pct=0.0
+2026-12-12 03:58:11,862 INFO variant=bounded_q100 seed=1 wall=1.62s knee_rps=491.4 good_rps=392.2 rejected_pct=25.0
+2026-12-12 03:58:13,475 INFO variant=bounded_q100 seed=2 wall=1.61s knee_rps=485.4 good_rps=393.6 rejected_pct=24.8
+2026-12-12 03:58:15,122 INFO variant=bounded_q100 seed=3 wall=1.65s knee_rps=487.4 good_rps=393.7 rejected_pct=25.1
+2026-12-12 03:58:16,790 INFO variant=bounded_q100 seed=4 wall=1.67s knee_rps=525.0 good_rps=392.6 rejected_pct=24.9
+2026-12-12 03:58:18,444 INFO variant=bounded_q100 seed=5 wall=1.65s knee_rps=513.1 good_rps=392.7 rejected_pct=24.9
+2026-12-12 03:58:20,087 INFO variant=bounded_q100 seed=6 wall=1.64s knee_rps=515.1 good_rps=392.7 rejected_pct=25.0
+2026-12-12 03:58:21,744 INFO variant=bounded_q100 seed=7 wall=1.66s knee_rps=491.4 good_rps=392.4 rejected_pct=25.1
+2026-12-12 03:58:23,372 INFO variant=bounded_q100 seed=8 wall=1.63s knee_rps=509.2 good_rps=393.8 rejected_pct=24.7
+2026-12-12 03:58:24,994 INFO variant=bounded_q100 seed=9 wall=1.62s knee_rps=515.1 good_rps=393.4 rejected_pct=24.8
+2026-12-12 03:58:26,633 INFO variant=bounded_q100 seed=10 wall=1.64s knee_rps=515.1 good_rps=394.3 rejected_pct=24.8
+2026-12-12 03:58:28,646 INFO variant=shed_wait_200ms seed=1 wall=2.01s knee_rps=491.4 good_rps=392.2 rejected_pct=0.0
+2026-12-12 03:58:30,414 INFO variant=shed_wait_200ms seed=2 wall=1.77s knee_rps=485.4 good_rps=393.6 rejected_pct=0.0
+2026-12-12 03:58:32,275 INFO variant=shed_wait_200ms seed=3 wall=1.86s knee_rps=487.4 good_rps=393.7 rejected_pct=0.0
+2026-12-12 03:58:34,071 INFO variant=shed_wait_200ms seed=4 wall=1.80s knee_rps=525.0 good_rps=392.6 rejected_pct=0.0
+2026-12-12 03:58:35,812 INFO variant=shed_wait_200ms seed=5 wall=1.74s knee_rps=513.1 good_rps=392.7 rejected_pct=0.0
+2026-12-12 03:58:37,491 INFO variant=shed_wait_200ms seed=6 wall=1.68s knee_rps=515.1 good_rps=392.7 rejected_pct=0.0
+2026-12-12 03:58:39,168 INFO variant=shed_wait_200ms seed=7 wall=1.68s knee_rps=491.4 good_rps=392.4 rejected_pct=0.0
+2026-12-12 03:58:40,863 INFO variant=shed_wait_200ms seed=8 wall=1.69s knee_rps=509.2 good_rps=393.8 rejected_pct=0.0
+2026-12-12 03:58:42,542 INFO variant=shed_wait_200ms seed=9 wall=1.68s knee_rps=515.1 good_rps=393.4 rejected_pct=0.0
+2026-12-12 03:58:44,208 INFO variant=shed_wait_200ms seed=10 wall=1.67s knee_rps=517.1 good_rps=394.3 rejected_pct=0.0
+2026-12-12 03:58:44,208 INFO VERDICT PASS knee within 350–650 rps 505
+2026-12-12 03:58:44,208 INFO VERDICT PASS bounded keeps goodput ≥ 70% of capacity in the final third 500 rps
+2026-12-12 03:58:44,208 INFO VERDICT PASS unbounded goodput collapses in the final third (<150 rps) 0 rps
+2026-12-12 03:58:44,238 INFO DONE E08 in 55.1s -> results/runs/20261212-035743_overload/E08

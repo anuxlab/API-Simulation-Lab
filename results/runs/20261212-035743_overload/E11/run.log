@@ -1,0 +1,44 @@
+2026-12-12 03:57:48,880 INFO START E11 | Admission control: 429 rate limiting vs 503 load-shedding vs priority-aware shedding | scale=full seeds=10 sha=7da9aa075acf
+2026-12-12 03:57:50,919 INFO variant=accept_all seed=1 wall=2.04s good_pct=0.4 critical_ok_pct=0.7 rejected_pct=0.0
+2026-12-12 03:57:53,205 INFO variant=accept_all seed=2 wall=2.29s good_pct=0.4 critical_ok_pct=0.8 rejected_pct=0.0
+2026-12-12 03:57:55,533 INFO variant=accept_all seed=3 wall=2.33s good_pct=0.5 critical_ok_pct=0.8 rejected_pct=0.0
+2026-12-12 03:57:57,842 INFO variant=accept_all seed=4 wall=2.31s good_pct=0.3 critical_ok_pct=0.7 rejected_pct=0.0
+2026-12-12 03:58:00,164 INFO variant=accept_all seed=5 wall=2.32s good_pct=0.4 critical_ok_pct=1.0 rejected_pct=0.0
+2026-12-12 03:58:02,516 INFO variant=accept_all seed=6 wall=2.35s good_pct=0.4 critical_ok_pct=0.7 rejected_pct=0.0
+2026-12-12 03:58:04,926 INFO variant=accept_all seed=7 wall=2.41s good_pct=0.4 critical_ok_pct=0.9 rejected_pct=0.0
+2026-12-12 03:58:07,282 INFO variant=accept_all seed=8 wall=2.36s good_pct=0.4 critical_ok_pct=0.7 rejected_pct=0.0
+2026-12-12 03:58:09,682 INFO variant=accept_all seed=9 wall=2.40s good_pct=0.4 critical_ok_pct=0.9 rejected_pct=0.0
+2026-12-12 03:58:12,062 INFO variant=accept_all seed=10 wall=2.38s good_pct=0.4 critical_ok_pct=0.9 rejected_pct=0.0
+2026-12-12 03:58:13,962 INFO variant=token_bucket_450rps_429 seed=1 wall=1.90s good_pct=60.0 critical_ok_pct=60.6 rejected_pct=40.0
+2026-12-12 03:58:16,091 INFO variant=token_bucket_450rps_429 seed=2 wall=2.13s good_pct=60.0 critical_ok_pct=60.1 rejected_pct=39.9
+2026-12-12 03:58:18,012 INFO variant=token_bucket_450rps_429 seed=3 wall=1.92s good_pct=59.8 critical_ok_pct=60.2 rejected_pct=40.2
+2026-12-12 03:58:19,936 INFO variant=token_bucket_450rps_429 seed=4 wall=1.92s good_pct=60.1 critical_ok_pct=60.4 rejected_pct=39.9
+2026-12-12 03:58:21,865 INFO variant=token_bucket_450rps_429 seed=5 wall=1.93s good_pct=60.0 critical_ok_pct=60.3 rejected_pct=40.0
+2026-12-12 03:58:23,798 INFO variant=token_bucket_450rps_429 seed=6 wall=1.93s good_pct=60.0 critical_ok_pct=59.8 rejected_pct=40.0
+2026-12-12 03:58:25,732 INFO variant=token_bucket_450rps_429 seed=7 wall=1.93s good_pct=59.9 critical_ok_pct=59.9 rejected_pct=40.1
+2026-12-12 03:58:27,659 INFO variant=token_bucket_450rps_429 seed=8 wall=1.93s good_pct=60.0 critical_ok_pct=60.7 rejected_pct=40.0
+2026-12-12 03:58:29,597 INFO variant=token_bucket_450rps_429 seed=9 wall=1.94s good_pct=60.1 critical_ok_pct=59.6 rejected_pct=39.9
+2026-12-12 03:58:31,513 INFO variant=token_bucket_450rps_429 seed=10 wall=1.92s good_pct=59.9 critical_ok_pct=59.9 rejected_pct=40.1
+2026-12-12 03:58:33,439 INFO variant=queue_len_shed_503 seed=1 wall=1.93s good_pct=66.5 critical_ok_pct=66.3 rejected_pct=33.4
+2026-12-12 03:58:35,377 INFO variant=queue_len_shed_503 seed=2 wall=1.94s good_pct=66.6 critical_ok_pct=66.5 rejected_pct=33.4
+2026-12-12 03:58:37,356 INFO variant=queue_len_shed_503 seed=3 wall=1.98s good_pct=66.7 critical_ok_pct=66.6 rejected_pct=33.3
+2026-12-12 03:58:39,300 INFO variant=queue_len_shed_503 seed=4 wall=1.94s good_pct=66.7 critical_ok_pct=66.3 rejected_pct=33.3
+2026-12-12 03:58:41,243 INFO variant=queue_len_shed_503 seed=5 wall=1.94s good_pct=66.7 critical_ok_pct=66.6 rejected_pct=33.3
+2026-12-12 03:58:43,185 INFO variant=queue_len_shed_503 seed=6 wall=1.94s good_pct=66.5 critical_ok_pct=66.5 rejected_pct=33.5
+2026-12-12 03:58:45,141 INFO variant=queue_len_shed_503 seed=7 wall=1.96s good_pct=66.8 critical_ok_pct=67.1 rejected_pct=33.2
+2026-12-12 03:58:47,095 INFO variant=queue_len_shed_503 seed=8 wall=1.95s good_pct=67.0 critical_ok_pct=66.8 rejected_pct=32.9
+2026-12-12 03:58:49,053 INFO variant=queue_len_shed_503 seed=9 wall=1.96s good_pct=67.0 critical_ok_pct=66.9 rejected_pct=32.9
+2026-12-12 03:58:50,999 INFO variant=queue_len_shed_503 seed=10 wall=1.95s good_pct=66.8 critical_ok_pct=66.8 rejected_pct=33.2
+2026-12-12 03:58:52,928 INFO variant=priority_shed seed=1 wall=1.93s good_pct=66.5 critical_ok_pct=99.9 rejected_pct=33.4
+2026-12-12 03:58:54,931 INFO variant=priority_shed seed=2 wall=2.00s good_pct=66.6 critical_ok_pct=100.0 rejected_pct=33.4
+2026-12-12 03:58:56,882 INFO variant=priority_shed seed=3 wall=1.95s good_pct=66.7 critical_ok_pct=100.0 rejected_pct=33.3
+2026-12-12 03:58:58,806 INFO variant=priority_shed seed=4 wall=1.92s good_pct=66.7 critical_ok_pct=99.9 rejected_pct=33.3
+2026-12-12 03:59:00,751 INFO variant=priority_shed seed=5 wall=1.94s good_pct=66.7 critical_ok_pct=100.0 rejected_pct=33.3
+2026-12-12 03:59:02,758 INFO variant=priority_shed seed=6 wall=2.01s good_pct=66.5 critical_ok_pct=99.9 rejected_pct=33.5
+2026-12-12 03:59:04,717 INFO variant=priority_shed seed=7 wall=1.96s good_pct=66.8 critical_ok_pct=100.0 rejected_pct=33.2
+2026-12-12 03:59:06,673 INFO variant=priority_shed seed=8 wall=1.96s good_pct=67.0 critical_ok_pct=99.9 rejected_pct=32.9
+2026-12-12 03:59:08,612 INFO variant=priority_shed seed=9 wall=1.94s good_pct=67.0 critical_ok_pct=100.0 rejected_pct=32.9
+2026-12-12 03:59:10,563 INFO variant=priority_shed seed=10 wall=1.95s good_pct=66.8 critical_ok_pct=99.9 rejected_pct=33.2
+2026-12-12 03:59:10,564 INFO VERDICT PASS any admission control beats accept-all on goodput 
+2026-12-12 03:59:10,564 INFO VERDICT PASS priority shedding best for critical 100% vs 67%
+2026-12-12 03:59:10,588 INFO DONE E11 in 81.7s -> results/runs/20261212-035743_overload/E11

@@ -1,0 +1,35 @@
+{
+  "experiment": "E07",
+  "title": "Sudden traffic spike (100 \u2192 3,000 rps for 6 s) \u2014 queue policy comparison",
+  "level": 2,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "unbounded",
+      "qcap": null,
+      "de": false
+    },
+    {
+      "name": "bounded_q200",
+      "qcap": 200,
+      "de": false
+    },
+    {
+      "name": "bounded_q200_drop_expired",
+      "qcap": 200,
+      "de": true
+    },
+    {
+      "name": "unbounded_drop_expired",
+      "qcap": null,
+      "de": true
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "7da9aa075acf",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Without bounds, a short spike leaves a backlog of zombie work (requests whose clients already timed out) that extends the outage long after the spike; bounding the queue and dropping expired work shortens recovery.",
+  "expected": "unbounded recovery \u226b bounded; drop-expired recovers fastest; token-bucket gateway keeps goodput highest during the spike."
+}
