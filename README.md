@@ -148,6 +148,9 @@ Each run commits `report.md`, `summary.json/csv`, `raw_per_seed.csv`, gzipped ti
 | A03 | L8 | Agent tool fan-out (20 parallel tool calls, heavy-tailed + 5% failing): wait-all vs quorum vs hedging | ✅ 4/4 | full / 10 | `20261213-023943_agentic` | [report](results/latest/A03/report.md) |
 | A04 | L8 | Streaming/ETL pipeline: poison messages (in-place retry vs re-queue vs DLQ), sink slowdown, elastic consumers | ✅ 6/6 | full / 10 | `20261213-023943_agentic` | [report](results/latest/A04/report.md) |
 | A05 | L8 | Bulk data fetching under an API quota: page size × parallelism × retry discipline | ✅ 5/5 | full / 10 | `20261213-023943_agentic` | [report](results/latest/A05/report.md) |
+| B-100k | L9 | Scale benchmark: 100,000 logical requests (M/M/c, ρ=0.8) | ✅ 2/2 | bench / 1 | `20261213-024719_scale-benchmark` | [report](results/latest/B-100k/report.md) |
+| B-10M | L9 | Scale benchmark: 10,000,000 logical requests (M/M/c, ρ=0.8) | ✅ 2/2 | bench / 1 | `20261213-024719_scale-benchmark` | [report](results/latest/B-10M/report.md) |
+| B-1M | L9 | Scale benchmark: 1,000,000 logical requests (M/M/c, ρ=0.8) | ✅ 2/2 | bench / 1 | `20261213-024719_scale-benchmark` | [report](results/latest/B-1M/report.md) |
 | E01 | L1 | Sequential requests (closed loop, 1 client) | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E01/report.md) |
 | E02 | L1 | Concurrent burst: 1,000 requests arrive at t=0 | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E02/report.md) |
 | E03 | L1 | Fixed-rate traffic sweep vs capacity (ρ = 0.2 … 1.2) | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E03/report.md) |

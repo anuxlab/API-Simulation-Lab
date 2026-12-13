@@ -1,0 +1,89 @@
+{
+  "experiment": "B-100k",
+  "title": "Scale benchmark: 100,000 logical requests (M/M/c, \u03c1=0.8)",
+  "level": 9,
+  "scale": "bench",
+  "seeds": 1,
+  "git_sha": "c423705ded1a",
+  "wall_s": 0.94,
+  "verdicts": [
+    {
+      "check": "mean latency within 3% of Erlang-C theory at this scale",
+      "pass": true,
+      "detail": "1.51%"
+    },
+    {
+      "check": "all offered requests accounted for (completed \u2265 99.9%)",
+      "pass": true,
+      "detail": "100085.0/100090"
+    }
+  ],
+  "aggregate": {
+    "bench": {
+      "requests_offered": {
+        "mean": 100090,
+        "ci95": 0
+      },
+      "requests_completed": {
+        "mean": 100085,
+        "ci95": 0
+      },
+      "sim_seconds": {
+        "mean": 250.0,
+        "ci95": 0
+      },
+      "wall_s": {
+        "mean": 0.94,
+        "ci95": 0
+      },
+      "events": {
+        "mean": 200425,
+        "ci95": 0
+      },
+      "events_per_s": {
+        "mean": 214295,
+        "ci95": 0
+      },
+      "requests_per_wall_s": {
+        "mean": 107011,
+        "ci95": 0
+      },
+      "speedup_vs_realtime": {
+        "mean": 267.3,
+        "ci95": 0
+      },
+      "peak_rss_mb": {
+        "mean": 17.0,
+        "ci95": 0
+      },
+      "rho": {
+        "mean": 0.8,
+        "ci95": 0
+      },
+      "mean_ms_sim": {
+        "mean": 24.46,
+        "ci95": 0
+      },
+      "mean_ms_theory": {
+        "mean": 24.09,
+        "ci95": 0
+      },
+      "mean_err_pct": {
+        "mean": 1.51,
+        "ci95": 0
+      },
+      "p50_ms": {
+        "mean": 18.62,
+        "ci95": 0
+      },
+      "p99_ms": {
+        "mean": 100.23,
+        "ci95": 0
+      },
+      "p999_ms": {
+        "mean": 146.02,
+        "ci95": 0
+      }
+    }
+  }
+}
