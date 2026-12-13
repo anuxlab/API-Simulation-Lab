@@ -1,0 +1,159 @@
+{
+  "experiment": "E34",
+  "title": "Digital-twin validation: calibrated simulator vs a real mock API under real load (k6 / Locust / stdlib generator)",
+  "level": 6,
+  "scale": "standard",
+  "seeds": 5,
+  "variants": [
+    {
+      "name": "rps_20",
+      "pt": {
+        "rps": 20,
+        "ok_rps": 20.55,
+        "err_pct": 0.0,
+        "mean_ms": 21.5682849382383,
+        "p50_ms": 15.422925663170162,
+        "p95_ms": 63.655649325966124,
+        "p99_ms": 84.13363398240747
+      },
+      "cfg": {
+        "workers": 8,
+        "service_ms": 20.0,
+        "max_queue": 64
+      },
+      "overhead_ms": 1.5682849382382997
+    },
+    {
+      "name": "rps_100",
+      "pt": {
+        "rps": 100,
+        "ok_rps": 99.4,
+        "err_pct": 0.0,
+        "mean_ms": 20.924084374604202,
+        "p50_ms": 14.147568843831948,
+        "p95_ms": 62.102980199803426,
+        "p99_ms": 94.29031195829651
+      },
+      "cfg": {
+        "workers": 8,
+        "service_ms": 20.0,
+        "max_queue": 64
+      },
+      "overhead_ms": 1.5682849382382997
+    },
+    {
+      "name": "rps_200",
+      "pt": {
+        "rps": 200,
+        "ok_rps": 199.3,
+        "err_pct": 0.0,
+        "mean_ms": 20.852391891860336,
+        "p50_ms": 15.034197103773295,
+        "p95_ms": 60.46025196420146,
+        "p99_ms": 92.42799574013816
+      },
+      "cfg": {
+        "workers": 8,
+        "service_ms": 20.0,
+        "max_queue": 64
+      },
+      "overhead_ms": 1.5682849382382997
+    },
+    {
+      "name": "rps_300",
+      "pt": {
+        "rps": 300,
+        "ok_rps": 298.8,
+        "err_pct": 0.0,
+        "mean_ms": 22.583521143405328,
+        "p50_ms": 16.47625838207034,
+        "p95_ms": 63.62504708133088,
+        "p99_ms": 91.31182996300424
+      },
+      "cfg": {
+        "workers": 8,
+        "service_ms": 20.0,
+        "max_queue": 64
+      },
+      "overhead_ms": 1.5682849382382997
+    },
+    {
+      "name": "rps_360",
+      "pt": {
+        "rps": 360,
+        "ok_rps": 357.6,
+        "err_pct": 0.0,
+        "mean_ms": 32.8870887771732,
+        "p50_ms": 27.17094964728517,
+        "p95_ms": 81.96346458157677,
+        "p99_ms": 113.61142546121528
+      },
+      "cfg": {
+        "workers": 8,
+        "service_ms": 20.0,
+        "max_queue": 64
+      },
+      "overhead_ms": 1.5682849382382997
+    },
+    {
+      "name": "rps_400",
+      "pt": {
+        "rps": 400,
+        "ok_rps": 395.8,
+        "err_pct": 0.839283477389452,
+        "mean_ms": 97.00880703873311,
+        "p50_ms": 95.44173074527862,
+        "p95_ms": 179.12449916836692,
+        "p99_ms": 220.14550630498775
+      },
+      "cfg": {
+        "workers": 8,
+        "service_ms": 20.0,
+        "max_queue": 64
+      },
+      "overhead_ms": 1.5682849382382997
+    },
+    {
+      "name": "rps_460",
+      "pt": {
+        "rps": 460,
+        "ok_rps": 403.9,
+        "err_pct": 12.147906470908099,
+        "mean_ms": 158.11109956919285,
+        "p50_ms": 158.19223733706167,
+        "p95_ms": 224.7081971046896,
+        "p99_ms": 271.67904831404144
+      },
+      "cfg": {
+        "workers": 8,
+        "service_ms": 20.0,
+        "max_queue": 64
+      },
+      "overhead_ms": 1.5682849382382997
+    },
+    {
+      "name": "rps_600",
+      "pt": {
+        "rps": 600,
+        "ok_rps": 404.4,
+        "err_pct": 32.46492985971944,
+        "mean_ms": 172.67671403787514,
+        "p50_ms": 171.77161608742608,
+        "p95_ms": 228.61459369613613,
+        "p99_ms": 281.3085646276079
+      },
+      "cfg": {
+        "workers": 8,
+        "service_ms": 20.0,
+        "max_queue": 64
+      },
+      "overhead_ms": 1.5682849382382997
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "4d64777d6c4e",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "A queueing model with calibrated service time, worker count and queue bound predicts the latency/throughput curve of a real service within engineering tolerance \u2014 until the real system's unmodelled effects (GIL, scheduler, network) dominate.",
+  "expected": "Throughput within ~12% everywhere; p50 within ~35% below 85% utilisation; larger errors near saturation are expected and are themselves a result."
+}

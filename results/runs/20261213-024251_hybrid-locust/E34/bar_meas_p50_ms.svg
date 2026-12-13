@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="760" height="320" fill="#fff"/>
+<text x="64" y="20" font-size="14" font-weight="bold" fill="#222">E34 · meas_p50_ms (mean ± 95% CI)</text>
+<line x1="64" y1="250.0" x2="740" y2="250.0" stroke="#e5e5e5"/>
+<text x="58" y="254.0" text-anchor="end" fill="#555">0</text>
+<line x1="64" y1="207.2" x2="740" y2="207.2" stroke="#e5e5e5"/>
+<text x="58" y="211.2" text-anchor="end" fill="#555">25</text>
+<line x1="64" y1="164.4" x2="740" y2="164.4" stroke="#e5e5e5"/>
+<text x="58" y="168.4" text-anchor="end" fill="#555">50</text>
+<line x1="64" y1="121.6" x2="740" y2="121.6" stroke="#e5e5e5"/>
+<text x="58" y="125.6" text-anchor="end" fill="#555">75</text>
+<line x1="64" y1="78.8" x2="740" y2="78.8" stroke="#e5e5e5"/>
+<text x="58" y="82.8" text-anchor="end" fill="#555">100</text>
+<line x1="64" y1="36.0" x2="740" y2="36.0" stroke="#e5e5e5"/>
+<text x="58" y="40.0" text-anchor="end" fill="#555">125</text>
+<rect x="76.7" y="219.2" width="59.1" height="30.8" fill="#0072B2"/>
+<text x="106.2" y="215.2" text-anchor="middle" fill="#222" font-size="10">18</text>
+<text transform="rotate(-25 106.2 264)" x="106.2" y="264" text-anchor="end" fill="#333">rps_20</text>
+<rect x="161.2" y="162.7" width="59.1" height="87.3" fill="#D55E00"/>
+<text x="190.8" y="158.7" text-anchor="middle" fill="#222" font-size="10">51</text>
+<text transform="rotate(-25 190.8 264)" x="190.8" y="264" text-anchor="end" fill="#333">rps_100</text>
+<rect x="245.7" y="178.1" width="59.1" height="71.9" fill="#009E73"/>
+<text x="275.2" y="174.1" text-anchor="middle" fill="#222" font-size="10">42</text>
+<text transform="rotate(-25 275.2 264)" x="275.2" y="264" text-anchor="end" fill="#333">rps_200</text>
+<rect x="330.2" y="164.4" width="59.1" height="85.6" fill="#CC79A7"/>
+<text x="359.8" y="160.4" text-anchor="middle" fill="#222" font-size="10">50</text>
+<text transform="rotate(-25 359.8 264)" x="359.8" y="264" text-anchor="end" fill="#333">rps_300</text>
+<rect x="414.7" y="147.3" width="59.1" height="102.7" fill="#E69F00"/>
+<text x="444.2" y="143.3" text-anchor="middle" fill="#222" font-size="10">60</text>
+<text transform="rotate(-25 444.2 264)" x="444.2" y="264" text-anchor="end" fill="#333">rps_360</text>
+<rect x="499.2" y="133.6" width="59.1" height="116.4" fill="#56B4E9"/>
+<text x="528.8" y="129.6" text-anchor="middle" fill="#222" font-size="10">68</text>
+<text transform="rotate(-25 528.8 264)" x="528.8" y="264" text-anchor="end" fill="#333">rps_400</text>
+<rect x="583.7" y="116.5" width="59.1" height="133.5" fill="#000000"/>
+<text x="613.2" y="112.5" text-anchor="middle" fill="#222" font-size="10">78</text>
+<text transform="rotate(-25 613.2 264)" x="613.2" y="264" text-anchor="end" fill="#333">rps_460</text>
+<rect x="668.2" y="61.7" width="59.1" height="188.3" fill="#999999"/>
+<text x="697.8" y="57.7" text-anchor="middle" fill="#222" font-size="10">110</text>
+<text transform="rotate(-25 697.8 264)" x="697.8" y="264" text-anchor="end" fill="#333">rps_600</text>
+<line x1="64" y1="250" x2="740" y2="250" stroke="#333"/>
+<text transform="rotate(-90 14 143.0)" x="14" y="143.0" text-anchor="middle" fill="#333">meas_p50_ms</text>
+</svg>
