@@ -15,7 +15,7 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "31163fb14936",
+  "git_sha": "8d416ba9809f",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "hypothesis": "A closed-loop generator self-throttles (coordinated omission) and hides overload; an open-loop generator keeps arriving and exposes it.",

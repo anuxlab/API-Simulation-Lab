@@ -1,6 +1,6 @@
 # E04 — Variable-rate traffic: ramp, sine wave, triangle
 
-`level 1` · scale `full` · seeds `10` · commit `31163fb14936` · simulator v0.1.0
+`level 1` · scale `full` · seeds `10` · commit `8d416ba9809f` · simulator v0.1.0
 
 ## Hypothesis
 
@@ -36,4 +36,4 @@ Ramp and triangle profiles produce a queue peak that lags the load peak; a sine 
 
 ## Files
 
-`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`
+`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`

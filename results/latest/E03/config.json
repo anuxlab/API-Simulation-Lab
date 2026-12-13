@@ -35,7 +35,7 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "31163fb14936",
+  "git_sha": "8d416ba9809f",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "hypothesis": "Mean latency follows the M/M/c curve: flat at low utilisation, hockey-stick near \u03c1\u21921, unbounded for \u03c1>1.",

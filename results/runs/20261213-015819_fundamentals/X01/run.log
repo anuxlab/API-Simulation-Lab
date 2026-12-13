@@ -1,0 +1,25 @@
+2026-12-13 01:58:26,396 INFO START X01 | Open-loop vs closed-loop load generation under overload | scale=full seeds=10 sha=8d416ba9809f
+2026-12-13 01:58:28,261 INFO variant=open_750rps seed=1 wall=1.86s p99_ms=79.3k good_pct=0.4 max_queue=60.2k
+2026-12-13 01:58:30,170 INFO variant=open_750rps seed=2 wall=1.91s p99_ms=79.3k good_pct=0.4 max_queue=60.1k
+2026-12-13 01:58:32,079 INFO variant=open_750rps seed=3 wall=1.91s p99_ms=79.3k good_pct=0.5 max_queue=60.2k
+2026-12-13 01:58:34,014 INFO variant=open_750rps seed=4 wall=1.93s p99_ms=79.3k good_pct=0.3 max_queue=59.8k
+2026-12-13 01:58:35,922 INFO variant=open_750rps seed=5 wall=1.91s p99_ms=79.3k good_pct=0.4 max_queue=60.0k
+2026-12-13 01:58:37,795 INFO variant=open_750rps seed=6 wall=1.87s p99_ms=79.3k good_pct=0.4 max_queue=60.3k
+2026-12-13 01:58:39,688 INFO variant=open_750rps seed=7 wall=1.89s p99_ms=79.3k good_pct=0.4 max_queue=59.9k
+2026-12-13 01:58:41,565 INFO variant=open_750rps seed=8 wall=1.88s p99_ms=77.7k good_pct=0.4 max_queue=59.3k
+2026-12-13 01:58:43,533 INFO variant=open_750rps seed=9 wall=1.97s p99_ms=77.7k good_pct=0.4 max_queue=59.3k
+2026-12-13 01:58:45,425 INFO variant=open_750rps seed=10 wall=1.89s p99_ms=79.3k good_pct=0.4 max_queue=59.9k
+2026-12-13 01:58:46,778 INFO variant=closed_750users_think1s seed=1 wall=1.35s p99_ms=657.7 good_pct=47.3 max_queue=420.0
+2026-12-13 01:58:48,135 INFO variant=closed_750users_think1s seed=2 wall=1.36s p99_ms=657.7 good_pct=47.4 max_queue=435.0
+2026-12-13 01:58:49,533 INFO variant=closed_750users_think1s seed=3 wall=1.40s p99_ms=644.8 good_pct=57.2 max_queue=418.0
+2026-12-13 01:58:50,906 INFO variant=closed_750users_think1s seed=4 wall=1.37s p99_ms=644.8 good_pct=48.4 max_queue=465.0
+2026-12-13 01:58:52,272 INFO variant=closed_750users_think1s seed=5 wall=1.37s p99_ms=632.1 good_pct=51.7 max_queue=405.0
+2026-12-13 01:58:53,637 INFO variant=closed_750users_think1s seed=6 wall=1.37s p99_ms=657.7 good_pct=50.1 max_queue=451.0
+2026-12-13 01:58:54,995 INFO variant=closed_750users_think1s seed=7 wall=1.36s p99_ms=657.7 good_pct=54.0 max_queue=406.0
+2026-12-13 01:58:56,428 INFO variant=closed_750users_think1s seed=8 wall=1.43s p99_ms=644.8 good_pct=56.8 max_queue=453.0
+2026-12-13 01:58:57,947 INFO variant=closed_750users_think1s seed=9 wall=1.52s p99_ms=657.7 good_pct=50.3 max_queue=437.0
+2026-12-13 01:58:59,341 INFO variant=closed_750users_think1s seed=10 wall=1.39s p99_ms=644.8 good_pct=51.9 max_queue=420.0
+2026-12-13 01:58:59,342 INFO VERDICT PASS open-loop p99 ≫ closed-loop p99 
+2026-12-13 01:58:59,342 INFO VERDICT PASS closed-loop queue bounded by #users 
+2026-12-13 01:58:59,342 INFO VERDICT PASS coordinated omission: throughput looks identical (±2%) although latency differs 100× a throughput-only dashboard cannot tell the two apart
+2026-12-13 01:58:59,366 INFO DONE X01 in 33.0s -> results/runs/20261213-015819_fundamentals/X01

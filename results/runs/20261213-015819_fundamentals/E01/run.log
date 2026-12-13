@@ -1,0 +1,35 @@
+2026-12-13 01:58:26,115 INFO START E01 | Sequential requests (closed loop, 1 client) | scale=full seeds=10 sha=8d416ba9809f
+2026-12-13 01:58:26,168 INFO variant=const_20ms seed=1 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,223 INFO variant=const_20ms seed=2 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,278 INFO variant=const_20ms seed=3 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,332 INFO variant=const_20ms seed=4 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,385 INFO variant=const_20ms seed=5 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,439 INFO variant=const_20ms seed=6 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,493 INFO variant=const_20ms seed=7 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,548 INFO variant=const_20ms seed=8 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,601 INFO variant=const_20ms seed=9 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,655 INFO variant=const_20ms seed=10 wall=0.05s ok_rps=50.0 p50_ms=20.2 p99_ms=20.2
+2026-12-13 01:58:26,711 INFO variant=exp_20ms seed=1 wall=0.06s ok_rps=49.8 p50_ms=14.1 p99_ms=92.6
+2026-12-13 01:58:26,768 INFO variant=exp_20ms seed=2 wall=0.06s ok_rps=49.9 p50_ms=13.8 p99_ms=92.6
+2026-12-13 01:58:26,824 INFO variant=exp_20ms seed=3 wall=0.06s ok_rps=50.4 p50_ms=13.3 p99_ms=90.8
+2026-12-13 01:58:26,880 INFO variant=exp_20ms seed=4 wall=0.06s ok_rps=49.6 p50_ms=13.8 p99_ms=92.6
+2026-12-13 01:58:26,935 INFO variant=exp_20ms seed=5 wall=0.06s ok_rps=49.5 p50_ms=13.8 p99_ms=90.8
+2026-12-13 01:58:26,992 INFO variant=exp_20ms seed=6 wall=0.06s ok_rps=49.5 p50_ms=14.1 p99_ms=94.4
+2026-12-13 01:58:27,053 INFO variant=exp_20ms seed=7 wall=0.06s ok_rps=50.7 p50_ms=13.6 p99_ms=92.6
+2026-12-13 01:58:27,112 INFO variant=exp_20ms seed=8 wall=0.06s ok_rps=50.1 p50_ms=13.6 p99_ms=92.6
+2026-12-13 01:58:27,172 INFO variant=exp_20ms seed=9 wall=0.06s ok_rps=51.0 p50_ms=13.6 p99_ms=87.3
+2026-12-13 01:58:27,228 INFO variant=exp_20ms seed=10 wall=0.06s ok_rps=50.5 p50_ms=13.8 p99_ms=92.6
+2026-12-13 01:58:27,288 INFO variant=lognormal_20ms seed=1 wall=0.06s ok_rps=51.1 p50_ms=10.9 p99_ms=132.3
+2026-12-13 01:58:27,346 INFO variant=lognormal_20ms seed=2 wall=0.06s ok_rps=51.3 p50_ms=10.9 p99_ms=132.3
+2026-12-13 01:58:27,404 INFO variant=lognormal_20ms seed=3 wall=0.06s ok_rps=50.3 p50_ms=10.9 p99_ms=146.0
+2026-12-13 01:58:27,462 INFO variant=lognormal_20ms seed=4 wall=0.06s ok_rps=49.5 p50_ms=10.9 p99_ms=143.2
+2026-12-13 01:58:27,519 INFO variant=lognormal_20ms seed=5 wall=0.06s ok_rps=49.8 p50_ms=11.1 p99_ms=137.6
+2026-12-13 01:58:27,578 INFO variant=lognormal_20ms seed=6 wall=0.06s ok_rps=50.4 p50_ms=10.9 p99_ms=129.7
+2026-12-13 01:58:27,642 INFO variant=lognormal_20ms seed=7 wall=0.06s ok_rps=51.7 p50_ms=10.9 p99_ms=127.1
+2026-12-13 01:58:27,699 INFO variant=lognormal_20ms seed=8 wall=0.06s ok_rps=50.2 p50_ms=10.7 p99_ms=140.3
+2026-12-13 01:58:27,759 INFO variant=lognormal_20ms seed=9 wall=0.06s ok_rps=51.5 p50_ms=11.3 p99_ms=122.2
+2026-12-13 01:58:27,817 INFO variant=lognormal_20ms seed=10 wall=0.06s ok_rps=51.0 p50_ms=10.9 p99_ms=132.3
+2026-12-13 01:58:27,817 INFO VERDICT PASS throughput ≈ 1/service time (50 rps ±8%) for const 50.0 rps
+2026-12-13 01:58:27,817 INFO VERDICT PASS no queueing with 1 client max_queue=0
+2026-12-13 01:58:27,817 INFO VERDICT PASS heavier-tail dist has larger p99 than const 
+2026-12-13 01:58:27,836 INFO DONE E01 in 1.7s -> results/runs/20261213-015819_fundamentals/E01

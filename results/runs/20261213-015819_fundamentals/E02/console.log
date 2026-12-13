@@ -1,0 +1,47 @@
+2026-12-13 01:58:32,639 START E02 | Concurrent burst: 1,000 requests arrive at t=0 | scale=full seeds=10 sha=8d416ba9809f
+2026-12-13 01:58:32,648 variant=workers_1 seed=1 wall=0.01s makespan_s=20.8 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=20.6k
+2026-12-13 01:58:32,656 variant=workers_1 seed=2 wall=0.01s makespan_s=20.1 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=19.8k
+2026-12-13 01:58:32,664 variant=workers_1 seed=3 wall=0.01s makespan_s=19.7 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=19.4k
+2026-12-13 01:58:32,672 variant=workers_1 seed=4 wall=0.01s makespan_s=20.9 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=20.6k
+2026-12-13 01:58:32,680 variant=workers_1 seed=5 wall=0.01s makespan_s=19.6 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=19.4k
+2026-12-13 01:58:32,688 variant=workers_1 seed=6 wall=0.01s makespan_s=19.9 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=19.8k
+2026-12-13 01:58:32,695 variant=workers_1 seed=7 wall=0.01s makespan_s=19.4 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=19.1k
+2026-12-13 01:58:32,703 variant=workers_1 seed=8 wall=0.01s makespan_s=20.3 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=20.2k
+2026-12-13 01:58:32,711 variant=workers_1 seed=9 wall=0.01s makespan_s=19.3 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=19.1k
+2026-12-13 01:58:32,719 variant=workers_1 seed=10 wall=0.01s makespan_s=19.9 makespan_theory_s=20.0 straggler_factor=1.0 p99_ms=19.8k
+2026-12-13 01:58:32,727 variant=workers_10 seed=1 wall=0.01s makespan_s=2.1 makespan_theory_s=2.0 straggler_factor=1.1 p99_ms=2074.1
+2026-12-13 01:58:32,735 variant=workers_10 seed=2 wall=0.01s makespan_s=2.0 makespan_theory_s=2.0 straggler_factor=1.0 p99_ms=1993.5
+2026-12-13 01:58:32,745 variant=workers_10 seed=3 wall=0.01s makespan_s=2.0 makespan_theory_s=2.0 straggler_factor=1.0 p99_ms=1954.5
+2026-12-13 01:58:32,756 variant=workers_10 seed=4 wall=0.01s makespan_s=2.1 makespan_theory_s=2.0 straggler_factor=1.1 p99_ms=2074.1
+2026-12-13 01:58:32,764 variant=workers_10 seed=5 wall=0.01s makespan_s=2.0 makespan_theory_s=2.0 straggler_factor=1.0 p99_ms=1954.5
+2026-12-13 01:58:32,772 variant=workers_10 seed=6 wall=0.01s makespan_s=2.0 makespan_theory_s=2.0 straggler_factor=1.0 p99_ms=1954.5
+2026-12-13 01:58:32,781 variant=workers_10 seed=7 wall=0.01s makespan_s=1.9 makespan_theory_s=2.0 straggler_factor=1.0 p99_ms=1916.1
+2026-12-13 01:58:32,789 variant=workers_10 seed=8 wall=0.01s makespan_s=2.1 makespan_theory_s=2.0 straggler_factor=1.0 p99_ms=1993.5
+2026-12-13 01:58:32,797 variant=workers_10 seed=9 wall=0.01s makespan_s=2.0 makespan_theory_s=2.0 straggler_factor=1.0 p99_ms=1916.1
+2026-12-13 01:58:32,805 variant=workers_10 seed=10 wall=0.01s makespan_s=2.0 makespan_theory_s=2.0 straggler_factor=1.0 p99_ms=1954.5
+2026-12-13 01:58:32,816 variant=workers_50 seed=1 wall=0.01s makespan_s=0.5 makespan_theory_s=0.4 straggler_factor=1.2 p99_ms=433.9
+2026-12-13 01:58:32,825 variant=workers_50 seed=2 wall=0.01s makespan_s=0.4 makespan_theory_s=0.4 straggler_factor=1.1 p99_ms=417.1
+2026-12-13 01:58:32,834 variant=workers_50 seed=3 wall=0.01s makespan_s=0.5 makespan_theory_s=0.4 straggler_factor=1.2 p99_ms=408.9
+2026-12-13 01:58:32,843 variant=workers_50 seed=4 wall=0.01s makespan_s=0.5 makespan_theory_s=0.4 straggler_factor=1.2 p99_ms=425.4
+2026-12-13 01:58:32,851 variant=workers_50 seed=5 wall=0.01s makespan_s=0.5 makespan_theory_s=0.4 straggler_factor=1.2 p99_ms=408.9
+2026-12-13 01:58:32,861 variant=workers_50 seed=6 wall=0.01s makespan_s=0.5 makespan_theory_s=0.4 straggler_factor=1.1 p99_ms=408.9
+2026-12-13 01:58:32,870 variant=workers_50 seed=7 wall=0.01s makespan_s=0.4 makespan_theory_s=0.4 straggler_factor=1.1 p99_ms=393.0
+2026-12-13 01:58:32,879 variant=workers_50 seed=8 wall=0.01s makespan_s=0.5 makespan_theory_s=0.4 straggler_factor=1.2 p99_ms=417.1
+2026-12-13 01:58:32,888 variant=workers_50 seed=9 wall=0.01s makespan_s=0.5 makespan_theory_s=0.4 straggler_factor=1.3 p99_ms=393.0
+2026-12-13 01:58:32,900 variant=workers_50 seed=10 wall=0.01s makespan_s=0.5 makespan_theory_s=0.4 straggler_factor=1.2 p99_ms=408.9
+2026-12-13 01:58:32,909 variant=workers_200 seed=1 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=2.0 p99_ms=146.0
+2026-12-13 01:58:32,917 variant=workers_200 seed=2 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=2.0 p99_ms=134.9
+2026-12-13 01:58:32,926 variant=workers_200 seed=3 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=1.9 p99_ms=140.3
+2026-12-13 01:58:32,935 variant=workers_200 seed=4 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=1.8 p99_ms=134.9
+2026-12-13 01:58:32,944 variant=workers_200 seed=5 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=2.1 p99_ms=137.6
+2026-12-13 01:58:32,953 variant=workers_200 seed=6 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=1.9 p99_ms=143.2
+2026-12-13 01:58:32,961 variant=workers_200 seed=7 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=1.8 p99_ms=134.9
+2026-12-13 01:58:32,970 variant=workers_200 seed=8 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=1.9 p99_ms=140.3
+2026-12-13 01:58:32,979 variant=workers_200 seed=9 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=2.5 p99_ms=129.7
+2026-12-13 01:58:32,988 variant=workers_200 seed=10 wall=0.01s makespan_s=0.2 makespan_theory_s=0.1 straggler_factor=1.9 p99_ms=137.6
+2026-12-13 01:58:32,988 VERDICT PASS more workers → shorter makespan 
+2026-12-13 01:58:32,988 VERDICT PASS makespan(c=10) within 25% of N·S/c = 2 s 2.03s
+2026-12-13 01:58:32,988 VERDICT PASS straggler effect: naive N·S/c under-estimates makespan by ≥1.5× at c=200 1.97×
+2026-12-13 01:58:33,000 DONE E02 in 0.4s -> results/runs/20261213-015819_fundamentals/E02
+
+== 1 experiments | checks passed 3 | failed 0

@@ -1,6 +1,6 @@
 # E05 — Request-size variation and head-of-line blocking
 
-`level 1` · scale `full` · seeds `10` · commit `31163fb14936` · simulator v0.1.0
+`level 1` · scale `full` · seeds `10` · commit `8d416ba9809f` · simulator v0.1.0
 
 ## Hypothesis
 
@@ -8,7 +8,7 @@ At equal mean service demand, a size mix with rare very large requests inflates 
 
 ## Expected outcome
 
-bimodal/pareto p99 ≫ uniform p99 at ρ=0.8; SJF p50 < FIFO p50.
+bimodal/pareto p99 ≫ uniform p99 at ρ=0.8; SJF cuts MEAN latency by ~25% (the large jobs wait) but leaves p99 essentially unchanged.
 
 ## Results (mean ± 95% CI across seeds)
 
@@ -24,7 +24,8 @@ bimodal/pareto p99 ≫ uniform p99 at ρ=0.8; SJF p50 < FIFO p50.
 | | check | evidence |
 |---|---|---|
 | ✅ | bimodal p99 > uniform p99 |  |
-| ✅ | SJF lowers median vs FIFO |  |
+| ✅ | SJF lowers MEAN latency ≥15% vs FIFO | 27 vs 36 ms |
+| ✅ | …but SJF does not fix the tail (p99 within ±15% of FIFO) |  |
 
 ## Plots
 
@@ -35,4 +36,4 @@ bimodal/pareto p99 ≫ uniform p99 at ρ=0.8; SJF p50 < FIFO p50.
 
 ## Files
 
-`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`
+`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`

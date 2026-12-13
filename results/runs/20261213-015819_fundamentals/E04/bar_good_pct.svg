@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="760" height="320" fill="#fff"/>
+<text x="64" y="20" font-size="14" font-weight="bold" fill="#222">E04 · good_pct (mean ± 95% CI)</text>
+<line x1="64" y1="250.0" x2="740" y2="250.0" stroke="#e5e5e5"/>
+<text x="58" y="254.0" text-anchor="end" fill="#555">0</text>
+<line x1="64" y1="207.2" x2="740" y2="207.2" stroke="#e5e5e5"/>
+<text x="58" y="211.2" text-anchor="end" fill="#555">10</text>
+<line x1="64" y1="164.4" x2="740" y2="164.4" stroke="#e5e5e5"/>
+<text x="58" y="168.4" text-anchor="end" fill="#555">20</text>
+<line x1="64" y1="121.6" x2="740" y2="121.6" stroke="#e5e5e5"/>
+<text x="58" y="125.6" text-anchor="end" fill="#555">30</text>
+<line x1="64" y1="78.8" x2="740" y2="78.8" stroke="#e5e5e5"/>
+<text x="58" y="82.8" text-anchor="end" fill="#555">40</text>
+<line x1="64" y1="36.0" x2="740" y2="36.0" stroke="#e5e5e5"/>
+<text x="58" y="40.0" text-anchor="end" fill="#555">50</text>
+<rect x="97.8" y="61.7" width="157.7" height="188.3" fill="#0072B2"/>
+<line x1="176.7" y1="57.3" x2="176.7" y2="66.0" stroke="#222"/>
+<text x="176.7" y="57.7" text-anchor="middle" fill="#222" font-size="10">44</text>
+<text transform="rotate(-25 176.7 264)" x="176.7" y="264" text-anchor="end" fill="#333">ramp_up</text>
+<rect x="323.1" y="41.2" width="157.7" height="208.8" fill="#D55E00"/>
+<line x1="402.0" y1="37.0" x2="402.0" y2="45.5" stroke="#222"/>
+<text x="402.0" y="37.2" text-anchor="middle" fill="#222" font-size="10">48.8</text>
+<text transform="rotate(-25 402.0 264)" x="402.0" y="264" text-anchor="end" fill="#333">sine</text>
+<rect x="548.5" y="156.4" width="157.7" height="93.6" fill="#009E73"/>
+<line x1="627.3" y1="153.5" x2="627.3" y2="159.2" stroke="#222"/>
+<text x="627.3" y="152.4" text-anchor="middle" fill="#222" font-size="10">21.9</text>
+<text transform="rotate(-25 627.3 264)" x="627.3" y="264" text-anchor="end" fill="#333">triangle</text>
+<line x1="64" y1="250" x2="740" y2="250" stroke="#333"/>
+<text transform="rotate(-90 14 143.0)" x="14" y="143.0" text-anchor="middle" fill="#333">good_pct</text>
+</svg>

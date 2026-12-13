@@ -1,0 +1,43 @@
+{
+  "experiment": "E03",
+  "title": "Fixed-rate traffic sweep vs capacity (\u03c1 = 0.2 \u2026 1.2)",
+  "level": 1,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "rho_0.20",
+      "rho": 0.2
+    },
+    {
+      "name": "rho_0.50",
+      "rho": 0.5
+    },
+    {
+      "name": "rho_0.80",
+      "rho": 0.8
+    },
+    {
+      "name": "rho_0.90",
+      "rho": 0.9
+    },
+    {
+      "name": "rho_0.95",
+      "rho": 0.95
+    },
+    {
+      "name": "rho_1.00",
+      "rho": 1.0
+    },
+    {
+      "name": "rho_1.20",
+      "rho": 1.2
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "8d416ba9809f",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Mean latency follows the M/M/c curve: flat at low utilisation, hockey-stick near \u03c1\u21921, unbounded for \u03c1>1.",
+  "expected": "Simulated mean latency within ~15% of the Erlang-C prediction for \u03c1 \u2264 0.8; goodput saturates at ~500 rps; p99 explodes beyond \u03c1=1."
+}

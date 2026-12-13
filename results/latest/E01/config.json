@@ -19,7 +19,7 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "31163fb14936",
+  "git_sha": "8d416ba9809f",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "hypothesis": "A single client issuing back-to-back requests experiences latency equal to service time and throughput equal to 1/service-time; no queueing occurs.",

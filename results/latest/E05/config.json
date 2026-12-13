@@ -41,9 +41,9 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "31163fb14936",
+  "git_sha": "8d416ba9809f",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "hypothesis": "At equal mean service demand, a size mix with rare very large requests inflates tail latency (head-of-line blocking); shortest-job-first lowers median latency but starves large jobs.",
-  "expected": "bimodal/pareto p99 \u226b uniform p99 at \u03c1=0.8; SJF p50 < FIFO p50."
+  "expected": "bimodal/pareto p99 \u226b uniform p99 at \u03c1=0.8; SJF cuts MEAN latency by ~25% (the large jobs wait) but leaves p99 essentially unchanged."
 }

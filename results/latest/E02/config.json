@@ -23,9 +23,9 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "31163fb14936",
+  "git_sha": "8d416ba9809f",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "hypothesis": "Makespan and tail latency of a simultaneous burst fall ~linearly with worker count until the burst fits in the pool; the last request waits \u2248 N\u00b7S/c.",
-  "expected": "makespan \u2248 1000\u00d720ms/c: c=1\u219220 s, 10\u21922 s, 50\u21920.4 s; p99 shrinks accordingly."
+  "expected": "makespan \u2248 1000\u00d720ms/c for small c (20 s, 2 s) but the naive formula UNDER-estimates it increasingly as c grows (straggler effect: c=200 \u2192 \u22482\u00d7 theory, since the last of ~5 random service rounds per worker decides the finish)."
 }

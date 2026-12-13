@@ -4,8 +4,8 @@
   "level": 1,
   "scale": "full",
   "seeds": 10,
-  "git_sha": "31163fb14936",
-  "wall_s": 39.43,
+  "git_sha": "8d416ba9809f",
+  "wall_s": 32.97,
   "verdicts": [
     {
       "check": "open-loop p99 \u226b closed-loop p99",
@@ -16,6 +16,11 @@
       "check": "closed-loop queue bounded by #users",
       "pass": true,
       "detail": ""
+    },
+    {
+      "check": "coordinated omission: throughput looks identical (\u00b12%) although latency differs 100\u00d7",
+      "pass": true,
+      "detail": "a throughput-only dashboard cannot tell the two apart"
     }
   ],
   "aggregate": {
@@ -75,6 +80,10 @@
       "p95_ms": {
         "mean": 75769.63637412469,
         "ci95": 515.9220332570569
+      },
+      "p999_ms": {
+        "mean": 79772.9668076686,
+        "ci95": 547.500589068656
       },
       "p99_ms": {
         "mean": 78986.21435757153,
@@ -165,6 +174,10 @@
       "p95_ms": {
         "mean": 598.1126340792995,
         "ci95": 6.65993884773035
+      },
+      "p999_ms": {
+        "mean": 805.9897865139086,
+        "ci95": 31.636135231624287
       },
       "p99_ms": {
         "mean": 649.9702112090538,

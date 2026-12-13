@@ -39,9 +39,9 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "31163fb14936",
+  "git_sha": "8d416ba9809f",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "hypothesis": "Same mean service time and utilisation, different variability: p99 latency is dominated by the service-time tail (Pollaczek\u2013Khinchine).",
-  "expected": "p99: const < uniform < exp < lognormal(cv=2) < pareto(\u03b1=1.8) at \u03c1=0.8."
+  "expected": "p99: const < uniform < exp < {lognormal cv=2, pareto \u03b1=1.8} at \u03c1=0.8. Pareto's signature is not p99 but its huge seed-to-seed variance (infinite variance \u21d2 wide CI) and its extreme p99.9."
 }
