@@ -1,0 +1,26 @@
+2026-12-13 02:12:03,849 START E13 | Load-balancing algorithms on 4 identical replicas (high service-time variance) | scale=standard seeds=5 sha=dd7c6d11e95c
+2026-12-13 02:12:05,260 variant=random seed=1 wall=1.41s p99_ms=385.3 p50_ms=33.1 good_pct=99.8
+2026-12-13 02:12:06,673 variant=random seed=2 wall=1.41s p99_ms=303.8 p50_ms=32.4 good_pct=99.8
+2026-12-13 02:12:08,101 variant=random seed=3 wall=1.43s p99_ms=451.5 p50_ms=34.4 good_pct=99.1
+2026-12-13 02:12:09,515 variant=random seed=4 wall=1.41s p99_ms=328.9 p50_ms=31.2 good_pct=99.7
+2026-12-13 02:12:10,916 variant=random seed=5 wall=1.40s p99_ms=303.8 p50_ms=28.8 good_pct=99.9
+2026-12-13 02:12:12,317 variant=rr seed=1 wall=1.40s p99_ms=377.8 p50_ms=27.1 good_pct=99.8
+2026-12-13 02:12:13,701 variant=rr seed=2 wall=1.38s p99_ms=342.1 p50_ms=24.1 good_pct=99.6
+2026-12-13 02:12:15,084 variant=rr seed=3 wall=1.38s p99_ms=356.0 p50_ms=25.1 good_pct=99.8
+2026-12-13 02:12:16,500 variant=rr seed=4 wall=1.42s p99_ms=309.9 p50_ms=25.6 good_pct=99.8
+2026-12-13 02:12:17,891 variant=rr seed=5 wall=1.39s p99_ms=335.4 p50_ms=25.1 good_pct=99.8
+2026-12-13 02:12:19,455 variant=p2c seed=1 wall=1.56s p99_ms=185.2 p50_ms=14.7 good_pct=99.9
+2026-12-13 02:12:20,986 variant=p2c seed=2 wall=1.53s p99_ms=185.2 p50_ms=14.7 good_pct=99.9
+2026-12-13 02:12:22,526 variant=p2c seed=3 wall=1.54s p99_ms=178.0 p50_ms=14.4 good_pct=99.9
+2026-12-13 02:12:24,060 variant=p2c seed=4 wall=1.53s p99_ms=185.2 p50_ms=14.4 good_pct=99.9
+2026-12-13 02:12:25,607 variant=p2c seed=5 wall=1.55s p99_ms=178.0 p50_ms=13.6 good_pct=99.9
+2026-12-13 02:12:27,164 variant=lc seed=1 wall=1.56s p99_ms=185.2 p50_ms=13.3 good_pct=99.9
+2026-12-13 02:12:28,715 variant=lc seed=2 wall=1.55s p99_ms=171.1 p50_ms=13.0 good_pct=99.9
+2026-12-13 02:12:30,298 variant=lc seed=3 wall=1.58s p99_ms=178.0 p50_ms=13.8 good_pct=99.9
+2026-12-13 02:12:31,837 variant=lc seed=4 wall=1.54s p99_ms=174.5 p50_ms=13.0 good_pct=99.9
+2026-12-13 02:12:33,360 variant=lc seed=5 wall=1.52s p99_ms=178.0 p50_ms=13.0 good_pct=99.9
+2026-12-13 02:12:33,360 VERDICT PASS least-connections beats random on p99 177 vs 355 ms
+2026-12-13 02:12:33,360 VERDICT PASS p2c within 1.6× of lc (near-optimal with O(1) state) 
+2026-12-13 02:12:33,385 DONE E13 in 29.5s -> results/runs/20261213-021155_distributed/E13
+
+== 1 experiments | checks passed 2 | failed 0

@@ -155,7 +155,14 @@ Each run commits `report.md`, `summary.json/csv`, `raw_per_seed.csv`, gzipped ti
 | E10 | L2 | Queue discipline under overload: FIFO vs LIFO vs priority vs SJF vs fair | ✅ 2/2 | full / 10 | `20261212-035743_overload` | [report](results/latest/E10/report.md) |
 | E11 | L2 | Admission control: 429 rate limiting vs 503 load-shedding vs priority-aware shedding | ✅ 2/2 | full / 10 | `20261212-035743_overload` | [report](results/latest/E11/report.md) |
 | E12 | L2 | Backpressure: unbounded buffer vs drop-on-full vs blocking the producer | ✅ 4/4 | full / 10 | `20261212-035743_overload` | [report](results/latest/E12/report.md) |
+| E13 | L3 | Load-balancing algorithms on 4 identical replicas (high service-time variance) | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E13/report.md) |
+| E14 | L3 | Heterogeneous instances (2/4/8/16 workers): capacity-blind vs capacity-aware routing | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E14/report.md) |
+| E15 | L3 | Microservice fan-out: tail-latency amplification and hedged requests | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E15/report.md) |
+| E16 | L3 | Shared-database bottleneck: scaling app replicas does not scale throughput | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E16/report.md) |
+| E17 | L3 | Cache simulation: hit ratio, DB offload and latency (Zipf popularity, LRU) | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E17/report.md) |
+| E18 | L3 | Worker-pool sizing with CPU contention (8 cores, I/O-bound handlers) | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E18/report.md) |
 | X01 | L1 | Open-loop vs closed-loop load generation under overload | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/X01/report.md) |
+| X02 | L3 | Cache stampede (thundering herd) on a hot key: none vs single-flight vs stale-while-revalidate | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/X02/report.md) |
 <!-- RESULTS:END -->
 
 ## Key findings

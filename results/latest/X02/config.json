@@ -1,0 +1,27 @@
+{
+  "experiment": "X02",
+  "title": "Cache stampede (thundering herd) on a hot key: none vs single-flight vs stale-while-revalidate",
+  "level": 3,
+  "scale": "standard",
+  "seeds": 5,
+  "variants": [
+    {
+      "name": "no_protection",
+      "mode": "none"
+    },
+    {
+      "name": "single_flight",
+      "mode": "sf"
+    },
+    {
+      "name": "stale_while_revalidate",
+      "mode": "swr"
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "dd7c6d11e95c",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "When a hot key expires, every concurrent request misses and hits the expensive backend at once; coalescing or serving stale data removes the spike.",
+  "expected": "DB peak load: none (\u224880 identical queries per expiry) \u226b single-flight = SWR (1 query); p99: none \u2248 several backend calls queued, single-flight \u2248 ONE backend call, SWR \u2248 cache latency (the refresh is hidden)."
+}

@@ -1,0 +1,25 @@
+2026-12-13 02:12:03,061 INFO START E17 | Cache simulation: hit ratio, DB offload and latency (Zipf popularity, LRU) | scale=standard seeds=5 sha=dd7c6d11e95c
+2026-12-13 02:12:04,964 INFO variant=cache_0 seed=1 wall=1.90s hit_ratio_pct=0.0 db_rps=500.7 good_pct=0.7 p99_ms=996.8
+2026-12-13 02:12:07,015 INFO variant=cache_0 seed=2 wall=2.05s hit_ratio_pct=0.0 db_rps=497.9 good_pct=0.6 p99_ms=996.8
+2026-12-13 02:12:09,125 INFO variant=cache_0 seed=3 wall=2.11s hit_ratio_pct=0.0 db_rps=503.1 good_pct=0.7 p99_ms=977.3
+2026-12-13 02:12:11,216 INFO variant=cache_0 seed=4 wall=2.09s hit_ratio_pct=0.0 db_rps=503.0 good_pct=0.7 p99_ms=996.8
+2026-12-13 02:12:13,265 INFO variant=cache_0 seed=5 wall=2.05s hit_ratio_pct=0.0 db_rps=500.3 good_pct=0.7 p99_ms=977.3
+2026-12-13 02:12:14,973 INFO variant=cache_200 seed=1 wall=1.71s hit_ratio_pct=42.6 db_rps=459.8 good_pct=99.9 p99_ms=129.7
+2026-12-13 02:12:16,675 INFO variant=cache_200 seed=2 wall=1.70s hit_ratio_pct=42.7 db_rps=457.4 good_pct=100.0 p99_ms=117.4
+2026-12-13 02:12:18,542 INFO variant=cache_200 seed=3 wall=1.87s hit_ratio_pct=42.6 db_rps=461.0 good_pct=100.0 p99_ms=151.9
+2026-12-13 02:12:20,239 INFO variant=cache_200 seed=4 wall=1.70s hit_ratio_pct=42.6 db_rps=457.8 good_pct=100.0 p99_ms=143.2
+2026-12-13 02:12:21,953 INFO variant=cache_200 seed=5 wall=1.71s hit_ratio_pct=42.8 db_rps=456.9 good_pct=100.0 p99_ms=134.9
+2026-12-13 02:12:23,466 INFO variant=cache_2000 seed=1 wall=1.51s hit_ratio_pct=69.3 db_rps=246.0 good_pct=100.0 p99_ms=73.0
+2026-12-13 02:12:24,984 INFO variant=cache_2000 seed=2 wall=1.52s hit_ratio_pct=69.2 db_rps=246.2 good_pct=100.0 p99_ms=74.5
+2026-12-13 02:12:26,506 INFO variant=cache_2000 seed=3 wall=1.52s hit_ratio_pct=69.2 db_rps=247.2 good_pct=100.0 p99_ms=71.6
+2026-12-13 02:12:27,986 INFO variant=cache_2000 seed=4 wall=1.48s hit_ratio_pct=69.2 db_rps=245.6 good_pct=100.0 p99_ms=73.0
+2026-12-13 02:12:29,486 INFO variant=cache_2000 seed=5 wall=1.50s hit_ratio_pct=69.4 db_rps=244.0 good_pct=100.0 p99_ms=73.0
+2026-12-13 02:12:30,936 INFO variant=cache_8000 seed=1 wall=1.45s hit_ratio_pct=83.8 db_rps=129.6 good_pct=100.0 p99_ms=57.6
+2026-12-13 02:12:32,418 INFO variant=cache_8000 seed=2 wall=1.48s hit_ratio_pct=83.9 db_rps=128.5 good_pct=100.0 p99_ms=62.3
+2026-12-13 02:12:33,881 INFO variant=cache_8000 seed=3 wall=1.46s hit_ratio_pct=84.2 db_rps=126.9 good_pct=100.0 p99_ms=58.7
+2026-12-13 02:12:35,313 INFO variant=cache_8000 seed=4 wall=1.43s hit_ratio_pct=83.9 db_rps=128.2 good_pct=100.0 p99_ms=62.3
+2026-12-13 02:12:36,782 INFO variant=cache_8000 seed=5 wall=1.47s hit_ratio_pct=84.1 db_rps=126.7 good_pct=100.0 p99_ms=58.7
+2026-12-13 02:12:36,782 INFO VERDICT PASS hit ratio increases with size 
+2026-12-13 02:12:36,782 INFO VERDICT PASS no cache → DB overloaded (<70% good) 1%
+2026-12-13 02:12:36,782 INFO VERDICT PASS 2k cache restores SLO (>90% good) 100%
+2026-12-13 02:12:36,810 INFO DONE E17 in 33.7s -> results/runs/20261213-021155_distributed/E17

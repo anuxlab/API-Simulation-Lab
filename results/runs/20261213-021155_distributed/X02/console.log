@@ -1,0 +1,22 @@
+2026-12-13 02:12:05,863 START X02 | Cache stampede (thundering herd) on a hot key: none vs single-flight vs stale-while-revalidate | scale=standard seeds=5 sha=dd7c6d11e95c
+2026-12-13 02:12:06,277 variant=no_protection seed=1 wall=0.41s db_peak_rps=97.0 p99_ms=488.7 good_pct=99.1
+2026-12-13 02:12:06,690 variant=no_protection seed=2 wall=0.41s db_peak_rps=96.0 p99_ms=370.3 good_pct=99.2
+2026-12-13 02:12:07,113 variant=no_protection seed=3 wall=0.42s db_peak_rps=95.0 p99_ms=363.1 good_pct=99.1
+2026-12-13 02:12:07,537 variant=no_protection seed=4 wall=0.42s db_peak_rps=93.0 p99_ms=363.1 good_pct=99.2
+2026-12-13 02:12:07,955 variant=no_protection seed=5 wall=0.42s db_peak_rps=97.0 p99_ms=363.1 good_pct=99.2
+2026-12-13 02:12:08,372 variant=single_flight seed=1 wall=0.42s db_peak_rps=1.0 p99_ms=102.2 good_pct=100.0
+2026-12-13 02:12:08,785 variant=single_flight seed=2 wall=0.41s db_peak_rps=1.0 p99_ms=110.7 good_pct=100.0
+2026-12-13 02:12:09,202 variant=single_flight seed=3 wall=0.42s db_peak_rps=1.0 p99_ms=94.4 good_pct=100.0
+2026-12-13 02:12:09,642 variant=single_flight seed=4 wall=0.44s db_peak_rps=1.0 p99_ms=104.3 good_pct=100.0
+2026-12-13 02:12:10,062 variant=single_flight seed=5 wall=0.42s db_peak_rps=1.0 p99_ms=102.2 good_pct=100.0
+2026-12-13 02:12:10,474 variant=stale_while_revalidate seed=1 wall=0.41s db_peak_rps=1.0 p99_ms=1.0 good_pct=100.0
+2026-12-13 02:12:10,888 variant=stale_while_revalidate seed=2 wall=0.41s db_peak_rps=1.0 p99_ms=1.0 good_pct=100.0
+2026-12-13 02:12:11,307 variant=stale_while_revalidate seed=3 wall=0.42s db_peak_rps=1.0 p99_ms=1.0 good_pct=100.0
+2026-12-13 02:12:11,724 variant=stale_while_revalidate seed=4 wall=0.42s db_peak_rps=1.0 p99_ms=1.0 good_pct=100.0
+2026-12-13 02:12:12,122 variant=stale_while_revalidate seed=5 wall=0.40s db_peak_rps=1.0 p99_ms=1.0 good_pct=100.0
+2026-12-13 02:12:12,123 VERDICT PASS single-flight slashes DB peak (≥5×) 96 vs 1 rps
+2026-12-13 02:12:12,123 VERDICT PASS single-flight bounds p99 to ≈ one backend call; none is worse (≥1.5×) 390 vs 103 ms
+2026-12-13 02:12:12,123 VERDICT PASS SWR hides the refresh entirely (p99 ≤ 25% of single-flight) 1.0 ms
+2026-12-13 02:12:12,139 DONE X02 in 6.3s -> results/runs/20261213-021155_distributed/X02
+
+== 1 experiments | checks passed 3 | failed 0

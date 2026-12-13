@@ -1,0 +1,36 @@
+{
+  "experiment": "E15",
+  "title": "Microservice fan-out: tail-latency amplification and hedged requests",
+  "level": 3,
+  "scale": "standard",
+  "seeds": 5,
+  "variants": [
+    {
+      "name": "n1",
+      "n": 1
+    },
+    {
+      "name": "n5",
+      "n": 5
+    },
+    {
+      "name": "n20",
+      "n": 20
+    },
+    {
+      "name": "n50",
+      "n": 50
+    },
+    {
+      "name": "n20_hedged_30ms",
+      "n": 20,
+      "hedge": 0.03
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "dd7c6d11e95c",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "A request that waits for N parallel sub-calls inherits the max of N latencies; p99 grows with N even when every leaf is healthy. Hedging the slowest calls recovers most of the loss at small extra load.",
+  "expected": "p99(N=50) \u226b p99(N=1); hedged N=20 p99 < unhedged N=20 p99."
+}
