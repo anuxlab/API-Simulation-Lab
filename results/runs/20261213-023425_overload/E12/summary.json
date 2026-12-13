@@ -1,0 +1,344 @@
+{
+  "experiment": "E12",
+  "title": "Backpressure: unbounded buffer vs drop-on-full vs blocking the producer",
+  "level": 2,
+  "scale": "full",
+  "seeds": 10,
+  "git_sha": "2c7e03e9db64",
+  "wall_s": 45.5,
+  "verdicts": [
+    {
+      "check": "blocking loses nothing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "dropping loses >20% at 1.5\u00d7 overload",
+      "pass": true,
+      "detail": "33%"
+    },
+    {
+      "check": "blocking bounds the buffer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "unbounded buffer grows \u226b cap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "backpressure moves the queue upstream \u2014 it does NOT reduce end-to-end latency (p99 within 5%)",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "aggregate": {
+    "unbounded_buffer": {
+      "attempts_per_req": {
+        "mean": 1.0,
+        "ci95": 0.0
+      },
+      "breaker_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "error_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "events": {
+        "mean": 300456.7,
+        "ci95": 416.18650497049464
+      },
+      "good_pct": {
+        "mean": 0.40892129845724356,
+        "ci95": 0.02417998478681853
+      },
+      "good_rps": {
+        "mean": 3.0683333333333334,
+        "ci95": 0.1841016534317286
+      },
+      "inflight_end_pct": {
+        "mean": 33.27515062473581,
+        "ci95": 0.13016661837052562
+      },
+      "lost_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "max_queue": {
+        "mean": 59909.4,
+        "ci95": 255.73934717989718
+      },
+      "max_source_backlog": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "mean_ms": {
+        "mean": 39968.834385380185,
+        "ci95": 294.5693316364435
+      },
+      "offered_rps": {
+        "mean": 750.28,
+        "ci95": 0.9400495874594654
+      },
+      "ok_pct": {
+        "mean": 66.7248493752642,
+        "ci95": 0.1301666183705257
+      },
+      "ok_rps": {
+        "mean": 500.6229166666667,
+        "ci95": 1.0885286970342014
+      },
+      "p50_ms": {
+        "mean": 40286.78004983296,
+        "ci95": 360.84257599975007
+      },
+      "p95_ms": {
+        "mean": 75769.63637412469,
+        "ci95": 515.9220332570569
+      },
+      "p999_ms": {
+        "mean": 79772.9668076686,
+        "ci95": 547.500589068656
+      },
+      "p99_ms": {
+        "mean": 78986.21435757153,
+        "ci95": 468.5271507824432
+      },
+      "rejected_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "retries": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "shed_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "timeout_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "util_pct": {
+        "mean": 99.99490908951857,
+        "ci95": 0.001836789696926235
+      },
+      "wasted_responses": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "worker_seconds": {
+        "mean": 2400.0,
+        "ci95": 0.0
+      }
+    },
+    "drop_on_full": {
+      "attempts_per_req": {
+        "mean": 1.0,
+        "ci95": 0.0
+      },
+      "breaker_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "error_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "events": {
+        "mean": 360266.1,
+        "ci95": 452.17090530068873
+      },
+      "good_pct": {
+        "mean": 66.72479371643058,
+        "ci95": 0.13017476495221997
+      },
+      "good_rps": {
+        "mean": 500.62250000000006,
+        "ci95": 1.0888254946682259
+      },
+      "inflight_end_pct": {
+        "mean": 0.060145536713260485,
+        "ci95": 0.000780572031386801
+      },
+      "lost_pct": {
+        "mean": 33.215005088022544,
+        "ci95": 0.13037870293659004
+      },
+      "max_queue": {
+        "mean": 100.0,
+        "ci95": 0.0
+      },
+      "max_source_backlog": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "mean_ms": {
+        "mean": 215.43747724531286,
+        "ci95": 0.49035914356548305
+      },
+      "offered_rps": {
+        "mean": 750.28,
+        "ci95": 0.9400495874594654
+      },
+      "ok_pct": {
+        "mean": 66.7248493752642,
+        "ci95": 0.1301666183705257
+      },
+      "ok_rps": {
+        "mean": 500.6229166666667,
+        "ci95": 1.0885286970342014
+      },
+      "p50_ms": {
+        "mean": 212.71906064468754,
+        "ci95": 2.1411021104237685e-14
+      },
+      "p95_ms": {
+        "mean": 265.5473725710943,
+        "ci95": 1.5939895405330005
+      },
+      "p999_ms": {
+        "mean": 343.52725931876057,
+        "ci95": 3.0728606386090935
+      },
+      "p99_ms": {
+        "mean": 299.0494715238623,
+        "ci95": 1.795091117248173
+      },
+      "rejected_pct": {
+        "mean": 33.215005088022544,
+        "ci95": 0.13037870293659004
+      },
+      "retries": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "shed_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "timeout_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "util_pct": {
+        "mean": 99.99490908951857,
+        "ci95": 0.001836789696926235
+      },
+      "wasted_responses": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "worker_seconds": {
+        "mean": 2400.0,
+        "ci95": 0.0
+      }
+    },
+    "block_producer": {
+      "attempts_per_req": {
+        "mean": 1.0,
+        "ci95": 0.0
+      },
+      "breaker_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "error_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "events": {
+        "mean": 300456.7,
+        "ci95": 416.18650497049464
+      },
+      "good_pct": {
+        "mean": 0.6136725499808958,
+        "ci95": 0.037060755953222696
+      },
+      "good_rps": {
+        "mean": 3.0754166666666665,
+        "ci95": 0.1896546174694124
+      },
+      "inflight_end_pct": {
+        "mean": 0.09113711835246321,
+        "ci95": 0.0003367066312225044
+      },
+      "lost_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "max_queue": {
+        "mean": 100.0,
+        "ci95": 0.0
+      },
+      "max_source_backlog": {
+        "mean": 59809.6,
+        "ci95": 255.83452884498078
+      },
+      "mean_ms": {
+        "mean": 39968.8144260481,
+        "ci95": 294.5703769508704
+      },
+      "offered_rps": {
+        "mean": 501.07958333333335,
+        "ci95": 1.0887822855307245
+      },
+      "ok_pct": {
+        "mean": 99.90886288164754,
+        "ci95": 0.00033670663122165745
+      },
+      "ok_rps": {
+        "mean": 500.6229166666667,
+        "ci95": 1.0885286970342014
+      },
+      "p50_ms": {
+        "mean": 40286.78004983296,
+        "ci95": 360.84257599975007
+      },
+      "p95_ms": {
+        "mean": 75769.63637412469,
+        "ci95": 515.9220332570569
+      },
+      "p999_ms": {
+        "mean": 79772.9668076686,
+        "ci95": 547.500589068656
+      },
+      "p99_ms": {
+        "mean": 78986.21435757153,
+        "ci95": 468.5271507824432
+      },
+      "rejected_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "retries": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "shed_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "timeout_pct": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "util_pct": {
+        "mean": 99.99490908951857,
+        "ci95": 0.001836789696926235
+      },
+      "wasted_responses": {
+        "mean": 0.0,
+        "ci95": 0.0
+      },
+      "worker_seconds": {
+        "mean": 2400.0,
+        "ci95": 0.0
+      }
+    }
+  }
+}

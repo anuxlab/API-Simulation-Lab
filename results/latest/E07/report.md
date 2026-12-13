@@ -1,6 +1,6 @@
 # E07 — Sudden traffic spike (100 → 3,000 rps for 6 s) — queue policy comparison
 
-`level 2` · scale `full` · seeds `10` · commit `7da9aa075acf` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
 
 ## Hypothesis
 
@@ -29,6 +29,7 @@ Clients time out after 1 s. 'Zombie work' = server still processes a request aft
 |---|---|---|
 | ✅ | unbounded queue recovers slower than bounded | 38s vs 0s |
 | ✅ | drop-expired wastes less work than keeping zombies |  |
+| ✅ | deadline propagation is redundant once the queue is bounded below the timeout (Δgood < 1 pt) | queue wait ≤ 0.4 s < 1 s timeout ⇒ nothing ever expires in the queue |
 
 ## Plots
 
@@ -42,4 +43,4 @@ Clients time out after 1 s. 'Zombie work' = server still processes a request aft
 
 ## Files
 
-`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`
+`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`

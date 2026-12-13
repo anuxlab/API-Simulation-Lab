@@ -1,6 +1,6 @@
-# E10 — Queue discipline under overload: FIFO vs LIFO vs priority vs SJF vs fair
+# E10 — Queue discipline under overload: FIFO vs LIFO vs priority vs FIFO-with-queue-timeout
 
-`level 2` · scale `full` · seeds `10` · commit `7da9aa075acf` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
 
 ## Hypothesis
 
@@ -8,7 +8,7 @@ Under sustained overload the discipline decides *who* suffers: priority queues p
 
 ## Expected outcome
 
-priority gives critical the lowest p99 and highest success; FIFO penalises everyone equally; LIFO serves new requests quickly while old ones starve.
+priority gives critical ≈100% success (and starves batch); FIFO collapses for everyone (<2%); LIFO and a queue-delay cap both rescue ~2/3 of ALL traffic without any notion of priority, because they stop serving requests whose clients have already given up.
 
 ## Results (mean ± 95% CI across seeds)
 
@@ -17,14 +17,16 @@ priority gives critical the lowest p99 and highest success; FIFO penalises every
 | `fifo` | 983.2 ± 9.4 | 0.8 ± 0.1 | 0.8 ± 0.0 | 0.8 ± 0.0 | 0.0 | 98.8 ± 0.0 | 1.0 | 59.9k ± 255.7 |
 | `lifo` | 102.5 ± 1.4 | 66.6 ± 0.3 | 66.8 ± 0.3 | 66.7 ± 0.1 | 0.0 | 33.1 ± 0.1 | 1.0 | 59.9k ± 255.7 |
 | `prio` | 94.8 ± 0.8 | 100.0 ± 0.0 | 0.0 ± 0.0 | 14.7 ± 1.1 | 0.0 | 84.9 ± 1.1 | 1.0 | 59.9k ± 255.7 |
-| `sjf` | 983.2 ± 9.4 | 0.8 ± 0.1 | 0.8 ± 0.0 | 0.8 ± 0.0 | 0.0 | 98.8 ± 0.0 | 1.0 | 59.9k ± 255.7 |
+| `fifo_queue_timeout_200ms` | 288.6 ± 2.1 | 66.7 ± 0.3 | 66.8 ± 0.1 | 66.7 ± 0.1 | 0.0 | 0.0 | 1.0 | 201.8 ± 1.8 |
 
 ## Hypothesis checks (automatic)
 
 | | check | evidence |
 |---|---|---|
 | ✅ | priority protects critical (success) vs FIFO | 100% vs 1% |
-| ✅ | priority sacrifices batch |  |
+| ✅ | priority sacrifices batch/normal (starvation) |  |
+| ✅ | LIFO and queue-timeout rescue ≥50% of all classes with no priority logic |  |
+| ✅ | plain FIFO collapses (<5%) |  |
 
 ## Plots
 
@@ -35,4 +37,4 @@ priority gives critical the lowest p99 and highest success; FIFO penalises every
 
 ## Files
 
-`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`
+`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`

@@ -1,6 +1,6 @@
 # E12 — Backpressure: unbounded buffer vs drop-on-full vs blocking the producer
 
-`level 2` · scale `full` · seeds `10` · commit `7da9aa075acf` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
 
 ## Hypothesis
 
@@ -30,6 +30,7 @@ A pipeline stage with buffer cap 100. Latency is measured end-to-end from the mo
 | ✅ | dropping loses >20% at 1.5× overload | 33% |
 | ✅ | blocking bounds the buffer |  |
 | ✅ | unbounded buffer grows ≫ cap |  |
+| ✅ | backpressure moves the queue upstream — it does NOT reduce end-to-end latency (p99 within 5%) |  |
 
 ## Plots
 
@@ -42,4 +43,4 @@ A pipeline stage with buffer cap 100. Latency is measured end-to-end from the mo
 
 ## Files
 
-`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`
+`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`

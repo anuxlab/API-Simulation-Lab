@@ -19,7 +19,7 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "7da9aa075acf",
+  "git_sha": "2c7e03e9db64",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "hypothesis": "Backpressure converts silent loss/latency inside the system into explicit lag at the source: nothing is lost, buffer memory stays bounded.",

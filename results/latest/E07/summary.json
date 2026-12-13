@@ -4,8 +4,8 @@
   "level": 2,
   "scale": "full",
   "seeds": 10,
-  "git_sha": "7da9aa075acf",
-  "wall_s": 17.84,
+  "git_sha": "2c7e03e9db64",
+  "wall_s": 16.1,
   "verdicts": [
     {
       "check": "unbounded queue recovers slower than bounded",
@@ -16,6 +16,11 @@
       "check": "drop-expired wastes less work than keeping zombies",
       "pass": true,
       "detail": ""
+    },
+    {
+      "check": "deadline propagation is redundant once the queue is bounded below the timeout (\u0394good < 1 pt)",
+      "pass": true,
+      "detail": "queue wait \u2264 0.4 s < 1 s timeout \u21d2 nothing ever expires in the queue"
     }
   ],
   "aggregate": {
@@ -75,6 +80,10 @@
       "p95_ms": {
         "mean": 80.15007994339601,
         "ci95": 1.2020101742118552
+      },
+      "p999_ms": {
+        "mean": 965.7839695147959,
+        "ci95": 7.072000152354833
       },
       "p99_ms": {
         "mean": 715.1060055868105,
@@ -174,6 +183,10 @@
         "mean": 422.11140757850063,
         "ci95": 5.07116758377148
       },
+      "p999_ms": {
+        "mean": 514.6743063610159,
+        "ci95": 10.590382645380812
+      },
       "p99_ms": {
         "mean": 469.8030072900154,
         "ci95": 7.714847044225877
@@ -272,6 +285,10 @@
         "mean": 422.11140757850063,
         "ci95": 5.07116758377148
       },
+      "p999_ms": {
+        "mean": 514.6743063610159,
+        "ci95": 10.590382645380812
+      },
       "p99_ms": {
         "mean": 469.8030072900154,
         "ci95": 7.714847044225877
@@ -369,6 +386,10 @@
       "p95_ms": {
         "mean": 77.34172376177416,
         "ci95": 1.0978274850441925
+      },
+      "p999_ms": {
+        "mean": 996.8270256777716,
+        "ci95": 8.564408441695074e-14
       },
       "p99_ms": {
         "mean": 750.0088062930979,

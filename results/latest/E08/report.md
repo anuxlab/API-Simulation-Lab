@@ -1,6 +1,6 @@
 # E08 — Gradual overload (ramp 50 → 1,000 rps): find the knee, observe goodput collapse
 
-`level 2` · scale `full` · seeds `10` · commit `7da9aa075acf` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
 
 ## Hypothesis
 
@@ -14,9 +14,9 @@ Knee ≈ 500 rps for all; unbounded goodput → ~0 at the end of the ramp; bound
 
 | variant | knee_rps | good_rps | rejected_pct | ok_pct | timeout_pct | attempts_per_req | max_queue |
 |---|---|---|---|---|---|---|---|
-| `unbounded` | 504.8 ± 10.3 | 148.4 ± 2.3 | 0.0 | 75.0 ± 0.1 | 0.0 | 1.0 | 62.7k ± 283.4 |
-| `bounded_q100` | 504.8 ± 10.3 | 393.2 ± 0.5 | 24.9 ± 0.1 | 75.0 ± 0.1 | 0.0 | 1.0 | 100.0 |
-| `shed_wait_200ms` | 505.0 ± 10.4 | 393.2 ± 0.5 | 0.0 | 75.0 ± 0.1 | 0.0 | 1.0 | 249.7 ± 5.4 |
+| `unbounded` | 504.6 ± 10.2 | 148.4 ± 2.3 | 0.0 | 75.0 ± 0.1 | 0.0 | 1.0 | 62.7k ± 283.4 |
+| `bounded_q100` | 504.6 ± 10.2 | 393.2 ± 0.5 | 24.9 ± 0.1 | 75.0 ± 0.1 | 0.0 | 1.0 | 100.0 |
+| `shed_wait_200ms` | 505.0 ± 10.1 | 393.2 ± 0.5 | 0.0 | 75.0 ± 0.1 | 0.0 | 1.0 | 249.7 ± 5.4 |
 
 ## Hypothesis checks (automatic)
 
@@ -37,4 +37,4 @@ Knee ≈ 500 rps for all; unbounded goodput → ~0 at the end of the ramp; bound
 
 ## Files
 
-`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`
+`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`

@@ -1,6 +1,6 @@
 # E11 — Admission control: 429 rate limiting vs 503 load-shedding vs priority-aware shedding
 
-`level 2` · scale `full` · seeds `10` · commit `7da9aa075acf` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
 
 ## Hypothesis
 
@@ -36,4 +36,4 @@ All admission policies beat 'accept everything'; priority-aware shedding gives t
 
 ## Files
 
-`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`
+`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`

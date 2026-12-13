@@ -22,7 +22,7 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "7da9aa075acf",
+  "git_sha": "2c7e03e9db64",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "hypothesis": "Throughput saturates at capacity but *goodput* (responses inside the SLO) collapses beyond the knee if queues are unbounded; bounding queueing delay preserves goodput at the cost of explicit rejections.",

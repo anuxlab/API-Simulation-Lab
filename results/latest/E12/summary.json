@@ -4,8 +4,8 @@
   "level": 2,
   "scale": "full",
   "seeds": 10,
-  "git_sha": "7da9aa075acf",
-  "wall_s": 37.83,
+  "git_sha": "2c7e03e9db64",
+  "wall_s": 45.5,
   "verdicts": [
     {
       "check": "blocking loses nothing",
@@ -24,6 +24,11 @@
     },
     {
       "check": "unbounded buffer grows \u226b cap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "backpressure moves the queue upstream \u2014 it does NOT reduce end-to-end latency (p99 within 5%)",
       "pass": true,
       "detail": ""
     }
@@ -93,6 +98,10 @@
       "p95_ms": {
         "mean": 75769.63637412469,
         "ci95": 515.9220332570569
+      },
+      "p999_ms": {
+        "mean": 79772.9668076686,
+        "ci95": 547.500589068656
       },
       "p99_ms": {
         "mean": 78986.21435757153,
@@ -192,6 +201,10 @@
         "mean": 265.5473725710943,
         "ci95": 1.5939895405330005
       },
+      "p999_ms": {
+        "mean": 343.52725931876057,
+        "ci95": 3.0728606386090935
+      },
       "p99_ms": {
         "mean": 299.0494715238623,
         "ci95": 1.795091117248173
@@ -289,6 +302,10 @@
       "p95_ms": {
         "mean": 75769.63637412469,
         "ci95": 515.9220332570569
+      },
+      "p999_ms": {
+        "mean": 79772.9668076686,
+        "ci95": 547.500589068656
       },
       "p99_ms": {
         "mean": 78986.21435757153,

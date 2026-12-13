@@ -1,6 +1,6 @@
 # E09 — Queue saturation: bounded vs unbounded queue size at sustained 1.3× overload
 
-`level 2` · scale `full` · seeds `10` · commit `7da9aa075acf` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
 
 ## Hypothesis
 
@@ -8,7 +8,7 @@ Small queues reject early but keep latency inside the SLO; large queues convert 
 
 ## Expected outcome
 
-good_pct is highest at small/moderate queue caps and lowest unbounded; p99 rises monotonically with queue cap.
+good_pct peaks at small/moderate caps (≈ capacity/offered = 77%), a cliff appears when queue_cap/μ reaches the client timeout (Little's law), and unbounded is the worst; p99 rises with cap.
 
 ## Results (mean ± 95% CI across seeds)
 
@@ -25,6 +25,8 @@ good_pct is highest at small/moderate queue caps and lowest unbounded; p99 rises
 
 | | check | evidence |
 |---|---|---|
+| ✅ | bufferbloat cliff: qcap/μ ≥ timeout (q=1000 → 2 s wait ≥ 2 s timeout) collapses goodput (<5%) | 0.7% |
+| ✅ | a tiny buffer beats none (statistical multiplexing: q_10 > q_0 by ≥5 pts) |  |
 | ✅ | p99 non-decreasing with queue size |  |
 | ✅ | unbounded queue has the lowest goodput share |  |
 
@@ -39,4 +41,4 @@ good_pct is highest at small/moderate queue caps and lowest unbounded; p99 rises
 
 ## Files
 
-`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`
+`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`
