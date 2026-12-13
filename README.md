@@ -161,6 +161,8 @@ Each run commits `report.md`, `summary.json/csv`, `raw_per_seed.csv`, gzipped ti
 | E16 | L3 | Shared-database bottleneck: scaling app replicas does not scale throughput | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E16/report.md) |
 | E17 | L3 | Cache simulation: hit ratio, DB offload and latency (Zipf popularity, LRU) | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E17/report.md) |
 | E18 | L3 | Worker-pool sizing with CPU contention (8 cores, I/O-bound handlers) | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E18/report.md) |
+| P01-secure | L10 | Defensive security probe of the mock API (secure mode) | ✅ 1/1 | probe / 1 | `20261213-023711_security-probe` | [report](results/latest/P01-secure/report.md) |
+| P01-vulnerable | L10 | Defensive security probe of the mock API (vulnerable mode) | ✅ 1/1 | probe / 1 | `20261213-023711_security-probe` | [report](results/latest/P01-vulnerable/report.md) |
 | X01 | L1 | Open-loop vs closed-loop load generation under overload | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/X01/report.md) |
 | X02 | L3 | Cache stampede (thundering herd) on a hot key: none vs single-flight vs stale-while-revalidate | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/X02/report.md) |
 <!-- RESULTS:END -->

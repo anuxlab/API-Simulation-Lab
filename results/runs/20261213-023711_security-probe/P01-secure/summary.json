@@ -1,0 +1,83 @@
+{
+  "experiment": "P01-secure",
+  "title": "Defensive security probe of the mock API (secure mode)",
+  "level": 10,
+  "scale": "probe",
+  "seeds": 1,
+  "git_sha": "83bc905c65e4",
+  "wall_s": 0.09,
+  "verdicts": [
+    {
+      "check": "secure mode behaves as designed: no weaknesses detected",
+      "pass": true,
+      "detail": "0/8 weaknesses present"
+    }
+  ],
+  "aggregate": {},
+  "findings": [
+    {
+      "check": "missing_authentication",
+      "owasp": "API2:2023 Broken Authentication",
+      "weakness_present": false,
+      "evidence": "GET /api/items/3 without credentials -> HTTP 401",
+      "remediation": "Require a valid token on every object endpoint",
+      "ms": 2
+    },
+    {
+      "check": "broken_object_level_authorization",
+      "owasp": "API1:2023 BOLA",
+      "weakness_present": false,
+      "evidence": "user1 reading user5's object -> HTTP 403",
+      "remediation": "Check object ownership server-side on every access",
+      "ms": 1
+    },
+    {
+      "check": "no_login_lockout",
+      "owasp": "API2:2023 Broken Authentication",
+      "weakness_present": false,
+      "evidence": "20 wrong passwords -> [401, 429]",
+      "remediation": "Throttle/lock after repeated failures; add per-account + per-IP limits",
+      "ms": 11
+    },
+    {
+      "check": "no_rate_limit",
+      "owasp": "API4:2023 Unrestricted Resource Consumption",
+      "weakness_present": false,
+      "evidence": "150 rapid requests -> 97 x 429 (the endpoint is rate-limited by design; expect 429s)",
+      "remediation": "Apply a rate limit with 429 + Retry-After",
+      "ms": 74
+    },
+    {
+      "check": "oversized_payload_accepted",
+      "owasp": "API4:2023 Unrestricted Resource Consumption",
+      "weakness_present": false,
+      "evidence": "POST 2 MiB -> HTTP 413",
+      "remediation": "Enforce a maximum body size (413)",
+      "ms": 3
+    },
+    {
+      "check": "verbose_error_leak",
+      "owasp": "API8:2023 Security Misconfiguration",
+      "weakness_present": false,
+      "evidence": "GET /api/boom -> HTTP 500, stack trace/secret in body: False",
+      "remediation": "Return generic errors; log details server-side",
+      "ms": 1
+    },
+    {
+      "check": "missing_security_headers",
+      "owasp": "API8:2023 Security Misconfiguration",
+      "weakness_present": false,
+      "evidence": "headers present: ['cache-control', 'x-content-type-options']",
+      "remediation": "Send X-Content-Type-Options: nosniff and Cache-Control: no-store",
+      "ms": 1
+    },
+    {
+      "check": "server_banner_disclosure",
+      "owasp": "API8:2023 Security Misconfiguration",
+      "weakness_present": false,
+      "evidence": "Server: 'api'",
+      "remediation": "Remove/obscure the Server header",
+      "ms": 1
+    }
+  ]
+}
