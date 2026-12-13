@@ -1,4 +1,5 @@
 """Client-side resilience: timeouts, retries (fixed/exp/jitter), retry budget, circuit breaker, hedging."""
+import math
 from collections import deque
 
 RETRYABLE = ("timeout", "error", "rejected", "failed", "shed")
@@ -9,8 +10,12 @@ class RetryPolicy:
         self.kind, self.max_attempts, self.base, self.cap, self.mult, self.retry_on = \
             kind, max_attempts, base, cap, mult, retry_on
 
-    def delay(self, n, rng):
+    def delay(self, n, rng, now=0.0):
         k = self.kind
+        if k == "aligned":            # retry exactly at the next 1 s window boundary (naive Retry-After)
+            return math.ceil(now) - now + 1e-4
+        if k == "aligned_jitter":
+            return math.ceil(now) - now + rng.uniform(0, 1.5)
         if k in ("none", "immediate"):
             return 0.0
         if k == "fixed":
@@ -96,6 +101,7 @@ class Client:
         req.attempt = 0
         m.inc("offered", now)
         m.tot["off." + req.cls] += 1
+        m.tot["offt@" + req.tenant] += 1
         if self.budget:
             self.budget.on_request()
         self._try(req, on_final)
@@ -110,9 +116,10 @@ class Client:
         req.attempt += 1
         m.inc("attempts", now)
         tok = [False]
-        if self.timeout:
-            req.deadline = now + self.timeout
-            sim.after(self.timeout, self._on_timeout, req, tok, fin)
+        to = self.timeout.get(req.cls) if isinstance(self.timeout, dict) else self.timeout
+        if to:
+            req.deadline = now + to
+            sim.after(to, self._on_timeout, req, tok, fin)
         if self.hedge_after:
             sim.after(self.hedge_after, self._hedge, req, tok, fin)
         self.target(req, lambda r, s: self._on_resp(r, s, tok, fin))
@@ -148,7 +155,7 @@ class Client:
         r = self.retry
         if status in r.retry_on and req.attempt < r.max_attempts and (self.budget is None or self.budget.try_retry()):
             self.m.inc("retries", self.sim.now)
-            self.sim.after(r.delay(req.attempt, self.sim.rng), self._try, req, fin)
+            self.sim.after(r.delay(req.attempt, self.sim.rng, self.sim.now), self._try, req, fin)
         else:
             if status in r.retry_on and req.attempt < r.max_attempts:
                 self.m.inc("budget_denied", self.sim.now)
@@ -168,9 +175,10 @@ class Client:
         else:
             m.inc("fail." + outcome, now)
             m.inc("failed", now)
+            m.h["fail"].add(lat)
         m.inc("final@" + req.tenant, now)
-        if m.trace_limit and len(m.trace) < m.trace_limit:
-            m.trace.append({"id": req.id, "t0": round(req.t0, 4), "cls": req.cls, "tenant": req.tenant,
+        if m.trace_limit:
+            m.trace_add({"id": req.id, "t0": round(req.t0, 4), "cls": req.cls, "tenant": req.tenant,
                             "attempts": req.attempt, "outcome": outcome, "latency_ms": round(lat * 1000, 2)})
         if fin:
             fin(req, outcome, lat)

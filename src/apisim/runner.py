@@ -1,6 +1,7 @@
 """Experiment runner: executes variants x seeds, aggregates (mean + 95% CI), writes
 config/summary/raw CSV/time-series/trace/log/plots/report for every experiment."""
 import csv
+import gzip
 import json
 import logging
 import os
@@ -73,7 +74,7 @@ def run_experiment(eid, outdir, seeds=None, scale="standard", variant_filter=Non
                         **{k: _clean(x) for k, x in res.scalars.items()}})
             if s == 1:
                 first[v["name"]] = res
-                for tr in res.trace[:300]:
+                for tr in res.trace[:150]:
                     traces.append({"variant": v["name"], **tr})
             LOG.info("variant=%s seed=%d wall=%.2fs %s", v["name"], s, wall,
                      " ".join(f"{k}={fmt(res.scalars.get(k))}" for k in spec["primary"] if k in res.scalars))
@@ -116,15 +117,15 @@ def run_experiment(eid, outdir, seeds=None, scale="standard", variant_filter=Non
         for vn, a in agg.items():
             for k, (mu, ci) in a.items():
                 wr.writerow([vn, k, _clean(mu), _clean(ci)])
-    with open(os.path.join(d, "timeseries_seed1.csv"), "w", newline="") as f:
+    with gzip.open(os.path.join(d, "timeseries_seed1.csv.gz"), "wt", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["variant", "series", "t", "value"])
         for vn, res in first.items():
             for sn, ys in res.series.items():
                 for i, y in enumerate(ys):
                     wr.writerow([vn, sn, i, _clean(round(y, 4)) if isinstance(y, float) else y])
-    with open(os.path.join(d, "trace_sample.jsonl"), "w") as f:
-        for tr in traces:
+    with gzip.open(os.path.join(d, "trace_sample.jsonl.gz"), "wt") as f:
+        for tr in sorted(traces, key=lambda r: (r["variant"], r["t0"])):
             f.write(json.dumps(tr) + "\n")
     summary = {"experiment": eid, "title": spec["title"], "level": spec["level"], "scale": scale, "seeds": seeds,
                "git_sha": git_sha(), "wall_s": round(time.time() - t_start, 2),
@@ -188,7 +189,7 @@ def write_report(d, spec, cfg, agg, verdicts, ts_plots, bar_plots, summary):
         L.append(f"![{sname}]({fn})")
     for fn in bar_plots:
         L.append(f"![{fn}]({fn})")
-    L += ["", "## Files", "", "`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv` · `trace_sample.jsonl` · `run.log`", ""]
+    L += ["", "## Files", "", "`config.json` · `summary.json` · `summary.csv` · `raw_per_seed.csv` · `timeseries_seed1.csv.gz` · `trace_sample.jsonl.gz` (unbiased reservoir sample) · `run.log`", ""]
     open(os.path.join(d, "report.md"), "w").write("\n".join(L))
 
 

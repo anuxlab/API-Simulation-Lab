@@ -1,0 +1,45 @@
+name: "11 · Scale — 100k / 1M / 10M logical requests: speed, memory, accuracy vs theory"
+on:
+  workflow_dispatch:
+    inputs:
+      commit: {type: boolean, default: true}
+permissions: {contents: write}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs: {stamp: "${{ steps.s.outputs.stamp }}"}
+    steps:
+      - id: s
+        run: echo "stamp=$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_OUTPUT"
+  bench:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {n: [100000, 1000000, 10000000]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: PYTHONPATH=src python -m apisim bench --requests ${{ matrix.n }} --out out/bench_${{ matrix.n }} 2>&1 | tee out/bench_${{ matrix.n }}.console.log
+      - run: mv out/bench_${{ matrix.n }}.console.log out/bench_${{ matrix.n }}/console.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "bench-${{ matrix.n }}", path: "out/bench_${{ matrix.n }}"}
+  publish:
+    needs: [prepare, bench]
+    if: ${{ always() && inputs.commit && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency: {group: publish-results, cancel-in-progress: false}
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "bench-*", path: _dl}
+      - run: |
+          DEST="results/runs/${{ needs.prepare.outputs.stamp }}_scale-benchmark"; mkdir -p "$DEST"
+          for d in _dl/bench-*; do id=$(python -c "import json,sys;print(json.load(open('$d/summary.json'))['experiment'])"); mkdir -p "$DEST/$id"; cp -r "$d"/. "$DEST/$id/"; done
+          bash tools/commit_results.sh "results(scale-benchmark): ${{ needs.prepare.outputs.stamp }}"

@@ -1,0 +1,18 @@
+name: "12 · Everything — full simulation suite (49 experiments in a parallel matrix)"
+on:
+  workflow_dispatch:
+    inputs:
+      scale: {description: "quick = smoke (2 seeds, short) | standard = 5 seeds | full = 10 seeds, 2x duration", type: choice, options: [quick, standard, full], default: standard}
+      seeds: {description: "Override seeds per variant (blank = scale default)", default: ""}
+      commit: {description: "Commit outputs back to the repo", type: boolean, default: true}
+permissions: {contents: write}
+jobs:
+  go:
+    permissions: {contents: write}
+    uses: ./.github/workflows/_run-sim.yml
+    with:
+      experiments: '["A01", "A02", "A03", "A04", "A05", "E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23", "E24", "E25", "E26", "E27", "E28", "E29", "E30", "E31", "E32", "E33", "E35", "E36", "S01", "S02", "S03", "S04", "S05", "S06", "S07", "X01", "X02"]'
+      tag: full-suite
+      scale: ${{ inputs.scale }}
+      seeds: ${{ inputs.seeds }}
+      commit: ${{ inputs.commit }}

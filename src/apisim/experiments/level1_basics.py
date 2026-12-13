@@ -31,11 +31,12 @@ def e01(v, seed, ctx):
 @experiment("E02", 1, "Concurrent burst: 1,000 requests arrive at t=0",
             "Makespan and tail latency of a simultaneous burst fall ~linearly with worker count until the burst fits "
             "in the pool; the last request waits ≈ N·S/c.",
-            "makespan ≈ 1000×20ms/c: c=1→20 s, 10→2 s, 50→0.4 s; p99 shrinks accordingly.",
+            "makespan ≈ 1000×20ms/c for small c (20 s, 2 s) but the naive formula UNDER-estimates it increasingly as c grows (straggler effect: c=200 → ≈2× theory, since the last of ~5 random service rounds per worker decides the finish).",
             lambda c: [{"name": f"workers_{n}", "workers": n} for n in (1, 10, 50, 200)],
-            primary=("makespan_s", "p50_ms", "p99_ms"), plots=("ok_rps", "queue"),
+            primary=("makespan_s", "makespan_theory_s", "straggler_factor", "p99_ms"), plots=("ok_rps", "queue"),
             verify=lambda a: [chk("more workers → shorter makespan", g(a, "workers_1", "makespan_s") > g(a, "workers_10", "makespan_s") > g(a, "workers_50", "makespan_s"), ""),
-                              chk("makespan(c=10) within 25% of N·S/c = 2 s", abs(g(a, "workers_10", "makespan_s") - 2.0) < 0.5, f"{g(a,'workers_10','makespan_s'):.2f}s")])
+                              chk("makespan(c=10) within 25% of N·S/c = 2 s", abs(g(a, "workers_10", "makespan_s") - 2.0) < 0.5, f"{g(a,'workers_10','makespan_s'):.2f}s"),
+                              chk("straggler effect: naive N·S/c under-estimates makespan by ≥1.5× at c=200", g(a, "workers_200", "straggler_factor") > 1.5, f"{g(a,'workers_200','straggler_factor'):.2f}×")])
 def e02(v, seed, ctx):
     D = 40
     w, s = api_world(seed, D, workers=v["workers"], svc=exp_dist(), per_bin_latency=True)
@@ -44,6 +45,8 @@ def e02(v, seed, ctx):
     w.run()
     r = w.result()
     r.scalars["makespan_s"] = w.m.h["ok"].max     # all arrive at t=0 => max latency = makespan
+    r.scalars["makespan_theory_s"] = 1000 * SVC_MEAN / v["workers"]          # naive N·S/c (means only)
+    r.scalars["straggler_factor"] = r.scalars["makespan_s"] / r.scalars["makespan_theory_s"]
     return r
 
 
@@ -91,14 +94,15 @@ def e04(v, seed, ctx):
 @experiment("E05", 1, "Request-size variation and head-of-line blocking",
             "At equal mean service demand, a size mix with rare very large requests inflates tail latency (head-of-line blocking); "
             "shortest-job-first lowers median latency but starves large jobs.",
-            "bimodal/pareto p99 ≫ uniform p99 at ρ=0.8; SJF p50 < FIFO p50.",
+            "bimodal/pareto p99 ≫ uniform p99 at ρ=0.8; SJF cuts MEAN latency by ~25% (the large jobs wait) but leaves p99 essentially unchanged.",
             lambda c: [{"name": "uniform_fifo", "size": 1.0, "disc": "fifo"},
                        {"name": "bimodal_fifo", "size": {"type": "bimodal", "mean": 1.0, "p_big": 0.05, "ratio": 20}, "disc": "fifo"},
                        {"name": "bimodal_sjf", "size": {"type": "bimodal", "mean": 1.0, "p_big": 0.05, "ratio": 20}, "disc": "sjf"},
                        {"name": "pareto_fifo", "size": {"type": "pareto", "mean": 1.0, "alpha": 1.8}, "disc": "fifo"}],
             primary=("p50_ms", "p99_ms", "mean_ms"), plots=("p99_ms",),
             verify=lambda a: [chk("bimodal p99 > uniform p99", g(a, "bimodal_fifo", "p99_ms") > 1.5 * g(a, "uniform_fifo", "p99_ms"), ""),
-                              chk("SJF lowers median vs FIFO", g(a, "bimodal_sjf", "p50_ms") < g(a, "bimodal_fifo", "p50_ms"), "")])
+                              chk("SJF lowers MEAN latency ≥15% vs FIFO", g(a, "bimodal_sjf", "mean_ms") < 0.85 * g(a, "bimodal_fifo", "mean_ms"), f"{g(a,'bimodal_sjf','mean_ms'):.0f} vs {g(a,'bimodal_fifo','mean_ms'):.0f} ms"),
+                              chk("…but SJF does not fix the tail (p99 within ±15% of FIFO)", abs(g(a, "bimodal_sjf", "p99_ms") / g(a, "bimodal_fifo", "p99_ms") - 1) < 0.15, "")])
 def e05(v, seed, ctx):
     D = ctx.d(120)
     w, s = api_world(seed, D, workers=WORKERS, svc=exp_dist(), disc=v["disc"])
@@ -110,10 +114,10 @@ def e05(v, seed, ctx):
 # ---------------------------------------------------------------- E06
 @experiment("E06", 1, "Service-time distributions at identical mean",
             "Same mean service time and utilisation, different variability: p99 latency is dominated by the service-time tail (Pollaczek–Khinchine).",
-            "p99: const < uniform < exp < lognormal(cv=2) < pareto(α=1.8) at ρ=0.8.",
+            "p99: const < uniform < exp < {lognormal cv=2, pareto α=1.8} at ρ=0.8. Pareto's signature is not p99 but its huge seed-to-seed variance (infinite variance ⇒ wide CI) and its extreme p99.9.",
             lambda c: [{"name": n, "d": d} for n, d in [("const", {"type": "const"}), ("uniform", {"type": "uniform"}), ("exp", {"type": "exp"}),
                                                         ("lognormal_cv2", {"type": "lognormal", "cv": 2.0}), ("pareto_a1.8", {"type": "pareto", "alpha": 1.8})]],
-            primary=("p50_ms", "p99_ms", "mean_ms"), plots=("p99_ms",),
+            primary=("p50_ms", "p99_ms", "p999_ms", "mean_ms"), plots=("p99_ms",),
             verify=lambda a: [chk("p99 ordering const < exp < lognormal", g(a, "const", "p99_ms") < g(a, "exp", "p99_ms") < g(a, "lognormal_cv2", "p99_ms"), ""),
                               chk("pareto tail worse than exp", g(a, "pareto_a1.8", "p99_ms") > g(a, "exp", "p99_ms"), "")])
 def e06(v, seed, ctx):
@@ -132,7 +136,8 @@ def e06(v, seed, ctx):
             lambda c: [{"name": "open_750rps", "mode": "open"}, {"name": "closed_750users_think1s", "mode": "closed"}],
             primary=("p99_ms", "good_pct", "max_queue"), plots=("p99_ms", "queue"),
             verify=lambda a: [chk("open-loop p99 ≫ closed-loop p99", g(a, "open_750rps", "p99_ms") > 3 * g(a, "closed_750users_think1s", "p99_ms"), ""),
-                              chk("closed-loop queue bounded by #users", g(a, "closed_750users_think1s", "max_queue") <= 750, "")])
+                              chk("closed-loop queue bounded by #users", g(a, "closed_750users_think1s", "max_queue") <= 750, ""),
+                              chk("coordinated omission: throughput looks identical (±2%) although latency differs 100×", abs(g(a, "open_750rps", "ok_rps") / g(a, "closed_750users_think1s", "ok_rps") - 1) < 0.02, "a throughput-only dashboard cannot tell the two apart")])
 def x01(v, seed, ctx):
     D = ctx.d(120)
     w, s = api_world(seed, D, workers=WORKERS, svc=exp_dist())

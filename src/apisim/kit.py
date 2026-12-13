@@ -83,6 +83,7 @@ class World:
             "p50_ms": h.q(0.50) * 1000,
             "p95_ms": h.q(0.95) * 1000,
             "p99_ms": h.q(0.99) * 1000,
+            "p999_ms": h.q(0.999) * 1000,
             "mean_ms": h.mean() * 1000,
             "rejected_pct": 100 * tot["fail.rejected"] / off,
             "timeout_pct": 100 * tot["fail.timeout"] / off,
@@ -127,6 +128,6 @@ class World:
 
 def api_world(seed, duration, **kw):
     """Standard single-API world; returns (world, main service)."""
-    w = World(seed, duration, **{k: kw.pop(k) for k in list(kw) if k in ("slo", "drain", "trace", "per_bin_latency")})
+    w = World(seed, duration, **{k: kw.pop(k) for k in list(kw) if k in ("slo", "drain", "trace", "per_bin_latency", "bin_s")})
     svc = w.service("api", main=True, **kw)
     return w, svc

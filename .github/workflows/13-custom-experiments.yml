@@ -1,0 +1,36 @@
+name: "13 · Custom — pick experiments, seeds and scale (e.g. 'E21 E23' with 30 seeds)"
+on:
+  workflow_dispatch:
+    inputs:
+      experiments: {description: "Space/comma separated IDs (E21 S01 A04) or levels (L4)", required: true, default: "E21"}
+      scale: {type: choice, options: [quick, standard, full], default: full}
+      seeds: {description: "Seeds per variant (blank = scale default). Use 30 for tight confidence intervals.", default: ""}
+      commit: {type: boolean, default: true}
+permissions: {contents: write}
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    outputs: {ids: "${{ steps.p.outputs.ids }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - id: p
+        env: {EXPS: "${{ inputs.experiments }}", PYTHONPATH: src}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from apisim.cli import load_all, expand
+          reg = load_all()
+          print("ids=" + json.dumps(expand([os.environ["EXPS"]], reg)))
+          PY
+  go:
+    needs: parse
+    permissions: {contents: write}
+    uses: ./.github/workflows/_run-sim.yml
+    with:
+      experiments: ${{ needs.parse.outputs.ids }}
+      tag: custom
+      scale: ${{ inputs.scale }}
+      seeds: ${{ inputs.seeds }}
+      commit: ${{ inputs.commit }}

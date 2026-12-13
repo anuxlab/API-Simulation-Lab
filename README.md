@@ -1,8 +1,147 @@
-# api-chaos-lab (DRAFT 1)
+<p align="center">
+  <img src="assets/logo.svg" alt="API Chaos Lab" width="640"/>
+</p>
 
-Work in progress. See DRAFT_NOTES.md.
+<p align="center">
+  <a href="https://github.com/anuxlab/API-Simulation-Lab/actions/workflows/00-ci-validate.yml"><img alt="CI" src="https://github.com/anuxlab/API-Simulation-Lab/actions/workflows/00-ci-validate.yml/badge.svg"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white">
+  <img alt="Dependencies" src="https://img.shields.io/badge/runtime%20deps-0-brightgreen">
+  <img alt="Experiments" src="https://img.shields.io/badge/experiments-50-0072B2">
+  <img alt="Workflows" src="https://img.shields.io/badge/workflows-14%20manual%20%2B%20CI-2088FF?logo=githubactions&logoColor=white">
+  <img alt="Runner" src="https://img.shields.io/badge/runs%20on-free%20GitHub%20runners-181717?logo=github">
+  <img alt="k6" src="https://img.shields.io/badge/k6-open%20model-7D64FF?logo=k6&logoColor=white">
+  <img alt="Locust" src="https://img.shields.io/badge/Locust-supported-1B7F3A">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+</p>
+
+<h3 align="center">Simulate API overload. Break it safely. Learn how to fix it.</h3>
+
+<p align="center">
+A zero-dependency <b>discrete-event simulator</b> plus a <b>hybrid real-load test-bench</b> for studying overload, retry storms,
+cascading failure, abuse, <b>AI-agent</b> and <b>data-pipeline</b> workloads — built to run <b>entirely on free GitHub Actions runners</b>,
+with every run committing its raw logs, CSVs, plots and summaries back to the repository.
+</p>
+
+---
+
+## Table of contents
+[Why](#why-this-exists) · [At a glance](#at-a-glance) · [Quick start](#quick-start) · [Architecture](#architecture) · [Experiment catalogue](#experiment-catalogue) · [Workflows](#github-actions-workflows) · [Results](#latest-results) · [Key findings](#key-findings) · [Validation](#validation-does-the-simulator-match-reality) · [Benchmarks](#scale-and-speed) · [Commands](#command-reference) · [Repo layout](#repository-layout) · [Methodology](#methodology) · [Limitations](#limitations-and-safe-use) · [Roadmap](#roadmap) · [References](#references) · [License](#license)
+
+## Why this exists
+
+Traffic is increasingly produced by **machines**: cron fleets, ETL pipelines, webhooks and **AI agents** that loop, fan out to dozens of tools and retry aggressively. The failure modes — goodput collapse, retry amplification, metastable failure, quota exhaustion, abuse — are well documented but hard to *feel* until you cause one. This lab lets you cause them deliberately, cheaply and reproducibly, then compare the **policies** (queueing, admission, retries, breakers, routing, scaling, shedding) that prevent them.
+
+> The goal is **not** "we simulated 10 million requests". It is: *under this workload, policy A gives p99 = X and goodput = Y while policy B collapses — here is why, here is the evidence, here is the config.*
+
+## At a glance
+
+| | |
+|---|---|
+| **Experiments** | **50** in 8 levels (beginner → research), each with hypothesis, variants, seeds, 95 % CIs and **executable hypothesis checks** |
+| **Engine** | Stdlib-only DES · ~230 k events/s · **1 M logical requests ≈ 9 s, 16 MB RAM** · deterministic by seed |
+| **Fidelity** | Matches Erlang-C (M/M/c) mean latency within **0.2 – 1.5 %** (ρ 0.2–0.95, 10 seeds, GitHub runner) |
+| **Sim-to-real** | Calibrated twin predicted a real server's p50 within 11.5 %, p95 within 8 %, throughput within 2 % |
+| **Real-load tools** | stdlib open-loop generator · **k6** (`constant-arrival-rate`) · **Locust** against a mock API with 429 / 503 / 500 / lockout |
+| **Security** | 7 abuse/DoS scenarios + a defensive, OWASP-API-Top-10-mapped probe (7 planted weaknesses found, 0 in secure mode) |
+| **Agentic / pipelines** | LLM RPM/TPM quotas · runaway loops (denial-of-wallet) · tool fan-out · poison messages & DLQ · bulk fetching |
+| **Automation** | 14 manual workflows + CI; matrix-parallel; raw logs + data **committed back** |
+| **Tests** | 14 unit/statistical tests; 152 hypothesis checks in the all-experiment smoke run |
+
+## Quick start
+
+### A) On GitHub (no install)
+1. **Fork** this repo → *Settings → Actions → General → Workflow permissions → Read and write*.
+2. *Actions → `01 · Beginner …` → **Run workflow*** (try `scale = quick` first).
+3. A minute later a commit appears under `results/runs/<stamp>_<tag>/`; open `results/latest/E07/report.md`.
+
+### B) Locally (Python ≥ 3.9, nothing to install)
+```bash
+git clone https://github.com/anuxlab/API-Simulation-Lab && cd API-Simulation-Lab
+export PYTHONPATH=src
+python -m apisim list
+python -m apisim run E21 --scale quick --seeds 2     # retry storm / metastable failure
+python -m apisim run L2  --scale standard             # a whole level
+open results/runs/local/E21/report.md                 # tables, ✅/❌ checks, SVG plots
+```
+
+### C) Real load against the mock API
+```bash
+python mock_api/server.py --port 8080 --workers 8 --service-ms 20 --max-queue 64 &
+python loadgen/run_sweep.py --tool stdlib --rates 20,200,360,600 --duration 10 --out data/hybrid_measurements.json
+APISIM_HYBRID_DATA=data/hybrid_measurements.json python -m apisim run E34   # digital-twin check
+k6 run -e RPS=200 loadgen/k6_script.js                                       # or Locust: see wiki
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph W[Workload]
+    OL[Open-loop · Poisson/profiles]
+    CL[Closed-loop users]
+    RF[classes · tenants · sizes]
+  end
+  subgraph C[Client policies]
+    T[Timeout] --> R[Retry: fixed·exp·jitter] --> B[Budget] --> BR[Breaker] --> H[Hedge]
+  end
+  subgraph G[Gateway / control]
+    A[Admission: token bucket·AIMD·shed]
+    LB[Balancer: rr·lc·p2c·ewma]
+    AS[Autoscaler: reactive·predictive·backlog]
+  end
+  subgraph S[Services]
+    Q[Queue: fifo·lifo·prio·sjf·edf·DRR] --> P[Worker pool]
+    P --> D[(DB · cache · fan-out · LLM)]
+  end
+  W --> C --> G --> S --> M[(Metrics → CSV · JSON · SVG · logs)]
+```
+
+Hybrid path: `k6 / Locust / stdlib → mock_api (127.0.0.1) → measurements.json → E34 digital twin`. Details: see the **[Wiki → Architecture](../../wiki/Architecture)**.
+
+## Experiment catalogue
+
+| Level | IDs | Theme | Questions answered |
+|---|---|---|---|
+| **1 Fundamentals** | E01–E06, X01 | Lifecycle, arrivals, distributions | Where is the knee? Why do tails ≠ means? Open vs closed loop? |
+| **2 Overload** | E07–E12 | Spikes, queues, admission, backpressure | Why does a 6 s spike cost 38 s? What size queue? Who should fail? |
+| **3 Distributed** | E13–E18, X02 | LB, heterogeneity, fan-out, shared DB, cache, stampede, pools | Does adding replicas help? How does fan-out amplify tails? |
+| **4 Resilience** | E19–E24 | Failures, timeouts, retries, breakers, cascades, recovery | Which retry policy is safe? What stops a cascade? How long to drain? |
+| **5 Research** | E25–E30 | Adaptive limits, gray failure, EDF, fairness, autoscaling, Pareto | Can limits adapt? Is predictive scaling worth it? |
+| **6 Frontier** | E31–E36 | Forecasting, Q-learning, digital twin, multi-region, self-healing | Does RL beat heuristics (honestly)? Is failover safe? |
+| **7 Security** | S01–S07 | Credential stuffing, complexity DoS, slowloris, cache-busting, enumeration, retry herd, fail-open | Which defence stops the abuse *without* hurting users? |
+| **8 Agentic & pipelines** | A01–A05 | LLM quotas, runaway loops, tool fan-out, poison messages, bulk fetch | How do agents break APIs — and how do we protect both sides? |
+| **9 Scale** | B-100k/1M/10M | Speed, memory, accuracy | How far can a pure-Python DES go? |
+| **10 Probe** | P01 | Real mock API, vulnerable vs secure | Does the probe catch planted weaknesses? |
+
+Full per-experiment hypotheses, designs and expected outcomes: **[Wiki → Experiment catalogue](../../wiki)** (generated from the code by `tools/gen_catalog.py`).
+
+## GitHub Actions workflows
+
+All manual (`workflow_dispatch`); CI also runs on pull requests. Every simulation workflow takes `scale` (quick / standard / full), `seeds`, `commit`.
+
+| # | Workflow | Runs | Matrix |
+|---|---|---|---|
+| 00 | `00-ci-validate` | tests + smoke of every experiment | – |
+| 01 | `01-fundamentals` | E01–E06, X01 | 7 |
+| 02 | `02-overload-queues` | E07–E12 | 6 |
+| 03 | `03-distributed-architecture` | E13–E18, X02 | 7 |
+| 04 | `04-resilience-chaos` | E19–E24 | 6 |
+| 05 | `05-research-optimization` | E25–E30 | 6 |
+| 06 | `06-intelligent-systems` | E31–E33, E35, E36 | 5 |
+| 07 | `07-security-abuse-simulation` | S01–S07 | 7 |
+| 08 | `08-security-probe-real` | real mock API, vulnerable vs secure | 2 |
+| 09 | `09-agentic-and-pipelines` | A01–A05 | 5 |
+| 10 | `10-hybrid-real-load` | **stdlib / k6 / Locust** → digital twin E34 | 3 |
+| 11 | `11-scale-benchmark` | 100 k / 1 M / 10 M logical requests | 3 |
+| 12 | `12-full-suite` | all 49 simulation experiments | 49 |
+| 13 | `13-custom-experiments` | your IDs / levels / seeds | n |
+
+Each run commits `report.md`, `summary.json/csv`, `raw_per_seed.csv`, gzipped time-series and traces, `run.log`/`console.log` and SVG plots to `results/runs/<UTC stamp>_<tag>/<EXP>/`, refreshes `results/latest/`, and updates the table below.
+
+## Latest results
 
 <!-- RESULTS:START -->
+<<<<<<< Updated upstream
 | ID | Level | Experiment | Hypothesis checks | Scale / seeds | Latest run | Report |
 |---|---|---|---|---|---|---|
 | E01 | L1 | Sequential requests (closed loop, 1 client) | ✅ 3/3 | full / 10 | `20261212-035506_fundamentals` | [report](results/latest/E01/report.md) |
@@ -18,4 +157,103 @@ Work in progress. See DRAFT_NOTES.md.
 | E11 | L2 | Admission control: 429 rate limiting vs 503 load-shedding vs priority-aware shedding | ✅ 2/2 | full / 10 | `20261212-035743_overload` | [report](results/latest/E11/report.md) |
 | E12 | L2 | Backpressure: unbounded buffer vs drop-on-full vs blocking the producer | ✅ 4/4 | full / 10 | `20261212-035743_overload` | [report](results/latest/E12/report.md) |
 | X01 | L1 | Open-loop vs closed-loop load generation under overload | ✅ 2/2 | full / 10 | `20261212-035506_fundamentals` | [report](results/latest/X01/report.md) |
+=======
+_No runs committed yet — trigger a workflow from the **Actions** tab._
+>>>>>>> Stashed changes
 <!-- RESULTS:END -->
+
+## Key findings
+
+*Rows 1–4 are **validated on GitHub-hosted runners** (10 seeds, `full` scale — see [Validation report](../../wiki/Validation-Report-Run-1)). Rows 5–10 come from **development runs** (3 seeds, sandbox; all checks passing) and will be superseded by the first executions of workflows 03–09.*
+
+| # | Finding | Evidence |
+|---|---|---|
+| 1 | A **6-second spike** leaves an unbounded-queue service with **zero goodput for ~38 s**; a bounded queue recovers in 0.5 s | E07: 37.7 ± 0.5 s vs 0.5 s; 20,984 zombie responses |
+| 2 | The queue **cliff = queue size ÷ service rate ≥ client timeout** (Little's law) | E09: q=200 → 75.9 % good; q=1000 → **0.7 %** |
+| 3 | Under overload, **LIFO or a 200 ms queue timeout rescue ~2/3 of traffic**; FIFO delivers < 2 % | E10 |
+| 4 | Open- and closed-loop generators show **identical throughput, 120× different latency** | X01: 500.6 rps both; p99 79 s vs 0.65 s |
+| 5 † | A **static rate limit** is right for exactly one capacity; an **AIMD limiter** tracks it | E25 |
+| 6 | **Failover without headroom is worse than no failover** | E35: 61 % vs 87 % overall |
+| 7 | An **arrival-rate autoscaler is blind to a degraded dependency**; a backlog-aware one cuts backlog peak 75 % | A04 |
+| 8 † | **Semantic loop detection** removes ~90 % of agent token waste with no success loss; blunt step caps kill legitimate long tasks | A02 |
+| 9 † | Retry **backoff trades tail latency for politeness**; naive retries spend ~28 calls per task against an LLM quota | A01 |
+| 10 † | Without backoff a lone client finishes *sooner* — by burning **42 attempts per page**: individually rational, collectively harmful | A05 |
+
+More: **[Wiki → Innovative learnings](../../wiki/Innovative-Learnings)**.
+
+## Validation: does the simulator match reality?
+
+| Check | Result |
+|---|---|
+| M/M/c mean latency vs Erlang-C (E03, 10 seeds, GitHub runner) | ratio **0.998 – 1.015** for ρ = 0.2…0.95 |
+| M/M/1 (unit test) | 101.3 ms vs 100.0 ms analytic |
+| Request conservation (13 experiments × all seeds) | error **0.0000** |
+| Backlog drain time (E24) | simulated 70 s = theory λT/(μ−λ) |
+| Digital twin vs real mock API (local, stdlib generator) | p50 ≤ 11.5 %, p95 ≤ 8.1 %, throughput ≤ 2 % off |
+
+The first-run audit also **caught eight issues in our own experiments** (e.g. a variant that was bit-identical to another; a biased trace sampler) — all fixed and turned into regression checks.
+
+## Scale and speed
+
+| Logical requests | Wall time | Events/s | Peak RSS | Accuracy vs theory |
+|---|---|---|---|---|
+| 1,000,000 | **≈ 9 s** (1-vCPU dev sandbox) | ~230 k | 16 MB | mean −0.2 % |
+| 10,000,000 | workflow 11 (≈ 90 s expected) | – | – | – |
+
+GitHub runners ran the same engine several times faster than the sandbox (13-experiment smoke suite: ~9 s).
+
+## Command reference
+
+```bash
+python -m apisim list                      # experiments
+python -m apisim run <IDs|L1..L8|all> [--scale quick|standard|full] [--seeds N] [--out DIR]
+python -m apisim bench --requests 10000000 # scale benchmark
+python -m apisim report                    # rebuild results/INDEX.md + README table
+python -m unittest discover -s tests -v    # tests
+python tools/gen_catalog.py docs/catalog   # regenerate the catalogue
+python mock_api/server.py --secure 1       # real mock API (secure|vulnerable)
+python loadgen/run_sweep.py --tool stdlib|k6|locust --out data/hybrid_measurements.json
+python security/probe.py --mode vulnerable|secure --out DIR
+```
+
+## Repository layout
+
+```
+.github/workflows/  00 CI · 01–07 · 08 probe · 09 agentic · 10 hybrid · 11 scale · 12 all · 13 custom · _run-sim (reusable)
+src/apisim/         engine · core · resilience · workload · policies · metrics · kit · runner · report · bench · experiments/
+mock_api/ loadgen/ security/   real HTTP mock · k6 · Locust · stdlib generator · defensive probe
+results/            runs/<stamp>_<tag>/<EXP>/…  ·  latest/  ·  INDEX.md
+tests/ tools/ docs/ assets/
+```
+
+## Methodology
+
+Hypothesis-driven, multi-seed (95 % CIs), common random numbers across variants, p50/p95/p99/**p99.9** + **goodput** (not just throughput), and **executable checks** that encode each hypothesis so a regression or a wrong belief fails loudly. See **[Wiki → Methodology](../../wiki/Experiment-Design-Methodology)** and **[Assumptions & limitations](../../wiki/Assumptions-and-Limitations)**.
+
+## Limitations and safe use
+
+* Request-level model: no packet loss, TLS, DNS, kernel/GC effects. Calibrate with E34 before trusting absolute numbers.
+* Learned controllers are *baselines* (tabular Q-learning currently trails tuned heuristics — reported, not hidden).
+* **Security scenarios are defensive and simulated;** the probe and load tools target only the bundled mock on `127.0.0.1`. **Never** point them at systems you do not own or lack written permission to test. See **[Security, ethics and safe use](../../wiki/Security-Ethics-and-Safe-Use)**.
+
+## Roadmap
+
+First GitHub runs of workflows 03–13 · trace-driven workloads · retention tooling · stronger RL controllers · metastability early-warning · dollar-cost Pareto search. Details: **[Wiki → Roadmap](../../wiki/Roadmap-and-Research-Directions)**.
+
+## References
+
+1. Beyer et al., *Site Reliability Engineering* (O'Reilly, 2016) — ch. 21 *Handling Overload*, ch. 22 *Addressing Cascading Failures*.
+2. Bronson et al., "Metastable Failures in Distributed Systems," HotOS 2021; Huang et al., "Metastable Failures in the Wild," OSDI 2022.
+3. Maurer, "Fail at Scale," ACM Queue 2015; Nichols & Jacobson, "Controlling Queue Delay," ACM Queue 2012.
+4. Dean & Barroso, "The Tail at Scale," CACM 2013.
+5. Brooker, "Timeouts, retries, and backoff with jitter," Amazon Builders' Library.
+6. Schroeder, Wierman, Harchol-Balter, "Open Versus Closed: A Cautionary Tale," NSDI 2006.
+7. Little (1961); Kleinrock, *Queueing Systems* (1975); Harchol-Balter, *Performance Modeling and Design of Computer Systems* (2013).
+8. Jain, Chiu, Hawe, DEC-TR-301 (1984) — fairness index.
+9. OWASP, *API Security Top 10 — 2023*.
+10. Grafana k6 docs (constant-arrival-rate) · Locust docs · SimPy docs · GitHub Actions docs.
+
+Full list with notes: **[Wiki → References](../../wiki/References)**.
+
+## License
+MIT — see [LICENSE](LICENSE). Contributions welcome: [Wiki → Contributing](../../wiki/Contributing).

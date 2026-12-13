@@ -39,6 +39,9 @@ def main(argv=None):
     r.add_argument("--seeds", type=int, default=None)
     r.add_argument("--scale", choices=["quick", "standard", "full"], default="standard")
     r.add_argument("--out", default="results/runs/local")
+    b = sub.add_parser("bench")
+    b.add_argument("--requests", type=int, default=1000000)
+    b.add_argument("--out", default="results/runs/local/bench")
     rp = sub.add_parser("report")
     rp.add_argument("--results", default="results")
     rp.add_argument("--readme", default="README.md")
@@ -59,6 +62,9 @@ def main(argv=None):
         print(f"\n== {len(sums)} experiments | checks passed {npass} | failed {len(bad)}")
         for b in bad:
             print("  FAILED CHECK:", b)
+    elif a.cmd == "bench":
+        from .bench import run_bench
+        run_bench(a.requests, a.out)
     elif a.cmd == "report":
         from .report import build_index
         build_index(a.results, a.readme)

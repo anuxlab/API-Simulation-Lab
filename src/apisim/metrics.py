@@ -105,9 +105,15 @@ class Metrics:
     def gauge(self, name, t, v):
         self.g[name][int(t / self.bin)] = v
 
-    def log(self, **kw):
+    def trace_add(self, entry):
+        """Reservoir sampling (Algorithm R): an unbiased sample of requests over the WHOLE run."""
+        self._tn = getattr(self, "_tn", 0) + 1
         if len(self.trace) < self.trace_limit:
-            self.trace.append(kw)
+            self.trace.append(entry)
+        else:
+            j = self._rng.randrange(self._tn)
+            if j < self.trace_limit:
+                self.trace[j] = entry
 
     # --- extraction -----------------------------------------------------
     def series(self, name, nbins, rate=True):

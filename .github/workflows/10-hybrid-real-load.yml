@@ -1,0 +1,70 @@
+name: "10 · Hybrid — real load (stdlib / k6 / Locust) against the mock API + digital-twin validation (E34)"
+on:
+  workflow_dispatch:
+    inputs:
+      rates:    {description: "Offered request rates (rps), comma separated", default: "20,100,200,300,360,400,460,600"}
+      duration: {description: "Seconds per rate step", default: "20"}
+      workers:  {description: "Mock API worker slots", default: "8"}
+      service_ms: {description: "Mean service time (ms)", default: "20"}
+      max_queue: {description: "Mock API max waiting requests before 503", default: "64"}
+      commit:   {type: boolean, default: true}
+permissions: {contents: write}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs: {stamp: "${{ steps.s.outputs.stamp }}"}
+    steps:
+      - id: s
+        run: echo "stamp=$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_OUTPUT"
+  sweep:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {tool: [stdlib, k6, locust]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - if: matrix.tool == 'k6'
+        uses: grafana/setup-k6-action@v1
+      - if: matrix.tool == 'locust'
+        run: pip install locust
+      - name: Start mock API
+        run: |
+          mkdir -p out
+          python mock_api/server.py --port 8080 --workers ${{ inputs.workers }} --service-ms ${{ inputs.service_ms }} --max-queue ${{ inputs.max_queue }} > out/server.log 2>&1 &
+          curl -s --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:8080/health
+      - name: Sweep with ${{ matrix.tool }}
+        run: |
+          python loadgen/run_sweep.py --tool ${{ matrix.tool }} --rates "${{ inputs.rates }}" --duration ${{ inputs.duration }} \
+            --workers ${{ inputs.workers }} --service-ms ${{ inputs.service_ms }} --max-queue ${{ inputs.max_queue }} \
+            --out out/measurements_${{ matrix.tool }}.json 2>&1 | tee out/sweep_${{ matrix.tool }}.console.log
+          curl -s http://127.0.0.1:8080/metrics > out/server_metrics_${{ matrix.tool }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "meas-${{ matrix.tool }}", path: out}
+  twin:
+    needs: [prepare, sweep]
+    if: ${{ always() && inputs.commit && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency: {group: publish-results, cancel-in-progress: false}
+    permissions: {contents: write}
+    env: {PYTHONPATH: src}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "meas-*", path: _dl}
+      - name: Digital-twin validation (E34) per tool, then commit
+        run: |
+          for d in _dl/meas-*; do
+            tool="${d#_dl/meas-}"
+            [ -f "$d/measurements_$tool.json" ] || { echo "no data for $tool"; continue; }
+            RUN="results/runs/${{ needs.prepare.outputs.stamp }}_hybrid-$tool"
+            APISIM_HYBRID_DATA="$d/measurements_$tool.json" python -m apisim run E34 --scale standard --seeds 5 --out "$RUN"
+            cp -r "$d"/. "$RUN/E34/real_measurements/"
+          done
+          bash tools/commit_results.sh "results(hybrid): ${{ needs.prepare.outputs.stamp }}"

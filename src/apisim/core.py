@@ -40,6 +40,9 @@ class Queue:
         elif d == "sjf":
             self._seq += 1
             heapq.heappush(self.h, (item[0].cost, self._seq, item))
+        elif d == "edf":      # earliest deadline first (deadline snapshot at enqueue)
+            self._seq += 1
+            heapq.heappush(self.h, (item[3] if item[3] is not None else 1e18, self._seq, item))
         elif d == "fair":
             t = item[0].tenant
             dq = self.qs.get(t)
@@ -59,7 +62,7 @@ class Queue:
             return self.d.popleft()
         if d == "lifo":
             return self.d.pop()
-        if d in ("prio", "sjf"):
+        if d in ("prio", "sjf", "edf"):
             return heapq.heappop(self.h)[2]
         while True:  # DRR
             t = self.active[0]
@@ -85,7 +88,7 @@ class Service:
     """
 
     def __init__(self, sim, m, name, workers=10, svc=0.02, qcap=None, disc="fifo", handler=None,
-                 drop_expired=False, max_wait=None, fail_p=0.0, admit=None, quantum=1.0, weights=None):
+                 drop_expired=False, max_wait=None, fail_p=0.0, admit=None, quantum=1.0, weights=None, slow=None, fail_fn=None):
         self.sim, self.m, self.name = sim, m, name
         self.workers, self.qcap, self.handler = workers, qcap, handler
         self.dist = make_dist(svc)
@@ -99,6 +102,8 @@ class Service:
         self._ws, self._wst = 0.0, 0.0
         self._area_mark = 0.0
         self.gen = 0      # incremented on crash: in-flight work is lost
+        self.fail_fn = fail_fn  # optional per-request failure predicate (e.g. poison messages)
+        self.slow = slow  # optional contention hook: slow(busy)->service-time multiplier
 
     # --- accounting -----------------------------------------------------
     def _acc(self):
@@ -153,6 +158,8 @@ class Service:
         self._acc()
         self.busy += 1
         dur = self.dist(self.sim.rng) * req.cost / self.speed
+        if self.slow is not None:
+            dur *= self.slow(self.busy)
         self.sim.after(dur, self._local_done, req, cb, self.gen)
 
     def _local_done(self, req, cb, gen):
@@ -170,7 +177,7 @@ class Service:
         self.busy -= 1
         if status != "ok":
             status = "error"
-        elif self.fail_p and self.sim.rng.random() < self.fail_p:
+        elif (self.fail_p and self.sim.rng.random() < self.fail_p) or (self.fail_fn is not None and self.fail_fn(req)):
             status = "error"
         self.m.inc(self.name + (".done" if status == "ok" else ".err"), self.sim.now)
         cb(req, status)
@@ -211,6 +218,7 @@ class LoadBalancer:
         self.w = weights or [1] * len(backends)
         self._cw = [0.0] * len(backends)
         self.ew = [0.02] * len(backends)
+        self.eject = set()
         self.alpha = ewma_alpha
         self.out = [0] * len(backends)
         self.sent = [0] * len(backends)
@@ -220,7 +228,7 @@ class LoadBalancer:
         return b.busy + len(b.q)
 
     def pick(self, req):
-        idx = [k for k, b in enumerate(self.b) if not (self.health_aware and b.down)]
+        idx = [k for k, b in enumerate(self.b) if k not in self.eject and not (self.health_aware and b.down)]
         if not idx:
             return None
         p, rng = self.policy, self.sim.rng

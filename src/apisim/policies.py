@@ -97,6 +97,7 @@ class Autoscaler:
         self.actions = []
         if kind != "static":
             sim.every(interval, self._tick)
+        # kinds: static | reactive | predictive | backlog
 
     def _arr_total(self):
         return self.svc.m.tot[self.svc.name + ".arr"]
@@ -117,6 +118,13 @@ class Autoscaler:
         else:
             lam_hat = lam
         want = int(min(self.hi, max(self.lo, math.ceil(lam_hat * self.mean_svc / self.tu))))
+        if self.kind == "backlog":
+            # queue-aware: arrival rate × NOMINAL service time cannot see a degraded backend; backlog can.
+            q, wk = len(self.svc.q), max(1, self.svc.workers)
+            if q > 3 * wk:
+                want = int(min(self.hi, max(want, wk * (1 + min(1.5, q / (wk * 10.0))) + 1)))
+            else:
+                want = max(want, int(self.pending * 0.9) if q > 0 else want)
         if want != self.pending:
             # scale-down is conservative: never remove >25% per tick
             if want < self.pending:
@@ -124,3 +132,21 @@ class Autoscaler:
             self.pending = want
             self.actions.append((self.sim.now, want))
             self.sim.after(self.delay, self.svc.set_workers, want)
+
+
+class Pacer:
+    """Client-side leaky-bucket shaper: spaces requests so that request-rate and token-rate stay under provider limits.
+    Unlike a limiter it *delays* instead of rejecting."""
+
+    def __init__(self, sim, target, rate, token_rate=None, tokens_per_unit=2000.0):
+        self.sim, self.target, self.rate = sim, target, rate
+        self.token_rate, self.tpu = token_rate, tokens_per_unit
+        self.next = 0.0
+
+    def submit(self, req, cb):
+        step = 1.0 / self.rate
+        if self.token_rate:
+            step = max(step, req.cost * self.tpu / self.token_rate)
+        t = max(self.sim.now, self.next)
+        self.next = t + step
+        self.sim.at(t, self.target, req, cb)

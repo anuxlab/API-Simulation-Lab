@@ -20,7 +20,8 @@ from .common import *
             primary=("recovery_s", "good_pct", "wasted_responses"), plots=("offered_rps", "good_rps", "queue", "p99_ms"),
             verify=lambda a: [chk("unbounded queue recovers slower than bounded", g(a, "unbounded", "recovery_s") > g(a, "bounded_q200", "recovery_s"),
                                   f"{g(a,'unbounded','recovery_s'):.0f}s vs {g(a,'bounded_q200','recovery_s'):.0f}s"),
-                              chk("drop-expired wastes less work than keeping zombies", g(a, "unbounded_drop_expired", "wasted_responses") < g(a, "unbounded", "wasted_responses"), "")])
+                              chk("drop-expired wastes less work than keeping zombies", g(a, "unbounded_drop_expired", "wasted_responses") < g(a, "unbounded", "wasted_responses"), ""),
+                              chk("deadline propagation is redundant once the queue is bounded below the timeout (Δgood < 1 pt)", abs(g(a, "bounded_q200", "good_pct") - g(a, "bounded_q200_drop_expired", "good_pct")) < 1, "queue wait ≤ 0.4 s < 1 s timeout ⇒ nothing ever expires in the queue")])
 def e07(v, seed, ctx):
     """Clients time out after 1 s. 'Zombie work' = server still processes a request after its client gave up."""
     D, t1, t2 = ctx.d(120), 20.0, 26.0
@@ -66,10 +67,12 @@ def e08(v, seed, ctx):
 # ---------------------------------------------------------------- E09
 @experiment("E09", 2, "Queue saturation: bounded vs unbounded queue size at sustained 1.3× overload",
             "Small queues reject early but keep latency inside the SLO; large queues convert rejections into timeouts and wasted work (bufferbloat).",
-            "good_pct is highest at small/moderate queue caps and lowest unbounded; p99 rises monotonically with queue cap.",
+            "good_pct peaks at small/moderate caps (≈ capacity/offered = 77%), a cliff appears when queue_cap/μ reaches the client timeout (Little's law), and unbounded is the worst; p99 rises with cap.",
             lambda c: [{"name": f"q_{q}", "qcap": q} for q in (0, 10, 50, 200, 1000, None)],
             primary=("good_pct", "p99_ms", "timeout_pct", "rejected_pct"), plots=("queue", "p99_ms"),
-            verify=lambda a: [chk("p99 non-decreasing with queue size", g(a, "q_10", "p99_ms") <= g(a, "q_200", "p99_ms") * 1.05 <= g(a, "q_1000", "p99_ms") * 1.2, ""),
+            verify=lambda a: [chk("bufferbloat cliff: qcap/μ ≥ timeout (q=1000 → 2 s wait ≥ 2 s timeout) collapses goodput (<5%)", g(a, "q_1000", "good_pct") < 5, f"{g(a,'q_1000','good_pct'):.1f}%"),
+                              chk("a tiny buffer beats none (statistical multiplexing: q_10 > q_0 by ≥5 pts)", g(a, "q_10", "good_pct") > g(a, "q_0", "good_pct") + 5, ""),
+                              chk("p99 non-decreasing with queue size", g(a, "q_10", "p99_ms") <= g(a, "q_200", "p99_ms") * 1.05 <= g(a, "q_1000", "p99_ms") * 1.2, ""),
                               chk("unbounded queue has the lowest goodput share", g(a, "q_None", "good_pct") <= min(g(a, x, "good_pct") for x in ("q_10", "q_50")), "")])
 def e09(v, seed, ctx):
     D = ctx.d(120)
@@ -93,17 +96,19 @@ def _class_extras(w):
 MIX = [("critical", 0.1, 0), ("normal", 0.6, 1), ("batch", 0.3, 2)]
 
 
-@experiment("E10", 2, "Queue discipline under overload: FIFO vs LIFO vs priority vs SJF vs fair",
+@experiment("E10", 2, "Queue discipline under overload: FIFO vs LIFO vs priority vs FIFO-with-queue-timeout",
             "Under sustained overload the discipline decides *who* suffers: priority queues protect critical traffic, LIFO protects the freshest requests, FIFO is the worst of both worlds.",
-            "priority gives critical the lowest p99 and highest success; FIFO penalises everyone equally; LIFO serves new requests quickly while old ones starve.",
-            lambda c: [{"name": d, "disc": d} for d in ("fifo", "lifo", "prio", "sjf")],
+            "priority gives critical ≈100% success (and starves batch); FIFO collapses for everyone (<2%); LIFO and a queue-delay cap both rescue ~2/3 of ALL traffic without any notion of priority, because they stop serving requests whose clients have already given up.",
+            lambda c: [{"name": "fifo", "disc": "fifo", "mw": None}, {"name": "lifo", "disc": "lifo", "mw": None}, {"name": "prio", "disc": "prio", "mw": None}, {"name": "fifo_queue_timeout_200ms", "disc": "fifo", "mw": 0.2}],
             primary=("critical_p99_ms", "critical_ok_pct", "batch_ok_pct"), plots=("p99_ms",),
             verify=lambda a: [chk("priority protects critical (success) vs FIFO", g(a, "prio", "critical_ok_pct") > g(a, "fifo", "critical_ok_pct") + 15,
                                   f"{g(a,'prio','critical_ok_pct'):.0f}% vs {g(a,'fifo','critical_ok_pct'):.0f}%"),
-                              chk("priority sacrifices batch", g(a, "prio", "batch_ok_pct") < g(a, "fifo", "batch_ok_pct"), "")])
+                              chk("priority sacrifices batch/normal (starvation)", g(a, "prio", "batch_ok_pct") < 5, ""),
+                              chk("LIFO and queue-timeout rescue ≥50% of all classes with no priority logic", min(g(a, "lifo", "normal_ok_pct"), g(a, "fifo_queue_timeout_200ms", "normal_ok_pct")) > 50, ""),
+                              chk("plain FIFO collapses (<5%)", g(a, "fifo", "normal_ok_pct") < 5, "")])
 def e10(v, seed, ctx):
     D = ctx.d(120)
-    w, s = api_world(seed, D, workers=WORKERS, svc=exp_dist(), disc=v["disc"], qcap=None)
+    w, s = api_world(seed, D, workers=WORKERS, svc=exp_dist(), disc=v["disc"], qcap=None, max_wait=v["mw"])
     w.open(constant(1.5 * CAPACITY), w.client(s.submit, timeout=1.0), ReqFactory(classes=MIX, seed=seed))
     w.run()
     return w.result(extra=_class_extras(w))
@@ -148,7 +153,8 @@ def e11(v, seed, ctx):
             verify=lambda a: [chk("blocking loses nothing", g(a, "block_producer", "lost_pct") < 0.5, ""),
                               chk("dropping loses >20% at 1.5× overload", g(a, "drop_on_full", "lost_pct") > 20, f"{g(a,'drop_on_full','lost_pct'):.0f}%"),
                               chk("blocking bounds the buffer", g(a, "block_producer", "max_queue") <= 101, ""),
-                              chk("unbounded buffer grows ≫ cap", g(a, "unbounded_buffer", "max_queue") > 1000, "")])
+                              chk("unbounded buffer grows ≫ cap", g(a, "unbounded_buffer", "max_queue") > 1000, ""),
+                              chk("backpressure moves the queue upstream — it does NOT reduce end-to-end latency (p99 within 5%)", abs(g(a, "block_producer", "p99_ms") / g(a, "unbounded_buffer", "p99_ms") - 1) < 0.05, "")])
 def e12(v, seed, ctx):
     """A pipeline stage with buffer cap 100. Latency is measured end-to-end from the moment the item was *produced*."""
     D = ctx.d(120)

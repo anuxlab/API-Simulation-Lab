@@ -34,7 +34,8 @@ def _fmt(v):
 
 def line_chart(series, path, title="", xlabel="time (s)", ylabel="", dx=1.0, markers=(), logy=False,
                w=760, h=340, ymax=None):
-    L, R, T, B = 64, 150, 36, 46
+    L, R, T, B = 64, 200, 36, 46
+    w = max(w, 820)
     pw, ph = w - L - R, h - T - B
     clean = {}
     for k, ys in series.items():
@@ -74,17 +75,18 @@ def line_chart(series, path, title="", xlabel="time (s)", ylabel="", dx=1.0, mar
     o.append(f'<line x1="{L}" y1="{T+ph}" x2="{L+pw}" y2="{T+ph}" stroke="#333"/><line x1="{L}" y1="{T}" x2="{L}" y2="{T+ph}" stroke="#333"/>')
     o.append(f'<text x="{L+pw/2}" y="{h-8}" text-anchor="middle" fill="#333">{_esc(xlabel)}</text>')
     o.append(f'<text transform="rotate(-90 14 {T+ph/2})" x="14" y="{T+ph/2}" text-anchor="middle" fill="#333">{_esc(ylabel)}</text>')
-    for t, lab in markers:
+    for mi, (t, lab) in enumerate(markers):
         if x0 <= t <= x1:
             o.append(f'<line x1="{fx(t):.1f}" y1="{T}" x2="{fx(t):.1f}" y2="{T+ph}" stroke="#888" stroke-dasharray="4 3"/>')
-            o.append(f'<text x="{fx(t)+3:.1f}" y="{T+10}" fill="#666" font-size="10">{_esc(lab)}</text>')
+            o.append(f'<text x="{fx(t)+3:.1f}" y="{T+10+13*(mi%3)}" fill="#555" font-size="10">{_esc(lab)}</text>')
     for i, (k, c) in enumerate(clean.items()):
         col = PALETTE[i % len(PALETTE)]
         pts = " ".join(f"{fx(x):.1f},{f(y):.1f}" for x, y in c)
-        o.append(f'<polyline fill="none" stroke="{col}" stroke-width="1.8" points="{pts}"/>')
+        dash = ["", ' stroke-dasharray="7 3"', ' stroke-dasharray="2 3"'][i % 3] if i else ""
+        o.append(f'<polyline fill="none" stroke="{col}" stroke-width="1.8"{dash} points="{pts}"/>')
         ly = T + 14 + i * 16
-        o.append(f'<line x1="{L+pw+12}" y1="{ly}" x2="{L+pw+30}" y2="{ly}" stroke="{col}" stroke-width="2.5"/>')
-        o.append(f'<text x="{L+pw+35}" y="{ly+4}" fill="#333">{_esc(str(k)[:20])}</text>')
+        o.append(f'<line x1="{L+pw+12}" y1="{ly}" x2="{L+pw+30}" y2="{ly}" stroke="{col}" stroke-width="2.5"{dash}/>')
+        o.append(f'<text x="{L+pw+35}" y="{ly+4}" fill="#333" font-size="10">{_esc(str(k)[:30])}</text>')
     o.append("</svg>")
     open(path, "w").write("\n".join(o))
 

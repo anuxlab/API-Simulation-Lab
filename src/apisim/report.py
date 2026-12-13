@@ -21,7 +21,7 @@ def build_index(results="results", readme="README.md"):
         shutil.rmtree(dst, ignore_errors=True)
         os.makedirs(dst)
         for f in os.listdir(d):
-            if f.endswith((".svg", ".md", ".json", ".csv")):
+            if f.endswith((".svg", ".md", ".json")) or f in ("summary.csv", "raw_per_seed.csv"):
                 shutil.copy(os.path.join(d, f), dst)
         s = json.load(open(os.path.join(d, "summary.json")))
         v = s.get("verdicts", [])

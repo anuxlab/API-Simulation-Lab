@@ -1,0 +1,50 @@
+name: "08 · Security — defensive probe of the mock API (vulnerable vs secure mode)"
+on:
+  workflow_dispatch:
+    inputs:
+      commit: {description: "Commit outputs back to the repo", type: boolean, default: true}
+permissions: {contents: write}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs: {stamp: "${{ steps.s.outputs.stamp }}"}
+    steps:
+      - id: s
+        run: echo "stamp=$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_OUTPUT"
+  probe:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: {mode: [vulnerable, secure]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Start mock API (${{ matrix.mode }}) and probe it
+        run: |
+          SECURE=0; [ "${{ matrix.mode }}" = "secure" ] && SECURE=1
+          mkdir -p out/P01-${{ matrix.mode }}
+          python mock_api/server.py --port 8080 --secure $SECURE > out/P01-${{ matrix.mode }}/server.log 2>&1 &
+          curl -s --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:8080/health
+          python security/probe.py --url http://127.0.0.1:8080 --mode ${{ matrix.mode }} --out out/P01-${{ matrix.mode }} | tee out/P01-${{ matrix.mode }}/probe.console.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "probe-${{ matrix.mode }}", path: "out/P01-${{ matrix.mode }}"}
+  publish:
+    needs: [prepare, probe]
+    if: ${{ always() && inputs.commit && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency: {group: publish-results, cancel-in-progress: false}
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "probe-*", path: _dl}
+      - run: |
+          DEST="results/runs/${{ needs.prepare.outputs.stamp }}_security-probe"; mkdir -p "$DEST"
+          for d in _dl/probe-*; do m="${d#_dl/probe-}"; mkdir -p "$DEST/P01-$m"; cp -r "$d"/. "$DEST/P01-$m/"; done
+          bash tools/commit_results.sh "results(security-probe): ${{ needs.prepare.outputs.stamp }}"
