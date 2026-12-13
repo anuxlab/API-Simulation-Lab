@@ -1,0 +1,51 @@
+{
+  "experiment": "A05",
+  "title": "Bulk data fetching under an API quota: page size \u00d7 parallelism \u00d7 retry discipline",
+  "level": 8,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "page100_c1",
+      "ps": 100,
+      "c": 1,
+      "retry": "expjit"
+    },
+    {
+      "name": "page100_c8",
+      "ps": 100,
+      "c": 8,
+      "retry": "expjit"
+    },
+    {
+      "name": "page100_c64",
+      "ps": 100,
+      "c": 64,
+      "retry": "expjit"
+    },
+    {
+      "name": "page1000_c8",
+      "ps": 1000,
+      "c": 8,
+      "retry": "expjit"
+    },
+    {
+      "name": "page1000_c64",
+      "ps": 1000,
+      "c": 64,
+      "retry": "expjit"
+    },
+    {
+      "name": "page100_c64_no_backoff",
+      "ps": 100,
+      "c": 64,
+      "retry": "fixed"
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "cdc049a031e6",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "hypothesis": "Under a request-rate quota, throughput is bought with page size, not parallelism: bigger pages cut the number of requests; excess parallelism just buys 429s; retry discipline decides whether the quota is wasted.",
+  "expected": "100k records: (100/page, 1 worker) slowest; (1000/page, 8) fastest; (100, 64) hits the quota and wastes calls; no-backoff retries inflate attempts."
+}

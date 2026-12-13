@@ -1,0 +1,35 @@
+{
+  "experiment": "A04",
+  "title": "Streaming/ETL pipeline: poison messages (in-place retry vs re-queue vs DLQ), sink slowdown, elastic consumers",
+  "level": 8,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "blocking_retry_in_place",
+      "m": "block"
+    },
+    {
+      "name": "requeue_forever",
+      "m": "naive"
+    },
+    {
+      "name": "dlq_after_3",
+      "m": "dlq"
+    },
+    {
+      "name": "dlq+elastic_by_arrival_rate",
+      "m": "elastic"
+    },
+    {
+      "name": "dlq+elastic_backlog_aware",
+      "m": "backlog"
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "cdc049a031e6",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Retrying a poison message IN PLACE pins a consumer: a handful of them stall the whole pipeline. Re-queueing forever does not stall FIFO flow but burns spare capacity and inflates latency. A dead-letter queue (DLQ) after N attempts restores flow; elastic consumers shrink the backlog after a sink slowdown.",
+  "expected": "blocking in-place retry: processed share collapses; re-queue forever: ~100% processed but latency/attempts inflated; DLQ: \u224899.5% processed (0.5% parked) with normal latency; +elastic: smaller backlog peak."
+}

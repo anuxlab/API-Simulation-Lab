@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="760" height="320" fill="#fff"/>
+<text x="64" y="20" font-size="14" font-weight="bold" fill="#222">A04 · dlq_pct (mean ± 95% CI)</text>
+<line x1="64" y1="250.0" x2="740" y2="250.0" stroke="#e5e5e5"/>
+<text x="58" y="254.0" text-anchor="end" fill="#555">0</text>
+<line x1="64" y1="178.7" x2="740" y2="178.7" stroke="#e5e5e5"/>
+<text x="58" y="182.7" text-anchor="end" fill="#555">0.2</text>
+<line x1="64" y1="107.3" x2="740" y2="107.3" stroke="#e5e5e5"/>
+<text x="58" y="111.3" text-anchor="end" fill="#555">0.4</text>
+<line x1="64" y1="36.0" x2="740" y2="36.0" stroke="#e5e5e5"/>
+<text x="58" y="40.0" text-anchor="end" fill="#555">0.6</text>
+<rect x="84.3" y="250.0" width="94.6" height="0.0" fill="#0072B2"/>
+<text x="131.6" y="246.0" text-anchor="middle" fill="#222" font-size="10">0</text>
+<text transform="rotate(-25 131.6 264)" x="131.6" y="264" text-anchor="end" fill="#333">blocking_retry_in_place</text>
+<rect x="219.5" y="250.0" width="94.6" height="0.0" fill="#D55E00"/>
+<text x="266.8" y="246.0" text-anchor="middle" fill="#222" font-size="10">0</text>
+<text transform="rotate(-25 266.8 264)" x="266.8" y="264" text-anchor="end" fill="#333">requeue_forever</text>
+<rect x="354.7" y="74.0" width="94.6" height="176.0" fill="#009E73"/>
+<line x1="402.0" y1="69.2" x2="402.0" y2="78.9" stroke="#222"/>
+<text x="402.0" y="70.0" text-anchor="middle" fill="#222" font-size="10">0.493</text>
+<text transform="rotate(-25 402.0 264)" x="402.0" y="264" text-anchor="end" fill="#333">dlq_after_3</text>
+<rect x="489.9" y="74.0" width="94.6" height="176.0" fill="#CC79A7"/>
+<line x1="537.2" y1="69.2" x2="537.2" y2="78.9" stroke="#222"/>
+<text x="537.2" y="70.0" text-anchor="middle" fill="#222" font-size="10">0.493</text>
+<text transform="rotate(-25 537.2 264)" x="537.2" y="264" text-anchor="end" fill="#333">dlq+elastic_by_arrival_rat</text>
+<rect x="625.1" y="74.0" width="94.6" height="176.0" fill="#E69F00"/>
+<line x1="672.4" y1="69.2" x2="672.4" y2="78.9" stroke="#222"/>
+<text x="672.4" y="70.0" text-anchor="middle" fill="#222" font-size="10">0.493</text>
+<text transform="rotate(-25 672.4 264)" x="672.4" y="264" text-anchor="end" fill="#333">dlq+elastic_backlog_aware</text>
+<line x1="64" y1="250" x2="740" y2="250" stroke="#333"/>
+<text transform="rotate(-90 14 143.0)" x="14" y="143.0" text-anchor="middle" fill="#333">dlq_pct</text>
+</svg>

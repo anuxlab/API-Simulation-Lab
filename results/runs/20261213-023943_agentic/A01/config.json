@@ -1,0 +1,31 @@
+{
+  "experiment": "A01",
+  "title": "Fleet of 60 agents vs an LLM API with RPM + TPM limits: naive retries, backoff, Retry-After, client-side pacing",
+  "level": 8,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "naive_immediate_retry",
+      "m": "naive_immediate_retry"
+    },
+    {
+      "name": "exp_backoff_jitter",
+      "m": "exp_backoff_jitter"
+    },
+    {
+      "name": "retry_after_1s",
+      "m": "retry_after_1s"
+    },
+    {
+      "name": "shared_pacer_to_limits",
+      "m": "shared_pacer_to_limits"
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "cdc049a031e6",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "The provider's limit \u2014 not the retry strategy \u2014 bounds useful throughput; the strategies differ in how many calls (cost, abuse-detection risk, quota burn) they waste and in the latency tail they pay. Naive retries hit the limit with ~28 calls per task; backoff cuts calls \u22655\u00d7 but stretches the tail; a shared pacer wastes none.",
+  "expected": "all strategies complete within ~30% of the same throughput; naive: >90% of calls are 429s; pacer: ~0%; backoff p99 > naive p99 (politeness is paid in latency)."
+}

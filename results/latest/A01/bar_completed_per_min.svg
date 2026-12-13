@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="760" height="320" fill="#fff"/>
+<text x="64" y="20" font-size="14" font-weight="bold" fill="#222">A01 · completed_per_min (mean ± 95% CI)</text>
+<line x1="64" y1="250.0" x2="740" y2="250.0" stroke="#e5e5e5"/>
+<text x="58" y="254.0" text-anchor="end" fill="#555">0</text>
+<line x1="64" y1="178.7" x2="740" y2="178.7" stroke="#e5e5e5"/>
+<text x="58" y="182.7" text-anchor="end" fill="#555">200</text>
+<line x1="64" y1="107.3" x2="740" y2="107.3" stroke="#e5e5e5"/>
+<text x="58" y="111.3" text-anchor="end" fill="#555">400</text>
+<line x1="64" y1="36.0" x2="740" y2="36.0" stroke="#e5e5e5"/>
+<text x="58" y="40.0" text-anchor="end" fill="#555">600</text>
+<rect x="89.3" y="40.9" width="118.3" height="209.1" fill="#0072B2"/>
+<line x1="148.5" y1="40.0" x2="148.5" y2="41.8" stroke="#222"/>
+<text x="148.5" y="36.9" text-anchor="middle" fill="#222" font-size="10">586</text>
+<text transform="rotate(-25 148.5 264)" x="148.5" y="264" text-anchor="end" fill="#333">naive_immediate_retry</text>
+<rect x="258.4" y="41.0" width="118.3" height="209.0" fill="#D55E00"/>
+<line x1="317.5" y1="40.3" x2="317.5" y2="41.6" stroke="#222"/>
+<text x="317.5" y="37.0" text-anchor="middle" fill="#222" font-size="10">586</text>
+<text transform="rotate(-25 317.5 264)" x="317.5" y="264" text-anchor="end" fill="#333">exp_backoff_jitter</text>
+<rect x="427.4" y="40.6" width="118.3" height="209.4" fill="#009E73"/>
+<line x1="486.5" y1="39.8" x2="486.5" y2="41.3" stroke="#222"/>
+<text x="486.5" y="36.6" text-anchor="middle" fill="#222" font-size="10">587</text>
+<text transform="rotate(-25 486.5 264)" x="486.5" y="264" text-anchor="end" fill="#333">retry_after_1s</text>
+<rect x="596.4" y="89.9" width="118.3" height="160.1" fill="#CC79A7"/>
+<line x1="655.5" y1="89.0" x2="655.5" y2="90.7" stroke="#222"/>
+<text x="655.5" y="85.9" text-anchor="middle" fill="#222" font-size="10">449</text>
+<text transform="rotate(-25 655.5 264)" x="655.5" y="264" text-anchor="end" fill="#333">shared_pacer_to_limits</text>
+<line x1="64" y1="250" x2="740" y2="250" stroke="#333"/>
+<text transform="rotate(-90 14 143.0)" x="14" y="143.0" text-anchor="middle" fill="#333">completed_per_min</text>
+</svg>

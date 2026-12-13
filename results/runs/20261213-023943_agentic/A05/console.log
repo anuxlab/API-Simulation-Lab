@@ -1,0 +1,69 @@
+2026-12-13 02:39:53,923 START A05 | Bulk data fetching under an API quota: page size × parallelism × retry discipline | scale=full seeds=10 sha=cdc049a031e6
+2026-12-13 02:39:53,934 variant=page100_c1 seed=1 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:53,945 variant=page100_c1 seed=2 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:53,955 variant=page100_c1 seed=3 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:53,965 variant=page100_c1 seed=4 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:53,976 variant=page100_c1 seed=5 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:53,986 variant=page100_c1 seed=6 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:53,997 variant=page100_c1 seed=7 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,007 variant=page100_c1 seed=8 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,017 variant=page100_c1 seed=9 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,028 variant=page100_c1 seed=10 wall=0.01s completion_s=50.0 records_per_s=2000.0 rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,041 variant=page100_c8 seed=1 wall=0.01s completion_s=19.7 records_per_s=5073.4 rate_limited_pct=31.4 attempts_per_page=1.5
+2026-12-13 02:39:54,054 variant=page100_c8 seed=2 wall=0.01s completion_s=21.9 records_per_s=4564.0 rate_limited_pct=31.1 attempts_per_page=1.5
+2026-12-13 02:39:54,067 variant=page100_c8 seed=3 wall=0.01s completion_s=21.6 records_per_s=4623.1 rate_limited_pct=32.1 attempts_per_page=1.5
+2026-12-13 02:39:54,079 variant=page100_c8 seed=4 wall=0.01s completion_s=19.5 records_per_s=5131.9 rate_limited_pct=30.3 attempts_per_page=1.4
+2026-12-13 02:39:54,093 variant=page100_c8 seed=5 wall=0.01s completion_s=19.3 records_per_s=5184.6 rate_limited_pct=31.7 attempts_per_page=1.5
+2026-12-13 02:39:54,106 variant=page100_c8 seed=6 wall=0.01s completion_s=19.7 records_per_s=5077.2 rate_limited_pct=32.3 attempts_per_page=1.5
+2026-12-13 02:39:54,119 variant=page100_c8 seed=7 wall=0.01s completion_s=21.6 records_per_s=4636.6 rate_limited_pct=33.2 attempts_per_page=1.5
+2026-12-13 02:39:54,132 variant=page100_c8 seed=8 wall=0.01s completion_s=19.6 records_per_s=5102.7 rate_limited_pct=30.5 attempts_per_page=1.4
+2026-12-13 02:39:54,145 variant=page100_c8 seed=9 wall=0.01s completion_s=19.8 records_per_s=5056.2 rate_limited_pct=31.1 attempts_per_page=1.5
+2026-12-13 02:39:54,158 variant=page100_c8 seed=10 wall=0.01s completion_s=19.3 records_per_s=5185.9 rate_limited_pct=30.3 attempts_per_page=1.4
+2026-12-13 02:39:54,179 variant=page100_c64 seed=1 wall=0.02s completion_s=22.3 records_per_s=4487.3 rate_limited_pct=66.7 attempts_per_page=3.0
+2026-12-13 02:39:54,200 variant=page100_c64 seed=2 wall=0.02s completion_s=21.8 records_per_s=4594.9 rate_limited_pct=64.9 attempts_per_page=2.8
+2026-12-13 02:39:54,224 variant=page100_c64 seed=3 wall=0.02s completion_s=22.0 records_per_s=4548.0 rate_limited_pct=65.8 attempts_per_page=2.9
+2026-12-13 02:39:54,245 variant=page100_c64 seed=4 wall=0.02s completion_s=21.0 records_per_s=4758.1 rate_limited_pct=66.0 attempts_per_page=2.9
+2026-12-13 02:39:54,266 variant=page100_c64 seed=5 wall=0.02s completion_s=22.6 records_per_s=4426.8 rate_limited_pct=65.7 attempts_per_page=2.9
+2026-12-13 02:39:54,287 variant=page100_c64 seed=6 wall=0.02s completion_s=22.3 records_per_s=4482.2 rate_limited_pct=67.1 attempts_per_page=3.0
+2026-12-13 02:39:54,308 variant=page100_c64 seed=7 wall=0.02s completion_s=22.4 records_per_s=4473.8 rate_limited_pct=66.2 attempts_per_page=3.0
+2026-12-13 02:39:54,329 variant=page100_c64 seed=8 wall=0.02s completion_s=22.7 records_per_s=4408.8 rate_limited_pct=66.2 attempts_per_page=3.0
+2026-12-13 02:39:54,350 variant=page100_c64 seed=9 wall=0.02s completion_s=22.5 records_per_s=4447.5 rate_limited_pct=66.2 attempts_per_page=3.0
+2026-12-13 02:39:54,371 variant=page100_c64 seed=10 wall=0.02s completion_s=22.1 records_per_s=4534.8 rate_limited_pct=66.1 attempts_per_page=3.0
+2026-12-13 02:39:54,374 variant=page1000_c8 seed=1 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,376 variant=page1000_c8 seed=2 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,379 variant=page1000_c8 seed=3 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,382 variant=page1000_c8 seed=4 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,385 variant=page1000_c8 seed=5 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,388 variant=page1000_c8 seed=6 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,391 variant=page1000_c8 seed=7 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,394 variant=page1000_c8 seed=8 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,397 variant=page1000_c8 seed=9 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,399 variant=page1000_c8 seed=10 wall=0.00s completion_s=3.0 records_per_s=33.4k rate_limited_pct=0.0 attempts_per_page=1.0
+2026-12-13 02:39:54,403 variant=page1000_c64 seed=1 wall=0.00s completion_s=2.4 records_per_s=42.0k rate_limited_pct=48.7 attempts_per_page=1.9
+2026-12-13 02:39:54,406 variant=page1000_c64 seed=2 wall=0.00s completion_s=1.6 records_per_s=62.8k rate_limited_pct=47.6 attempts_per_page=1.9
+2026-12-13 02:39:54,410 variant=page1000_c64 seed=3 wall=0.00s completion_s=1.5 records_per_s=66.7k rate_limited_pct=46.8 attempts_per_page=1.9
+2026-12-13 02:39:54,413 variant=page1000_c64 seed=4 wall=0.00s completion_s=1.8 records_per_s=55.0k rate_limited_pct=48.5 attempts_per_page=1.9
+2026-12-13 02:39:54,416 variant=page1000_c64 seed=5 wall=0.00s completion_s=1.8 records_per_s=54.4k rate_limited_pct=47.9 attempts_per_page=1.9
+2026-12-13 02:39:54,419 variant=page1000_c64 seed=6 wall=0.00s completion_s=1.5 records_per_s=65.7k rate_limited_pct=47.6 attempts_per_page=1.9
+2026-12-13 02:39:54,423 variant=page1000_c64 seed=7 wall=0.00s completion_s=1.5 records_per_s=64.9k rate_limited_pct=49.0 attempts_per_page=2.0
+2026-12-13 02:39:54,426 variant=page1000_c64 seed=8 wall=0.00s completion_s=2.5 records_per_s=39.7k rate_limited_pct=50.2 attempts_per_page=2.0
+2026-12-13 02:39:54,429 variant=page1000_c64 seed=9 wall=0.00s completion_s=1.7 records_per_s=60.2k rate_limited_pct=49.0 attempts_per_page=2.0
+2026-12-13 02:39:54,433 variant=page1000_c64 seed=10 wall=0.00s completion_s=2.1 records_per_s=46.6k rate_limited_pct=49.5 attempts_per_page=2.0
+2026-12-13 02:39:54,675 variant=page100_c64_no_backoff seed=1 wall=0.24s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:54,919 variant=page100_c64_no_backoff seed=2 wall=0.24s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:55,163 variant=page100_c64_no_backoff seed=3 wall=0.24s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:55,397 variant=page100_c64_no_backoff seed=4 wall=0.23s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:55,638 variant=page100_c64_no_backoff seed=5 wall=0.24s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:55,880 variant=page100_c64_no_backoff seed=6 wall=0.24s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:56,126 variant=page100_c64_no_backoff seed=7 wall=0.25s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:56,372 variant=page100_c64_no_backoff seed=8 wall=0.25s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:56,618 variant=page100_c64_no_backoff seed=9 wall=0.25s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:56,854 variant=page100_c64_no_backoff seed=10 wall=0.24s completion_s=19.1 records_per_s=5241.1 rate_limited_pct=97.6 attempts_per_page=41.9
+2026-12-13 02:39:56,854 VERDICT PASS bigger pages beat parallelism (page1000_c8 faster than page100_c64) 
+2026-12-13 02:39:56,854 VERDICT PASS single worker slowest 
+2026-12-13 02:39:56,854 VERDICT PASS excess parallelism buys nothing (c64 not >10% faster than c8) but doubles 429s 22.2s vs 20.2s
+2026-12-13 02:39:56,854 VERDICT PASS selfish optimum: no-backoff finishes sooner than backoff but wastes >10× the calls 42 attempts/page
+2026-12-13 02:39:56,854 VERDICT PASS no-backoff retries inflate attempts ≥1.5× vs backoff 
+2026-12-13 02:39:56,968 DONE A05 in 3.0s -> results/runs/20261213-023943_agentic/A05
+
+== 1 experiments | checks passed 5 | failed 0

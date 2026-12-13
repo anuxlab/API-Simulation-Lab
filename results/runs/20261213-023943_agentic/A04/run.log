@@ -1,0 +1,58 @@
+2026-12-13 02:39:54,125 INFO START A04 | Streaming/ETL pipeline: poison messages (in-place retry vs re-queue vs DLQ), sink slowdown, elastic consumers | scale=full seeds=10 sha=cdc049a031e6
+2026-12-13 02:39:55,189 INFO variant=blocking_retry_in_place seed=1 wall=1.06s processed_pct=2.2 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=471.3k max_queue=140.9k
+2026-12-13 02:39:56,377 INFO variant=blocking_retry_in_place seed=2 wall=1.19s processed_pct=1.4 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=371.6k max_queue=141.8k
+2026-12-13 02:39:57,662 INFO variant=blocking_retry_in_place seed=3 wall=1.28s processed_pct=2.8 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=336.6k max_queue=140.5k
+2026-12-13 02:39:58,915 INFO variant=blocking_retry_in_place seed=4 wall=1.25s processed_pct=2.3 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=462.0k max_queue=140.4k
+2026-12-13 02:40:00,138 INFO variant=blocking_retry_in_place seed=5 wall=1.22s processed_pct=1.5 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=444.1k max_queue=141.6k
+2026-12-13 02:40:01,412 INFO variant=blocking_retry_in_place seed=6 wall=1.27s processed_pct=1.7 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=402.2k max_queue=141.5k
+2026-12-13 02:40:02,661 INFO variant=blocking_retry_in_place seed=7 wall=1.25s processed_pct=1.3 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=4230.9 max_queue=142.2k
+2026-12-13 02:40:03,948 INFO variant=blocking_retry_in_place seed=8 wall=1.29s processed_pct=3.1 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=453.0k max_queue=139.5k
+2026-12-13 02:40:05,176 INFO variant=blocking_retry_in_place seed=9 wall=1.23s processed_pct=1.3 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=7080.1 max_queue=142.1k
+2026-12-13 02:40:06,408 INFO variant=blocking_retry_in_place seed=10 wall=1.23s processed_pct=1.9 dlq_pct=0.0 attempts_per_req=1.0 p99_ms=330.0k max_queue=141.4k
+2026-12-13 02:40:09,850 INFO variant=requeue_forever seed=1 wall=3.44s processed_pct=98.8 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=31.3k max_queue=9869.0
+2026-12-13 02:40:13,158 INFO variant=requeue_forever seed=2 wall=3.31s processed_pct=98.8 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=30.1k max_queue=9579.0
+2026-12-13 02:40:16,572 INFO variant=requeue_forever seed=3 wall=3.41s processed_pct=98.8 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=31.3k max_queue=9929.0
+2026-12-13 02:40:19,887 INFO variant=requeue_forever seed=4 wall=3.31s processed_pct=98.8 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=30.7k max_queue=9732.0
+2026-12-13 02:40:23,252 INFO variant=requeue_forever seed=5 wall=3.36s processed_pct=98.8 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=30.7k max_queue=9644.0
+2026-12-13 02:40:26,524 INFO variant=requeue_forever seed=6 wall=3.27s processed_pct=98.9 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=30.1k max_queue=9657.0
+2026-12-13 02:40:29,832 INFO variant=requeue_forever seed=7 wall=3.31s processed_pct=98.8 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=30.7k max_queue=9669.0
+2026-12-13 02:40:33,129 INFO variant=requeue_forever seed=8 wall=3.30s processed_pct=98.8 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=30.1k max_queue=9497.0
+2026-12-13 02:40:36,430 INFO variant=requeue_forever seed=9 wall=3.30s processed_pct=98.8 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=30.1k max_queue=9764.0
+2026-12-13 02:40:39,745 INFO variant=requeue_forever seed=10 wall=3.31s processed_pct=98.7 dlq_pct=0.0 attempts_per_req=1.5 p99_ms=30.7k max_queue=10.0k
+2026-12-13 02:40:42,100 INFO variant=dlq_after_3 seed=1 wall=2.35s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=29.5k max_queue=9231.0
+2026-12-13 02:40:44,447 INFO variant=dlq_after_3 seed=2 wall=2.35s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=8940.0
+2026-12-13 02:40:46,816 INFO variant=dlq_after_3 seed=3 wall=2.37s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.9k max_queue=9233.0
+2026-12-13 02:40:49,168 INFO variant=dlq_after_3 seed=4 wall=2.35s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=29.5k max_queue=9213.0
+2026-12-13 02:40:51,510 INFO variant=dlq_after_3 seed=5 wall=2.34s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=9010.0
+2026-12-13 02:40:53,870 INFO variant=dlq_after_3 seed=6 wall=2.36s processed_pct=99.6 dlq_pct=0.4 attempts_per_req=1.0 p99_ms=28.9k max_queue=9204.0
+2026-12-13 02:40:56,202 INFO variant=dlq_after_3 seed=7 wall=2.33s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=8855.0
+2026-12-13 02:40:58,542 INFO variant=dlq_after_3 seed=8 wall=2.34s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=8872.0
+2026-12-13 02:41:00,900 INFO variant=dlq_after_3 seed=9 wall=2.36s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=9169.0
+2026-12-13 02:41:03,265 INFO variant=dlq_after_3 seed=10 wall=2.36s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=9172.0
+2026-12-13 02:41:05,601 INFO variant=dlq+elastic_by_arrival_rate seed=1 wall=2.34s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=29.5k max_queue=9231.0
+2026-12-13 02:41:07,927 INFO variant=dlq+elastic_by_arrival_rate seed=2 wall=2.32s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=8940.0
+2026-12-13 02:41:10,312 INFO variant=dlq+elastic_by_arrival_rate seed=3 wall=2.39s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.9k max_queue=9233.0
+2026-12-13 02:41:12,691 INFO variant=dlq+elastic_by_arrival_rate seed=4 wall=2.38s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=29.5k max_queue=9213.0
+2026-12-13 02:41:15,022 INFO variant=dlq+elastic_by_arrival_rate seed=5 wall=2.33s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=9010.0
+2026-12-13 02:41:17,417 INFO variant=dlq+elastic_by_arrival_rate seed=6 wall=2.40s processed_pct=99.6 dlq_pct=0.4 attempts_per_req=1.0 p99_ms=28.9k max_queue=9204.0
+2026-12-13 02:41:19,806 INFO variant=dlq+elastic_by_arrival_rate seed=7 wall=2.39s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=8855.0
+2026-12-13 02:41:22,133 INFO variant=dlq+elastic_by_arrival_rate seed=8 wall=2.33s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=8872.0
+2026-12-13 02:41:24,506 INFO variant=dlq+elastic_by_arrival_rate seed=9 wall=2.37s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=9169.0
+2026-12-13 02:41:26,910 INFO variant=dlq+elastic_by_arrival_rate seed=10 wall=2.40s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=28.3k max_queue=9172.0
+2026-12-13 02:41:29,161 INFO variant=dlq+elastic_backlog_aware seed=1 wall=2.25s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6941.2 max_queue=2397.0
+2026-12-13 02:41:31,417 INFO variant=dlq+elastic_backlog_aware seed=2 wall=2.26s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6805.1 max_queue=2303.0
+2026-12-13 02:41:33,700 INFO variant=dlq+elastic_backlog_aware seed=3 wall=2.28s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6671.7 max_queue=2273.0
+2026-12-13 02:41:36,069 INFO variant=dlq+elastic_backlog_aware seed=4 wall=2.37s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6805.1 max_queue=2305.0
+2026-12-13 02:41:38,391 INFO variant=dlq+elastic_backlog_aware seed=5 wall=2.32s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6163.6 max_queue=2101.0
+2026-12-13 02:41:40,702 INFO variant=dlq+elastic_backlog_aware seed=6 wall=2.31s processed_pct=99.6 dlq_pct=0.4 attempts_per_req=1.0 p99_ms=6671.7 max_queue=2228.0
+2026-12-13 02:41:43,004 INFO variant=dlq+elastic_backlog_aware seed=7 wall=2.30s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6671.7 max_queue=2257.0
+2026-12-13 02:41:45,306 INFO variant=dlq+elastic_backlog_aware seed=8 wall=2.30s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6540.9 max_queue=2191.0
+2026-12-13 02:41:47,600 INFO variant=dlq+elastic_backlog_aware seed=9 wall=2.29s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6671.7 max_queue=2234.0
+2026-12-13 02:41:49,964 INFO variant=dlq+elastic_backlog_aware seed=10 wall=2.36s processed_pct=99.5 dlq_pct=0.5 attempts_per_req=1.0 p99_ms=6540.9 max_queue=2212.0
+2026-12-13 02:41:49,964 INFO VERDICT PASS in-place retry stalls the pipeline (processed <40%) 2%
+2026-12-13 02:41:49,964 INFO VERDICT PASS re-queue forever wastes ≥20% of server work on poison 1.53 attempts/msg
+2026-12-13 02:41:49,965 INFO VERDICT PASS re-queue forever still inflates p99 vs DLQ (>3%, on top of 28% wasted work) 30534 vs 28659 ms
+2026-12-13 02:41:49,965 INFO VERDICT PASS DLQ restores flow (>95% processed, ≈0.5% parked) dlq 0.49%
+2026-12-13 02:41:49,965 INFO VERDICT PASS rate-based autoscaler is BLIND to a degraded sink (backlog peak within 5% of static) 9090 vs 9090
+2026-12-13 02:41:49,965 INFO VERDICT PASS backlog-aware autoscaler cuts backlog peak ≥50% 2250 vs 9090
+2026-12-13 02:41:50,065 INFO DONE A04 in 115.9s -> results/runs/20261213-023943_agentic/A04
