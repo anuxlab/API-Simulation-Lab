@@ -1,0 +1,105 @@
+{
+  "experiment": "E37",
+  "title": "Scaling with user growth: USL coordination overhead and the cost per GOOD request (compute + egress)",
+  "level": 9,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "shared_state_x1",
+      "arch": "shared_state",
+      "G": 1
+    },
+    {
+      "name": "shared_state_x2",
+      "arch": "shared_state",
+      "G": 2
+    },
+    {
+      "name": "shared_state_x4",
+      "arch": "shared_state",
+      "G": 4
+    },
+    {
+      "name": "shared_state_x8",
+      "arch": "shared_state",
+      "G": 8
+    },
+    {
+      "name": "shared_state_x16",
+      "arch": "shared_state",
+      "G": 16
+    },
+    {
+      "name": "shared_state_x32",
+      "arch": "shared_state",
+      "G": 32
+    },
+    {
+      "name": "sharded_x1",
+      "arch": "sharded",
+      "G": 1
+    },
+    {
+      "name": "sharded_x2",
+      "arch": "sharded",
+      "G": 2
+    },
+    {
+      "name": "sharded_x4",
+      "arch": "sharded",
+      "G": 4
+    },
+    {
+      "name": "sharded_x8",
+      "arch": "sharded",
+      "G": 8
+    },
+    {
+      "name": "sharded_x16",
+      "arch": "sharded",
+      "G": 16
+    },
+    {
+      "name": "sharded_x32",
+      "arch": "sharded",
+      "G": 32
+    },
+    {
+      "name": "shared_nothing_cached_x1",
+      "arch": "shared_nothing_cached",
+      "G": 1
+    },
+    {
+      "name": "shared_nothing_cached_x2",
+      "arch": "shared_nothing_cached",
+      "G": 2
+    },
+    {
+      "name": "shared_nothing_cached_x4",
+      "arch": "shared_nothing_cached",
+      "G": 4
+    },
+    {
+      "name": "shared_nothing_cached_x8",
+      "arch": "shared_nothing_cached",
+      "G": 8
+    },
+    {
+      "name": "shared_nothing_cached_x16",
+      "arch": "shared_nothing_cached",
+      "G": 16
+    },
+    {
+      "name": "shared_nothing_cached_x32",
+      "arch": "shared_nothing_cached",
+      "G": 32
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "c8f3fef493ef",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Provisioning replicas linearly with users (target \u03c1=0.7 from NOMINAL capacity) works only if capacity is linear. With coordination overhead the effective capacity per replica falls as the fleet grows (USL), so every architecture has a growth ceiling \u2014 shared-state hits it near 16\u00d7 and collapses at 32\u00d7 even though the autoscaler did exactly what it was told; sharding moves the ceiling out; shared-nothing moves it beyond the range tested. Cost per *good* request explodes where goodput collapses; at typical payload sizes egress dominates compute.",
+  "expected": "ceilings ordered shared_state (16\u00d7\u201332\u00d7) < sharded (32\u00d7) < shared-nothing (>32\u00d7); USL efficiency \u224897% \u2192 \u224832% for shared-state; compute per good request explodes where goodput collapses; egress/compute ratio \u226b 1 at 20 KB."
+}
