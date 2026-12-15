@@ -22,8 +22,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: PYTHONPATH=src python -m apisim bench --requests ${{ matrix.n }} --out out/bench_${{ matrix.n }} 2>&1 | tee out/bench_${{ matrix.n }}.console.log
-      - run: mv out/bench_${{ matrix.n }}.console.log out/bench_${{ matrix.n }}/console.log
+      - name: Benchmark ${{ matrix.n }} logical requests
+        run: |
+          set -o pipefail
+          mkdir -p out/bench_${{ matrix.n }}                      # tee needs the directory to exist (this was the Run-1 failure)
+          PYTHONPATH=src python -m apisim bench --requests ${{ matrix.n }} --out out/bench_${{ matrix.n }} 2>&1 | tee out/bench_${{ matrix.n }}/console.log
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "bench-${{ matrix.n }}", path: "out/bench_${{ matrix.n }}"}

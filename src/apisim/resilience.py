@@ -101,7 +101,7 @@ class Client:
         req.attempt = 0
         m.inc("offered", now)
         m.tot["off." + req.cls] += 1
-        m.tot["offt@" + req.tenant] += 1
+        m.inc("offt@" + req.tenant, now)
         if self.budget:
             self.budget.on_request()
         self._try(req, on_final)

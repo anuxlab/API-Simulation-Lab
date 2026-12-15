@@ -67,7 +67,12 @@ class World:
         d = self.m.c.get(name, {})
         return sum(d.get(b, 0.0) for b in range(int(t1 / self.m.bin), int(t2 / self.m.bin)))
 
-    def result(self, fault_end=None, markers=(), extra=None, extra_series=None, main=None):
+    def window_ratio(self, num, den, t1, t2):
+        """100·Σnum/Σden over [t1,t2): scale-invariant fault-window metric (num/den are counter names)."""
+        d = self.window_sum(den, t1, t2)
+        return 100.0 * self.window_sum(num, t1, t2) / d if d else float("nan")
+
+    def result(self, fault_end=None, markers=(), extra=None, extra_series=None, main=None, window=None):
         m, dur = self.m, self.duration
         T = self.duration + self.drain
         nb = self.nbins()
@@ -121,6 +126,11 @@ class World:
             sc["recovery_s"] = rec
             tail = series["good_rps"][int(fault_end) + 10:]
             sc["post_good_rps"] = sum(tail) / len(tail) if tail else float("nan")
+        if window is not None:       # metrics restricted to the fault window => independent of run length / scale
+            t1, t2 = window
+            sc["win_ok_pct"] = self.window_ratio("ok", "offered", t1, t2)
+            sc["win_good_pct"] = self.window_ratio("good", "offered", t1, t2)
+            sc["win_p99_ms"] = self.window_pct("ok", t1, t2, 0.99) * 1000
         if extra:
             sc.update(extra)
         return Result(sc, series, trace=list(m.trace), markers=list(markers))

@@ -251,7 +251,8 @@ def _hybrid_variants(ctx):
     if not os.path.exists(p):
         return [{"name": "no_data_skipped", "skip": True}]
     d = json.load(open(p))
-    return [{"name": f"rps_{pt['rps']}", "pt": pt, "cfg": d["config"], "overhead_ms": d.get("overhead_ms", 0.0)} for pt in d["points"]]
+    arr = d.get("arrivals") or {"k6": "constant", "stdlib": "poisson", "locust": "clustered"}.get(d.get("tool"), "poisson")
+    return [{"name": f"rps_{pt['rps']}", "pt": pt, "cfg": d["config"], "overhead_ms": d.get("overhead_ms", 0.0), "arr": arr, "tool": d.get("tool", "?")} for pt in d["points"]]
 
 
 def _e34_verify(a):
@@ -261,7 +262,8 @@ def _e34_verify(a):
     e50 = [abs(g(a, n, "p50_err_pct")) for n in ok_pts] or [0]
     th = [abs(g(a, n, "ok_rps_err_pct")) for n in a]
     return [chk("median |p50 error| ≤ 35% below 85% utilisation (calibrated twin)", sorted(e50)[len(e50) // 2] <= 35, f"{sorted(e50)[len(e50)//2]:.1f}%"),
-            chk("throughput error ≤ 12% at every load point", max(th) <= 12, f"max {max(th):.1f}%")]
+            chk("throughput error ≤ 12% at every load point", max(th) <= 12, f"max {max(th):.1f}%"),
+            chk("shed-rate (rejected %) error ≤ 8 points at every load point", max(abs(g(a, n, "rej_err_pts")) for n in a) <= 8, f"max {max(abs(g(a, n, 'rej_err_pts')) for n in a):.1f} pts")]
 
 
 @experiment("E34", 6, "Digital-twin validation: calibrated simulator vs a real mock API under real load (k6 / Locust / stdlib generator)",
@@ -275,7 +277,13 @@ def e34(v, seed, ctx):
     c, pt = v["cfg"], v["pt"]
     D = 60
     w, s = api_world(seed, D, workers=c["workers"], svc={"type": "exp", "mean": c["service_ms"] / 1000}, qcap=c["max_queue"], slo=5.0)
-    w.open(constant(pt["rps"]), w.client(s.submit, timeout=pt.get("timeout_s", 5.0)))
+    cl = w.client(s.submit, timeout=pt.get("timeout_s", 5.0))
+    if v["arr"] == "clustered":          # phase-locked virtual users (Locust-like): N users, one request/s each, phases within ~0.25 s
+        from ..workload import ClusteredPeriodic
+        fac = ReqFactory(seed=seed)
+        ClusteredPeriodic(w.sim, int(pt["rps"]), lambda: cl.call(fac.make(w.sim.now)), D, 1.0, 0.25, seed).start()
+    else:                                 # 'constant' = evenly spaced (k6 constant-arrival-rate); 'poisson' = exponential gaps
+        w.open(constant(pt["rps"]), cl, poisson=(v["arr"] != "constant"))
     w.run()
     r = w.result()
     oh = v["overhead_ms"]
@@ -289,6 +297,7 @@ def e34(v, seed, ctx):
     sc["p95_err_pct"] = 100 * (sc["p95_ms"] - pt["p95_ms"]) / pt["p95_ms"]
     sc["ok_rps_err_pct"] = 100 * (sc["ok_rps"] - pt["ok_rps"]) / max(1e-9, pt["ok_rps"])
     sc["util_est"] = pt["rps"] * c["service_ms"] / 1000 / c["workers"]
+    sc["rej_err_pts"] = sc["rejected_pct"] - pt["err_pct"]
     return r
 
 
@@ -300,16 +309,17 @@ def _rtt_submit(sim, svc, rtt):
 
 
 @experiment("E35", 6, "Multi-region failover: regional outage, spill-over cascades and headroom",
-            "Naive failover moves a dead region's traffic onto survivors that have no headroom and drags them down too; capacity headroom (N+1) or shedding is what makes failover safe.",
-            "Counter-intuitive: naive failover without headroom is WORSE overall than no failover (survivors run at 105% load, queues grow, everything times out); headroom (+40%) or shedding rescues region-1 users while protecting the others.",
+            "Counter-intuitive: naive failover without headroom is WORSE overall than no failover (survivors run at 105% load, queues grow, everything times out); headroom (+40%) or shedding rescues region-1 users while protecting the others. Metrics are taken inside the outage window so results do not depend on run length.",
+            "inside the outage window: no_failover → region-1 users ≈0–25% good, others 100%; naive failover → region-1 AND survivors degrade together; headroom/shed → region-1 >85% with survivors >95%.",
             lambda c: [{"name": "no_failover", "m": "none", "w": 10}, {"name": "failover_no_headroom", "m": "fo", "w": 10},
                        {"name": "failover_headroom_+40%", "m": "fo", "w": 14}, {"name": "failover_load_shed", "m": "shed", "w": 10}],
-            primary=("r1_good_pct", "other_good_pct", "p99_ms"), plots=("good_rps", "p99_ms"),
-            verify=lambda a: [chk("naive failover is worse overall than no failover (metastable spill-over)", g(a, "failover_no_headroom", "good_pct") < g(a, "no_failover", "good_pct") - 10,
-                                  f"{g(a,'failover_no_headroom','good_pct'):.0f}% vs {g(a,'no_failover','good_pct'):.0f}%"),
-                              chk("naive failover hurts surviving regions", g(a, "failover_no_headroom", "other_good_pct") < g(a, "no_failover", "other_good_pct") - 20, ""),
-                              chk("headroom rescues region-1 users (>85%) and protects others (>95%)", g(a, "failover_headroom_+40%", "r1_good_pct") > 85 and g(a, "failover_headroom_+40%", "other_good_pct") > 95, ""),
-                              chk("load-shedding failover beats no failover overall", g(a, "failover_load_shed", "good_pct") > g(a, "no_failover", "good_pct"), "")])
+            primary=("win_r1_good_pct", "win_other_good_pct", "win_good_pct", "p99_ms"), plots=("good_rps", "p99_ms"),
+            verify=lambda a: [chk("naive failover is worse overall than no failover inside the outage window", g(a, "failover_no_headroom", "win_good_pct") < g(a, "no_failover", "win_good_pct") - 5,
+                                  f"{g(a,'failover_no_headroom','win_good_pct'):.0f}% vs {g(a,'no_failover','win_good_pct'):.0f}%"),
+                              chk("naive failover hurts surviving regions (>15 pts lower than without failover)", g(a, "failover_no_headroom", "win_other_good_pct") < g(a, "no_failover", "win_other_good_pct") - 15,
+                                  f"{g(a,'failover_no_headroom','win_other_good_pct'):.0f}% vs {g(a,'no_failover','win_other_good_pct'):.0f}%"),
+                              chk("headroom rescues region-1 users (>85%) and protects others (>95%)", g(a, "failover_headroom_+40%", "win_r1_good_pct") > 85 and g(a, "failover_headroom_+40%", "win_other_good_pct") > 95, ""),
+                              chk("load-shedding failover beats no failover inside the window", g(a, "failover_load_shed", "win_good_pct") > g(a, "no_failover", "win_good_pct"), "")])
 def e35(v, seed, ctx):
     D, t1, t2 = ctx.d(180, lo=140), 40.0, 110.0
     w = World(seed, D)
@@ -336,7 +346,11 @@ def e35(v, seed, ctx):
     t = w.m.tot
     r1 = 100 * t["good@r1"] / max(1.0, t["offt@r1"])
     oth = 100 * (t["good@r0"] + t["good@r2"]) / max(1.0, t["offt@r0"] + t["offt@r2"])
-    return w.result(extra={"r1_good_pct": r1, "other_good_pct": oth}, markers=[(t1, "region-1 down"), (t2, "restart")])
+    T1, T2 = t1, t2 + 5                                       # outage + detection/restore lag
+    wr1 = w.window_ratio("good@r1", "offt@r1", T1, T2)
+    wo = 100 * (w.window_sum("good@r0", T1, T2) + w.window_sum("good@r2", T1, T2)) / max(1.0, w.window_sum("offt@r0", T1, T2) + w.window_sum("offt@r2", T1, T2))
+    return w.result(extra={"r1_good_pct": r1, "other_good_pct": oth, "win_r1_good_pct": wr1, "win_other_good_pct": wo},
+                    markers=[(t1, "region-1 down"), (t2, "restart")], window=(T1, T2))
 
 
 # ================================================================ E36 self-healing

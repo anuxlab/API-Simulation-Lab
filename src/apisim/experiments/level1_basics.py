@@ -148,3 +148,30 @@ def x01(v, seed, ctx):
         w.closed(750, 1.0, cl)
     w.run()
     return w.result()
+
+
+# ---------------------------------------------------------------- X03
+@experiment("X03", 1, "Arrival burstiness at EQUAL mean rate: evenly spaced (k6) vs Poisson vs phase-locked users (Locust-like)",
+            "With a bounded queue, shedding is driven by the *shape* of arrivals, not only their mean: evenly spaced arrivals never overflow a queue that Poisson arrivals occasionally do, and phase-locked virtual users — N requests landing in a short window every second — overflow it massively, at exactly the same average rate.",
+            "at 300 rps on 8 workers × 20 ms (capacity 400) with a 64-slot queue: constant ≈ 0 % shed < Poisson (small) < clustered(window 0.25 s) ≈ 40 %; shedding falls monotonically as the clustering window widens to 1 s (evenly spread).",
+            lambda c: [{"name": "constant_evenly_spaced", "a": "constant"}, {"name": "poisson", "a": "poisson"}, {"name": "phase_locked_window_1.0s", "a": "cl", "W": 1.0},
+                       {"name": "phase_locked_window_0.5s", "a": "cl", "W": 0.5}, {"name": "phase_locked_window_0.25s", "a": "cl", "W": 0.25},
+                       {"name": "phase_locked_window_0.1s", "a": "cl", "W": 0.1}],
+            primary=("rejected_pct", "p99_ms", "ok_rps"), plots=("fail_rps",),
+            verify=lambda a: [chk("evenly spaced arrivals shed ~nothing (<0.5 %)", g(a, "constant_evenly_spaced", "rejected_pct") < 0.5, f"{g(a,'constant_evenly_spaced','rejected_pct'):.2f}%"),
+                              chk("Poisson sheds more than evenly spaced", g(a, "poisson", "rejected_pct") >= g(a, "constant_evenly_spaced", "rejected_pct"), f"{g(a,'poisson','rejected_pct'):.2f}%"),
+                              chk("phase-locked (0.25 s window) sheds >25 % at the same mean rate", g(a, "phase_locked_window_0.25s", "rejected_pct") > 25, f"{g(a,'phase_locked_window_0.25s','rejected_pct'):.0f}%"),
+                              chk("shedding grows monotonically as the window narrows", g(a, "phase_locked_window_1.0s", "rejected_pct") <= g(a, "phase_locked_window_0.5s", "rejected_pct") <= g(a, "phase_locked_window_0.25s", "rejected_pct") <= g(a, "phase_locked_window_0.1s", "rejected_pct"), "")])
+def x03(v, seed, ctx):
+    """Server = the real mock API's capacity model (E34): 8 workers, Exp(20 ms), 64-slot queue. Mean offered rate 300 rps in every variant."""
+    from ..workload import ClusteredPeriodic
+    D = ctx.d(60, lo=30)
+    w, s = api_world(seed, D, workers=8, svc=exp_dist(), qcap=64, slo=5.0)
+    cl = w.client(s.submit, timeout=5.0)
+    if v["a"] == "cl":
+        fac = ReqFactory(seed=seed)
+        ClusteredPeriodic(w.sim, 300, lambda: cl.call(fac.make(w.sim.now)), D, 1.0, v["W"], seed).start()
+    else:
+        w.open(constant(300), cl, poisson=(v["a"] == "poisson"))
+    w.run()
+    return w.result()

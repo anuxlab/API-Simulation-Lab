@@ -1,4 +1,4 @@
-name: "01 · Beginner — API request fundamentals (E01–E06, X01)"
+name: "01 · Beginner — API request fundamentals (E01–E06, X01, X03)"
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ jobs:
     permissions: {contents: write}
     uses: ./.github/workflows/_run-sim.yml
     with:
-      experiments: '["E01","E02","E03","E04","E05","E06","X01"]'
+      experiments: '["E01","E02","E03","E04","E05","E06","X01","X03"]'
       tag: fundamentals
       scale: ${{ inputs.scale }}
       seeds: ${{ inputs.seeds }}

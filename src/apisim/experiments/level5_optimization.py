@@ -15,7 +15,7 @@ from .level2_overload import _class_extras, MIX
             "An AIMD limiter driven by observed latency tracks capacity without being told.",
             "adaptive: highest good% over the whole run; static_450 collapses in the dip; static_250 rejects ~half of the healthy-period traffic.",
             lambda c: [{"name": "no_limit", "p": "none"}, {"name": "static_450rps", "p": "s450"}, {"name": "static_250rps", "p": "s250"}, {"name": "adaptive_aimd", "p": "aimd"}],
-            primary=("good_pct", "rejected_pct", "p99_ms"), plots=("good_rps", "p99_ms"),
+            primary=("good_pct", "win_good_pct", "rejected_pct", "p99_ms"), plots=("good_rps", "p99_ms"),
             verify=lambda a: [chk("adaptive beats static_450 and no_limit", g(a, "adaptive_aimd", "good_pct") > max(g(a, "static_450rps", "good_pct"), g(a, "no_limit", "good_pct")),
                                   f"{g(a,'adaptive_aimd','good_pct'):.0f}% vs {g(a,'static_450rps','good_pct'):.0f}%/{g(a,'no_limit','good_pct'):.0f}%"),
                               chk("adaptive beats over-conservative static_250", g(a, "adaptive_aimd", "good_pct") > g(a, "static_250rps", "good_pct"), "")])
@@ -32,7 +32,7 @@ def e25(v, seed, ctx):
         tgt = gateway(w.sim, w.m, s.submit, limiter=AdaptiveConcurrency(w.sim, init=20, lo=2, hi=200, lat_thresh=0.1))
     w.open(constant(430), w.client(tgt, timeout=1.0))
     w.run()
-    return w.result(markers=[(t1, "capacity −50%"), (t2, "restored")])
+    return w.result(markers=[(t1, "capacity −50%"), (t2, "restored")], window=(t1, t2))
 
 
 # ---------------------------------------------------------------- E26
@@ -40,9 +40,9 @@ def e25(v, seed, ctx):
             "Health checks do not see a replica that answers slowly; round-robin keeps sending it 25% of traffic. Routing on observed load or latency (least-connections, EWMA) steers around it.",
             "rr loses a large share of requests; lc/p2c/ewma stay >95% good.",
             lambda c: [{"name": p, "p": p} for p in ("rr", "random", "p2c", "lc", "ewma")],
-            primary=("good_pct", "p99_ms", "timeout_pct"), plots=("good_rps", "p99_ms"),
-            verify=lambda a: [chk("rr suffers (good < 85%)", g(a, "rr", "good_pct") < 85, f"{g(a,'rr','good_pct'):.0f}%"),
-                              chk("lc/p2c/ewma all > 95% good", all(g(a, x, "good_pct") > 95 for x in ("lc", "p2c", "ewma")), "")])
+            primary=("win_good_pct", "good_pct", "p99_ms", "timeout_pct"), plots=("good_rps", "p99_ms"),
+            verify=lambda a: [chk("rr suffers inside the gray-failure window (win_good < 85%)", g(a, "rr", "win_good_pct") < 85, f"{g(a,'rr','win_good_pct'):.0f}% (whole-run {g(a,'rr','good_pct'):.0f}%: diluted by run length)"),
+                              chk("lc/p2c/ewma all > 95% good inside the window", all(g(a, x, "win_good_pct") > 95 for x in ("lc", "p2c", "ewma")), "")])
 def e26(v, seed, ctx):
     D, t1, t2 = ctx.d(150, lo=110), 30.0, 90.0
     w = World(seed, D)
@@ -52,7 +52,7 @@ def e26(v, seed, ctx):
     lb = LoadBalancer(w.sim, bs, v["p"])
     w.open(constant(600), w.client(lb.submit, timeout=1.0))
     w.run()
-    return w.result(markers=[(t1, "b2 degrades"), (t2, "b2 heals")])
+    return w.result(markers=[(t1, "b2 degrades"), (t2, "b2 heals")], window=(t1, t2))
 
 
 # ---------------------------------------------------------------- E27

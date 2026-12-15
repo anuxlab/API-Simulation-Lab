@@ -1,6 +1,6 @@
 # Experiment catalogue
 
-50 experiments · generated from the registry by `tools/gen_catalog.py`.
+52 experiments · generated from the registry by `tools/gen_catalog.py`.
 
 ## Level 1 — Fundamentals
 
@@ -79,6 +79,18 @@ Run it: GitHub **Actions → `01-fundamentals.yml` → Run workflow**, or locall
 **Expected outcome.** At the same nominal demand (750 rps), open-loop shows unbounded queue growth and SLO collapse; closed-loop plateaus at capacity with bounded latency.
 
 **Primary metrics:** `p99_ms`, `good_pct`, `max_queue`
+
+## X03 — Arrival burstiness at EQUAL mean rate: evenly spaced (k6) vs Poisson vs phase-locked users (Locust-like)
+
+*kind:* `sim` · *variants (6):* `constant_evenly_spaced`, `poisson`, `phase_locked_window_1.0s`, `phase_locked_window_0.5s`, `phase_locked_window_0.25s`, `phase_locked_window_0.1s`
+
+**Hypothesis.** With a bounded queue, shedding is driven by the *shape* of arrivals, not only their mean: evenly spaced arrivals never overflow a queue that Poisson arrivals occasionally do, and phase-locked virtual users — N requests landing in a short window every second — overflow it massively, at exactly the same average rate.
+
+**Expected outcome.** at 300 rps on 8 workers × 20 ms (capacity 400) with a 64-slot queue: constant ≈ 0 % shed < Poisson (small) < clustered(window 0.25 s) ≈ 40 %; shedding falls monotonically as the clustering window widens to 1 s (evenly spread).
+
+**Design / assumptions.** Server = the real mock API's capacity model (E34): 8 workers, Exp(20 ms), 64-slot queue. Mean offered rate 300 rps in every variant.
+
+**Primary metrics:** `rejected_pct`, `p99_ms`, `ok_rps`
 
 
 ## Level 2 — Overload & queue management
@@ -318,7 +330,7 @@ Run it: GitHub **Actions → `05-research-optimization.yml` → Run workflow**, 
 
 **Expected outcome.** adaptive: highest good% over the whole run; static_450 collapses in the dip; static_250 rejects ~half of the healthy-period traffic.
 
-**Primary metrics:** `good_pct`, `rejected_pct`, `p99_ms`
+**Primary metrics:** `good_pct`, `win_good_pct`, `rejected_pct`, `p99_ms`
 
 ## E26 — Gray failure: latency-aware routing when one replica silently degrades (4× slower, still 'healthy')
 
@@ -328,7 +340,7 @@ Run it: GitHub **Actions → `05-research-optimization.yml` → Run workflow**, 
 
 **Expected outcome.** rr loses a large share of requests; lc/p2c/ewma stay >95% good.
 
-**Primary metrics:** `good_pct`, `p99_ms`, `timeout_pct`
+**Primary metrics:** `win_good_pct`, `good_pct`, `p99_ms`, `timeout_pct`
 
 ## E27 — Deadline-aware scheduling: FIFO vs priority vs EDF (earliest-deadline-first) at 1.15× load
 
@@ -421,11 +433,11 @@ Run it: GitHub **Actions → `06-intelligent-systems.yml` → Run workflow**, or
 
 *kind:* `sim` · *variants (4):* `no_failover`, `failover_no_headroom`, `failover_headroom_+40%`, `failover_load_shed`
 
-**Hypothesis.** Naive failover moves a dead region's traffic onto survivors that have no headroom and drags them down too; capacity headroom (N+1) or shedding is what makes failover safe.
+**Hypothesis.** Counter-intuitive: naive failover without headroom is WORSE overall than no failover (survivors run at 105% load, queues grow, everything times out); headroom (+40%) or shedding rescues region-1 users while protecting the others. Metrics are taken inside the outage window so results do not depend on run length.
 
-**Expected outcome.** Counter-intuitive: naive failover without headroom is WORSE overall than no failover (survivors run at 105% load, queues grow, everything times out); headroom (+40%) or shedding rescues region-1 users while protecting the others.
+**Expected outcome.** inside the outage window: no_failover → region-1 users ≈0–25% good, others 100%; naive failover → region-1 AND survivors degrade together; headroom/shed → region-1 >85% with survivors >95%.
 
-**Primary metrics:** `r1_good_pct`, `other_good_pct`, `p99_ms`
+**Primary metrics:** `win_r1_good_pct`, `win_other_good_pct`, `win_good_pct`, `p99_ms`
 
 ## E36 — Self-healing: random instance crashes with health-check ejection, auto-restart and N+1 redundancy
 
@@ -522,7 +534,7 @@ Run it: GitHub **Actions → `07-security-abuse-simulation.yml` → Run workflow
 
 **Expected outcome.** fail_closed: legit availability collapses during the IdP incident; fail_open: unauthorised requests accepted; local_jwt: ≈100% availability and only revoked-token leakage.
 
-**Primary metrics:** `legit_ok_pct`, `unauthorised_accepted`, `p99_ms`
+**Primary metrics:** `win_ok_pct`, `legit_ok_pct`, `unauthorised_accepted`, `p99_ms`
 
 
 ## Level 8 — Agentic AI & data pipelines
@@ -589,4 +601,24 @@ Run it: GitHub **Actions → `09-agentic-and-pipelines.yml` → Run workflow**, 
 **Design / assumptions.** API quota 50 req/s (burst 50). Latency = 30 ms + 0.2 ms/record. 100,000 records to fetch.
 
 **Primary metrics:** `completion_s`, `records_per_s`, `rate_limited_pct`, `attempts_per_page`
+
+
+## Level 9 — Scaling & economics
+
+User growth, coordination overhead (USL), cost per good request.
+
+Run it: GitHub **Actions → `12-full-suite.yml` → Run workflow**, or locally `PYTHONPATH=src python -m apisim run L9 --scale quick`.
+
+## E37 — Scaling with user growth: USL coordination overhead and the cost per GOOD request (compute + egress)
+
+*kind:* `sim` · *variants (18):* `shared_state_x1`, `shared_state_x2`, `shared_state_x4`, `shared_state_x8`, `shared_state_x16`, `shared_state_x32`, `sharded_x1`, `sharded_x2`, `sharded_x4`, `sharded_x8`, `sharded_x16`, `sharded_x32`, `shared_nothing_cached_x1`, `shared_nothing_cached_x2`, `shared_nothing_cached_x4`, `shared_nothing_cached_x8`, `shared_nothing_cached_x16`, `shared_nothing_cached_x32`
+
+**Hypothesis.** Provisioning replicas linearly with users (target ρ=0.7 from NOMINAL capacity) works only if capacity is linear. With coordination overhead the effective capacity per replica falls as the fleet grows (USL), so every architecture has a growth ceiling — shared-state hits it near 16× and collapses at 32× even though the autoscaler did exactly what it was told; sharding moves the ceiling out; shared-nothing moves it beyond the range tested. Cost per *good* request explodes where goodput collapses; at typical payload sizes egress dominates compute.
+
+**Expected outcome.** ceilings ordered shared_state (16×–32×) < sharded (32×) < shared-nothing (>32×); USL efficiency ≈97% → ≈32% for shared-state; compute per good request explodes where goodput collapses; egress/compute ratio ≫ 1 at 20 KB.
+
+**Design / assumptions.** N = ceil(load / (0.7 × 500)) replicas of 10 workers × Exp(20 ms). Service time on every replica is stretched by the USL factor for fleet size N.
+    Cost = replica-hours + egress. Payload 20 KB (also reported at 2 KB and 200 KB).
+
+**Primary metrics:** `good_pct`, `usl_efficiency_pct`, `replicas`, `compute_per_M_good_usd`
 

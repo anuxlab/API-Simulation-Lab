@@ -114,3 +114,24 @@ class ClosedLoop:
     def _done(self, req, outcome, lat):
         t = self.rng.expovariate(1.0 / self.think) if self.think > 0 else 0.0
         self.sim.after(t, self._issue)
+
+
+class ClusteredPeriodic:
+    """N 'users' each firing once per `period`, with initial phases uniform in [0, window].
+    window = period  -> evenly spread (smooth);  window -> 0 -> everybody fires together (batch arrivals).
+    Models load generators whose virtual users are started in a burst and then stay phase-locked."""
+
+    def __init__(self, sim, n, fire, until, period=1.0, window=0.25, seed=0):
+        self.sim, self.n, self.fire, self.until, self.period = sim, n, fire, until, period
+        rng = random.Random(seed * 31 + 7)
+        self.phases = [rng.uniform(0, window) for _ in range(n)]
+
+    def start(self):
+        for ph in self.phases:
+            self.sim.at(ph, self._tick)
+
+    def _tick(self):
+        if self.sim.now >= self.until:
+            return
+        self.fire()
+        self.sim.after(self.period, self._tick)

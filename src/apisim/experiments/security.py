@@ -293,11 +293,11 @@ def s06(v, seed, ctx):
             "When the identity provider degrades, fail-closed protects security but destroys availability; fail-open keeps the lights on but accepts unauthenticated calls; verifying signed tokens locally (cached keys) gives both — at the cost of revocation lag.",
             "fail_closed: legit availability collapses during the IdP incident; fail_open: unauthorised requests accepted; local_jwt: ≈100% availability and only revoked-token leakage.",
             lambda c: [{"name": "fail_closed", "m": "closed"}, {"name": "fail_open", "m": "open"}, {"name": "local_jwt_verification", "m": "local"}],
-            primary=("legit_ok_pct", "unauthorised_accepted", "p99_ms"), plots=("ok_rps", "p99_ms"),
-            verify=lambda a: [chk("fail-closed loses availability during incident (<80%)", g(a, "fail_closed", "legit_ok_pct") < 80, f"{g(a,'fail_closed','legit_ok_pct'):.0f}%"),
+            primary=("win_ok_pct", "legit_ok_pct", "unauthorised_accepted", "p99_ms"), plots=("ok_rps", "p99_ms"),
+            verify=lambda a: [chk("fail-closed loses availability inside the IdP-incident window (<70%)", g(a, "fail_closed", "win_ok_pct") < 70, f"{g(a,'fail_closed','win_ok_pct'):.0f}% in window ({g(a,'fail_closed','legit_ok_pct'):.0f}% whole-run, diluted by run length)"),
                               chk("fail-open leaks the most unauthorised requests", g(a, "fail_open", "unauthorised_accepted") > 5 * max(1, g(a, "local_jwt_verification", "unauthorised_accepted")),
                                   f"{g(a,'fail_open','unauthorised_accepted'):.0f} vs {g(a,'local_jwt_verification','unauthorised_accepted'):.0f}"),
-                              chk("local verification: availability >95%", g(a, "local_jwt_verification", "legit_ok_pct") > 95, "")])
+                              chk("local verification: availability >95% inside the window", g(a, "local_jwt_verification", "win_ok_pct") > 95, "")])
 def s07(v, seed, ctx):
     D, t1, t2, m = ctx.d(180, lo=120), 40.0, 100.0, v["m"]
     w = World(seed, D)
@@ -332,4 +332,5 @@ def s07(v, seed, ctx):
     w.open(constant(300), cl, fl)
     w.run()
     ok, p99 = _cls(w, "legit")
-    return w.result(extra={"legit_ok_pct": ok, "legit_p99_ms": p99, "unauthorised_accepted": float(leak[0])}, markers=[(t1, "IdP degrades"), (t2, "IdP healthy")])
+    return w.result(extra={"legit_ok_pct": ok, "legit_p99_ms": p99, "unauthorised_accepted": float(leak[0])},
+                    markers=[(t1, "IdP degrades"), (t2, "IdP healthy")], window=(t1, t2))

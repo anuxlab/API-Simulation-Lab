@@ -13,7 +13,8 @@ LEVELS = {1: ("Level 1 — Fundamentals", "Request lifecycle, arrival processes,
           5: ("Level 5 — Research: adaptive control & optimisation", "Adaptive limits, gray failure, EDF, fairness, autoscaling, Pareto search.", "05-research-optimization"),
           6: ("Level 6 — Frontier: intelligent systems", "Forecasting, Q-learning controllers, digital twin, multi-region, self-healing.", "06-intelligent-systems"),
           7: ("Level 7 — Security & abuse scenarios", "Credential stuffing, complexity DoS, slowloris, cache-busting, enumeration, retry herds, fail-open.", "07-security-abuse-simulation"),
-          8: ("Level 8 — Agentic AI & data pipelines", "LLM rate limits, runaway loops, tool fan-out, poison messages, bulk fetching.", "09-agentic-and-pipelines")}
+          8: ("Level 8 — Agentic AI & data pipelines", "LLM rate limits, runaway loops, tool fan-out, poison messages, bulk fetching.", "09-agentic-and-pipelines"),
+          9: ("Level 9 — Scaling & economics", "User growth, coordination overhead (USL), cost per good request.", "12-full-suite")}
 
 
 def md_for(level, spec_ids, ctx, heading=True):

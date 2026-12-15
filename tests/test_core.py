@@ -106,5 +106,16 @@ class TestRegistry(unittest.TestCase):
             self.assertTrue(res.scalars, eid)
 
 
+
+class TestUSL(unittest.TestCase):
+    def test_fit_recovers_parameters(self):
+        from apisim.queueing import usl_capacity, usl_fit
+        ns = [1, 2, 4, 8, 12, 16, 24, 32, 48]
+        xs = [usl_capacity(n, 0.03, 0.0008, 500) for n in ns]
+        lam, s, k, nstar = usl_fit(ns, xs)
+        self.assertAlmostEqual(lam / 500, 1.0, delta=0.05); self.assertAlmostEqual(s, 0.03, delta=0.01)
+        self.assertAlmostEqual(k, 0.0008, delta=0.0003); self.assertAlmostEqual(nstar / 34.8, 1.0, delta=0.2)
+
+
 if __name__ == "__main__":
     unittest.main()

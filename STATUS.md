@@ -1,22 +1,23 @@
-# Status — Draft 2
+# Status — Draft 3
 
-## Verified
+## Verified on GitHub-hosted runners (from the uploaded artifacts)
 | Item | Evidence |
 |---|---|
-| Engine fidelity | E03 vs Erlang-C ratio 0.998–1.015 (10 seeds, **GitHub runner**); M/M/1 unit test; E24 drain time = theory |
-| Workflows 00, 01, 02 | **Executed on GitHub** (user-supplied logs/artifacts): CI green, 13 experiments, 31/31 checks at `full` scale; audited → see wiki *Validation-Report-Run-1* |
-| Levels 3–8 | Implemented; all checks pass at `standard` scale (3 seeds) and in the 50-experiment `quick` smoke (153 checks) in a dev sandbox |
-| Mock API + stdlib load generator + twin (E34) | Run locally: throughput ≤2 % error, p50 ≤11.5 %, p95 ≤8.1 % |
-| Security probe | Local: 7/8 weaknesses found in vulnerable mode, 0/8 in secure mode |
-| Scale bench | 1 M requests ≈ 9 s, 16 MB RSS, mean −0.2 % vs theory (sandbox) |
-| Report/README updater + audit tool | Tested on the user's real artifacts |
+| Workflow 12 — all 49 experiments at `full` scale, 10 seeds | 150/153 checks; 3 failures = fault-window dilution (fixed: `win_*` metrics) |
+| Workflow 13 — E21 × 30 seeds | metastable failure in 30/30 seeds for 4 retry policies; budget+breaker 0.5 ± 0.24 s |
+| Workflows 04/05/09 | consistent with workflow 12 |
+| Workflow 08 — probe | vulnerable 7/8, secure 0/8 |
+| Workflow 10 — real load | stdlib & k6 agree; Locust diverges (phase-locked arrivals) → generator de-synchronised |
+| Workflow 11 — scale | jobs marked failed by a `tee` path bug (fixed); data valid: 10 M requests = 115.7 s, 17.8 MB |
+| Runner speed | ≈ same as the dev sandbox for single-thread CPU work (earlier "several times faster" claim retracted) |
 
-## NOT yet verified on GitHub (please run and send results)
-* Workflows **03–07, 09, 12, 13** (simulation matrices) — expected to behave like 01/02.
-* Workflow **08** (probe) and **10** (hybrid): the **k6** and **Locust** legs have never executed (parsing code is defensive; stdlib leg is validated).
-* Workflow **11** (10 M requests) wall time on a runner.
-* Wiki "Findings" pages for Levels 3–8 quote *development-run* numbers (3 seeds) until replaced by workflow outputs.
+## Verified locally only (first GitHub execution pending)
+* X03 (arrival burstiness), E37 (USL growth/cost), workflow 14, de-synchronised `locustfile.py`, arrival-aware E34, `usl_fit`, `examples/patterns.py` (12 tests).
+* Regression gate: 27 unit tests + full quick smoke = **164 checks, 0 failures**.
 
-## Changes since Draft 1
-Audit-driven fixes (E02, E05, E06, E07, E09, E10, E12, X01), reservoir trace sampling, gzip artefacts, plot fixes, p99.9, Levels 3–8, security & agentic packs, hybrid bench, scale bench, workflows 03–13, README, 30-page wiki, catalogue generator, audit tool.
-Later corrections found by *reading the numbers*: X02 (backend latency shape), E18 (queue confound), S01 (accounting point), E31 (seasonal baseline), A-series modelling floors.
+## New in Draft 3
+Wiki: Case-Studies (10 incidents from primary sources), Design-Patterns, Visual-Gallery (24 figures), Scaling-Economics-and-Research-Problems, Validation-Report-Run-2, Results-Full-Scale (auto-generated); Findings pages refreshed with authoritative numbers.
+Code: window metrics, X03, E37, patterns + tests, USL fit, figure & results-page generators, workflow 14, workflow 11 fix.
+
+## Please run next
+Workflows **01** (X03), **14** (E37), **10** (Locust re-test), **11** (verify the fix), then send results.
