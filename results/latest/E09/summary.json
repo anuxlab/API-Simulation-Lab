@@ -4,8 +4,8 @@
   "level": 2,
   "scale": "full",
   "seeds": 10,
-  "git_sha": "2c7e03e9db64",
-  "wall_s": 111.26,
+  "git_sha": "89732b9260b2",
+  "wall_s": 102.24,
   "verdicts": [
     {
       "check": "bufferbloat cliff: qcap/\u03bc \u2265 timeout (q=1000 \u2192 2 s wait \u2265 2 s timeout) collapses goodput (<5%)",

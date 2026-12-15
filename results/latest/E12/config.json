@@ -19,9 +19,9 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "2c7e03e9db64",
+  "git_sha": "89732b9260b2",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "hypothesis": "Backpressure converts silent loss/latency inside the system into explicit lag at the source: nothing is lost, buffer memory stays bounded.",
   "expected": "unbounded: queue (memory) grows without bound; drop: loses \u2248 (\u03bb\u2212\u03bc)/\u03bb of items; block: 0 loss, bounded buffer, producer lag grows."
 }

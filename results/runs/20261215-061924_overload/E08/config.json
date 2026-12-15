@@ -1,0 +1,30 @@
+{
+  "experiment": "E08",
+  "title": "Gradual overload (ramp 50 \u2192 1,000 rps): find the knee, observe goodput collapse",
+  "level": 2,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "unbounded",
+      "qcap": null,
+      "mw": null
+    },
+    {
+      "name": "bounded_q100",
+      "qcap": 100,
+      "mw": null
+    },
+    {
+      "name": "shed_wait_200ms",
+      "qcap": null,
+      "mw": 0.2
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "89732b9260b2",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Throughput saturates at capacity but *goodput* (responses inside the SLO) collapses beyond the knee if queues are unbounded; bounding queueing delay preserves goodput at the cost of explicit rejections.",
+  "expected": "Knee \u2248 500 rps for all; unbounded goodput \u2192 ~0 at the end of the ramp; bounded/shedding keeps \u2248 capacity."
+}

@@ -31,9 +31,9 @@
     }
   ],
   "version": "0.1.0",
-  "git_sha": "2c7e03e9db64",
+  "git_sha": "89732b9260b2",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "hypothesis": "Small queues reject early but keep latency inside the SLO; large queues convert rejections into timeouts and wasted work (bufferbloat).",
   "expected": "good_pct peaks at small/moderate caps (\u2248 capacity/offered = 77%), a cliff appears when queue_cap/\u03bc reaches the client timeout (Little's law), and unbounded is the worst; p99 rises with cap."
 }

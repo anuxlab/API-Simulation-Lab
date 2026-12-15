@@ -1,6 +1,6 @@
 # E11 — Admission control: 429 rate limiting vs 503 load-shedding vs priority-aware shedding
 
-`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `89732b9260b2` · simulator v0.1.0
 
 ## Hypothesis
 

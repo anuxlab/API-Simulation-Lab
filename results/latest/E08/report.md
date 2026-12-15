@@ -1,6 +1,6 @@
 # E08 — Gradual overload (ramp 50 → 1,000 rps): find the knee, observe goodput collapse
 
-`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `89732b9260b2` · simulator v0.1.0
 
 ## Hypothesis
 

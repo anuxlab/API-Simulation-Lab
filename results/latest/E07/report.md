@@ -1,6 +1,6 @@
 # E07 — Sudden traffic spike (100 → 3,000 rps for 6 s) — queue policy comparison
 
-`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `89732b9260b2` · simulator v0.1.0
 
 ## Hypothesis
 

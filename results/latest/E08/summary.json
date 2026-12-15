@@ -4,8 +4,8 @@
   "level": 2,
   "scale": "full",
   "seeds": 10,
-  "git_sha": "2c7e03e9db64",
-  "wall_s": 119.16,
+  "git_sha": "89732b9260b2",
+  "wall_s": 119.24,
   "verdicts": [
     {
       "check": "knee within 350\u2013650 rps",

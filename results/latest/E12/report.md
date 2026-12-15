@@ -1,6 +1,6 @@
 # E12 — Backpressure: unbounded buffer vs drop-on-full vs blocking the producer
 
-`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `89732b9260b2` · simulator v0.1.0
 
 ## Hypothesis
 

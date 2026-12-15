@@ -1,0 +1,37 @@
+2026-12-15 06:19:36,545 INFO START E12 | Backpressure: unbounded buffer vs drop-on-full vs blocking the producer | scale=full seeds=10 sha=89732b9260b2
+2026-12-15 06:19:39,208 INFO variant=unbounded_buffer seed=1 wall=2.66s lost_pct=0.0 max_queue=60.2k max_source_backlog=0.0 p99_ms=79.3k
+2026-12-15 06:19:42,049 INFO variant=unbounded_buffer seed=2 wall=2.84s lost_pct=0.0 max_queue=60.1k max_source_backlog=0.0 p99_ms=79.3k
+2026-12-15 06:19:44,939 INFO variant=unbounded_buffer seed=3 wall=2.89s lost_pct=0.0 max_queue=60.2k max_source_backlog=0.0 p99_ms=79.3k
+2026-12-15 06:19:47,996 INFO variant=unbounded_buffer seed=4 wall=3.06s lost_pct=0.0 max_queue=59.8k max_source_backlog=0.0 p99_ms=79.3k
+2026-12-15 06:19:50,870 INFO variant=unbounded_buffer seed=5 wall=2.87s lost_pct=0.0 max_queue=60.0k max_source_backlog=0.0 p99_ms=79.3k
+2026-12-15 06:19:53,736 INFO variant=unbounded_buffer seed=6 wall=2.87s lost_pct=0.0 max_queue=60.3k max_source_backlog=0.0 p99_ms=79.3k
+2026-12-15 06:19:56,619 INFO variant=unbounded_buffer seed=7 wall=2.88s lost_pct=0.0 max_queue=59.9k max_source_backlog=0.0 p99_ms=79.3k
+2026-12-15 06:19:59,455 INFO variant=unbounded_buffer seed=8 wall=2.84s lost_pct=0.0 max_queue=59.3k max_source_backlog=0.0 p99_ms=77.7k
+2026-12-15 06:20:02,424 INFO variant=unbounded_buffer seed=9 wall=2.97s lost_pct=0.0 max_queue=59.3k max_source_backlog=0.0 p99_ms=77.7k
+2026-12-15 06:20:05,367 INFO variant=unbounded_buffer seed=10 wall=2.94s lost_pct=0.0 max_queue=59.9k max_source_backlog=0.0 p99_ms=79.3k
+2026-12-15 06:20:08,119 INFO variant=drop_on_full seed=1 wall=2.75s lost_pct=33.4 max_queue=100.0 max_source_backlog=0.0 p99_ms=303.8
+2026-12-15 06:20:10,861 INFO variant=drop_on_full seed=2 wall=2.74s lost_pct=33.3 max_queue=100.0 max_source_backlog=0.0 p99_ms=297.9
+2026-12-15 06:20:13,620 INFO variant=drop_on_full seed=3 wall=2.76s lost_pct=33.2 max_queue=100.0 max_source_backlog=0.0 p99_ms=297.9
+2026-12-15 06:20:16,355 INFO variant=drop_on_full seed=4 wall=2.74s lost_pct=33.2 max_queue=100.0 max_source_backlog=0.0 p99_ms=297.9
+2026-12-15 06:20:19,107 INFO variant=drop_on_full seed=5 wall=2.75s lost_pct=33.3 max_queue=100.0 max_source_backlog=0.0 p99_ms=297.9
+2026-12-15 06:20:21,869 INFO variant=drop_on_full seed=6 wall=2.76s lost_pct=33.5 max_queue=100.0 max_source_backlog=0.0 p99_ms=303.8
+2026-12-15 06:20:24,645 INFO variant=drop_on_full seed=7 wall=2.78s lost_pct=33.2 max_queue=100.0 max_source_backlog=0.0 p99_ms=297.9
+2026-12-15 06:20:27,374 INFO variant=drop_on_full seed=8 wall=2.73s lost_pct=32.9 max_queue=100.0 max_source_backlog=0.0 p99_ms=297.9
+2026-12-15 06:20:30,115 INFO variant=drop_on_full seed=9 wall=2.74s lost_pct=32.9 max_queue=100.0 max_source_backlog=0.0 p99_ms=297.9
+2026-12-15 06:20:32,899 INFO variant=drop_on_full seed=10 wall=2.78s lost_pct=33.2 max_queue=100.0 max_source_backlog=0.0 p99_ms=297.9
+2026-12-15 06:20:35,427 INFO variant=block_producer seed=1 wall=2.53s lost_pct=0.0 max_queue=100.0 max_source_backlog=60.1k p99_ms=79.3k
+2026-12-15 06:20:37,705 INFO variant=block_producer seed=2 wall=2.28s lost_pct=0.0 max_queue=100.0 max_source_backlog=60.0k p99_ms=79.3k
+2026-12-15 06:20:40,055 INFO variant=block_producer seed=3 wall=2.35s lost_pct=0.0 max_queue=100.0 max_source_backlog=60.1k p99_ms=79.3k
+2026-12-15 06:20:42,369 INFO variant=block_producer seed=4 wall=2.31s lost_pct=0.0 max_queue=100.0 max_source_backlog=59.7k p99_ms=79.3k
+2026-12-15 06:20:44,697 INFO variant=block_producer seed=5 wall=2.33s lost_pct=0.0 max_queue=100.0 max_source_backlog=59.9k p99_ms=79.3k
+2026-12-15 06:20:47,066 INFO variant=block_producer seed=6 wall=2.37s lost_pct=0.0 max_queue=100.0 max_source_backlog=60.2k p99_ms=79.3k
+2026-12-15 06:20:49,387 INFO variant=block_producer seed=7 wall=2.32s lost_pct=0.0 max_queue=100.0 max_source_backlog=59.8k p99_ms=79.3k
+2026-12-15 06:20:51,679 INFO variant=block_producer seed=8 wall=2.29s lost_pct=0.0 max_queue=100.0 max_source_backlog=59.2k p99_ms=77.7k
+2026-12-15 06:20:54,070 INFO variant=block_producer seed=9 wall=2.39s lost_pct=0.0 max_queue=100.0 max_source_backlog=59.2k p99_ms=77.7k
+2026-12-15 06:20:56,471 INFO variant=block_producer seed=10 wall=2.40s lost_pct=0.0 max_queue=100.0 max_source_backlog=59.8k p99_ms=79.3k
+2026-12-15 06:20:56,471 INFO VERDICT PASS blocking loses nothing 
+2026-12-15 06:20:56,471 INFO VERDICT PASS dropping loses >20% at 1.5× overload 33%
+2026-12-15 06:20:56,471 INFO VERDICT PASS blocking bounds the buffer 
+2026-12-15 06:20:56,471 INFO VERDICT PASS unbounded buffer grows ≫ cap 
+2026-12-15 06:20:56,471 INFO VERDICT PASS backpressure moves the queue upstream — it does NOT reduce end-to-end latency (p99 within 5%) 
+2026-12-15 06:20:56,507 INFO DONE E12 in 80.0s -> results/runs/20261215-061924_overload/E12

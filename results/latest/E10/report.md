@@ -1,6 +1,6 @@
 # E10 — Queue discipline under overload: FIFO vs LIFO vs priority vs FIFO-with-queue-timeout
 
-`level 2` · scale `full` · seeds `10` · commit `2c7e03e9db64` · simulator v0.1.0
+`level 2` · scale `full` · seeds `10` · commit `89732b9260b2` · simulator v0.1.0
 
 ## Hypothesis
 
