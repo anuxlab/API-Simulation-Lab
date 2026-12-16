@@ -1,0 +1,57 @@
+{
+  "experiment": "E20",
+  "title": "Client timeouts vs server behaviour: false failures, zombie work and deadline propagation",
+  "level": 4,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "t40ms",
+      "t": 0.04,
+      "de": false,
+      "rho": 0.85
+    },
+    {
+      "name": "t80ms",
+      "t": 0.08,
+      "de": false,
+      "rho": 0.85
+    },
+    {
+      "name": "t160ms",
+      "t": 0.16,
+      "de": false,
+      "rho": 0.85
+    },
+    {
+      "name": "t640ms",
+      "t": 0.64,
+      "de": false,
+      "rho": 0.85
+    },
+    {
+      "name": "t2000ms",
+      "t": 2.0,
+      "de": false,
+      "rho": 0.85
+    },
+    {
+      "name": "overload_t500ms_no_deadline_prop",
+      "t": 0.5,
+      "de": false,
+      "rho": 1.05
+    },
+    {
+      "name": "overload_t500ms_deadline_prop",
+      "t": 0.5,
+      "de": true,
+      "rho": 1.05
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "d91fbb3f7b96",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "hypothesis": "Too-short timeouts create false failures *and* wasted server work; long timeouts hold resources. Deadline propagation (server drops expired work) only helps when zombies come from queue wait, i.e. under overload \u2014 not when they come from slow in-service tails.",
+  "expected": "(a) at \u03c1=0.85 timeout_pct falls monotonically as the timeout grows; deadline propagation barely helps (zombies are mid-service). (b) at \u03c1=1.05 deadline propagation prevents congestive collapse: goodput stays near capacity instead of ~0."
+}

@@ -1,0 +1,35 @@
+{
+  "experiment": "E24",
+  "title": "Outage recovery: backlog draining time vs utilisation, and elastic catch-up",
+  "level": 4,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "rho_0.5",
+      "rho": 0.5,
+      "scale": 1
+    },
+    {
+      "name": "rho_0.7",
+      "rho": 0.7,
+      "scale": 1
+    },
+    {
+      "name": "rho_0.9",
+      "rho": 0.9,
+      "scale": 1
+    },
+    {
+      "name": "rho_0.9_catchup_2x",
+      "rho": 0.9,
+      "scale": 2
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "d91fbb3f7b96",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "After a consumer outage of length T the backlog \u03bbT drains at rate (\u03bc\u2212\u03bb): drain time = \u03bbT/(\u03bc\u2212\u03bb) blows up as \u03c1\u21921; temporarily doubling consumers shortens it dramatically.",
+  "expected": "Simulated drain time within ~25% of \u03bbT/(\u03bc\u2212\u03bb) for \u03c1=0.5/0.7/0.9; the 2\u00d7 catch-up variant drains >2\u00d7 faster than \u03c1=0.9 baseline."
+}

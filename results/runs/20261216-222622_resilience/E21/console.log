@@ -1,0 +1,78 @@
+2026-12-16 22:26:28,739 START E21 | Retry amplification & metastable failure: 30 s capacity dip at ρ=0.8 (headline experiment) | scale=full seeds=10 sha=d91fbb3f7b96
+2026-12-16 22:26:30,584 variant=none seed=1 wall=1.84s attempts_per_req=1.0 peak_attempts_rps=456.0 recovery_s=44.0 good_pct=84.8
+2026-12-16 22:26:32,388 variant=none seed=2 wall=1.80s attempts_per_req=1.0 peak_attempts_rps=467.0 recovery_s=40.0 good_pct=85.6
+2026-12-16 22:26:34,341 variant=none seed=3 wall=1.95s attempts_per_req=1.0 peak_attempts_rps=471.0 recovery_s=44.0 good_pct=84.6
+2026-12-16 22:26:36,285 variant=none seed=4 wall=1.94s attempts_per_req=1.0 peak_attempts_rps=460.0 recovery_s=44.0 good_pct=84.8
+2026-12-16 22:26:38,219 variant=none seed=5 wall=1.93s attempts_per_req=1.0 peak_attempts_rps=450.0 recovery_s=44.0 good_pct=84.9
+2026-12-16 22:26:40,184 variant=none seed=6 wall=1.97s attempts_per_req=1.0 peak_attempts_rps=460.0 recovery_s=46.0 good_pct=84.2
+2026-12-16 22:26:42,145 variant=none seed=7 wall=1.96s attempts_per_req=1.0 peak_attempts_rps=478.0 recovery_s=39.0 good_pct=85.9
+2026-12-16 22:26:44,112 variant=none seed=8 wall=1.97s attempts_per_req=1.0 peak_attempts_rps=478.0 recovery_s=36.0 good_pct=86.5
+2026-12-16 22:26:46,042 variant=none seed=9 wall=1.93s attempts_per_req=1.0 peak_attempts_rps=474.0 recovery_s=42.0 good_pct=85.2
+2026-12-16 22:26:47,992 variant=none seed=10 wall=1.95s attempts_per_req=1.0 peak_attempts_rps=456.0 recovery_s=44.0 good_pct=84.5
+2026-12-16 22:26:58,368 variant=immediate_x3 seed=1 wall=10.38s attempts_per_req=3.9 peak_attempts_rps=1748.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:27:10,549 variant=immediate_x3 seed=2 wall=12.18s attempts_per_req=3.9 peak_attempts_rps=1718.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:27:23,647 variant=immediate_x3 seed=3 wall=13.10s attempts_per_req=3.9 peak_attempts_rps=1796.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:27:37,441 variant=immediate_x3 seed=4 wall=13.79s attempts_per_req=3.9 peak_attempts_rps=1744.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:27:51,231 variant=immediate_x3 seed=5 wall=13.79s attempts_per_req=3.9 peak_attempts_rps=1762.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:28:05,183 variant=immediate_x3 seed=6 wall=13.95s attempts_per_req=3.9 peak_attempts_rps=1760.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:28:19,174 variant=immediate_x3 seed=7 wall=13.99s attempts_per_req=3.9 peak_attempts_rps=1770.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:28:31,901 variant=immediate_x3 seed=8 wall=12.73s attempts_per_req=3.9 peak_attempts_rps=1790.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:28:45,347 variant=immediate_x3 seed=9 wall=13.45s attempts_per_req=3.9 peak_attempts_rps=1748.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:28:58,866 variant=immediate_x3 seed=10 wall=13.52s attempts_per_req=3.9 peak_attempts_rps=1738.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:29:12,834 variant=fixed100ms_x3 seed=1 wall=13.97s attempts_per_req=3.9 peak_attempts_rps=1732.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:29:27,224 variant=fixed100ms_x3 seed=2 wall=14.39s attempts_per_req=3.9 peak_attempts_rps=1708.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:29:41,832 variant=fixed100ms_x3 seed=3 wall=14.61s attempts_per_req=3.9 peak_attempts_rps=1779.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:29:57,230 variant=fixed100ms_x3 seed=4 wall=15.40s attempts_per_req=3.9 peak_attempts_rps=1752.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:30:12,252 variant=fixed100ms_x3 seed=5 wall=15.02s attempts_per_req=3.9 peak_attempts_rps=1750.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:30:26,922 variant=fixed100ms_x3 seed=6 wall=14.67s attempts_per_req=3.9 peak_attempts_rps=1752.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:30:42,231 variant=fixed100ms_x3 seed=7 wall=15.31s attempts_per_req=3.9 peak_attempts_rps=1767.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:30:57,845 variant=fixed100ms_x3 seed=8 wall=15.61s attempts_per_req=3.9 peak_attempts_rps=1760.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:31:13,991 variant=fixed100ms_x3 seed=9 wall=16.15s attempts_per_req=3.9 peak_attempts_rps=1748.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:31:28,410 variant=fixed100ms_x3 seed=10 wall=14.42s attempts_per_req=3.9 peak_attempts_rps=1740.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:31:48,752 variant=exp_x4 seed=1 wall=20.34s attempts_per_req=4.8 peak_attempts_rps=2141.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:32:06,902 variant=exp_x4 seed=2 wall=18.15s attempts_per_req=4.8 peak_attempts_rps=2109.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:32:23,895 variant=exp_x4 seed=3 wall=16.99s attempts_per_req=4.8 peak_attempts_rps=2197.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:32:42,374 variant=exp_x4 seed=4 wall=18.48s attempts_per_req=4.8 peak_attempts_rps=2134.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:32:59,322 variant=exp_x4 seed=5 wall=16.95s attempts_per_req=4.8 peak_attempts_rps=2126.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:33:16,692 variant=exp_x4 seed=6 wall=17.37s attempts_per_req=4.8 peak_attempts_rps=2131.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:33:34,259 variant=exp_x4 seed=7 wall=17.57s attempts_per_req=4.8 peak_attempts_rps=2148.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:33:51,798 variant=exp_x4 seed=8 wall=17.54s attempts_per_req=4.8 peak_attempts_rps=2161.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:34:08,294 variant=exp_x4 seed=9 wall=16.50s attempts_per_req=4.8 peak_attempts_rps=2154.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:34:25,465 variant=exp_x4 seed=10 wall=17.17s attempts_per_req=4.8 peak_attempts_rps=2158.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:34:42,633 variant=expjitter_x4 seed=1 wall=17.17s attempts_per_req=4.8 peak_attempts_rps=2154.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:34:59,232 variant=expjitter_x4 seed=2 wall=16.60s attempts_per_req=4.8 peak_attempts_rps=2126.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:35:16,768 variant=expjitter_x4 seed=3 wall=17.54s attempts_per_req=4.8 peak_attempts_rps=2196.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:35:33,477 variant=expjitter_x4 seed=4 wall=16.71s attempts_per_req=4.8 peak_attempts_rps=2145.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:35:50,135 variant=expjitter_x4 seed=5 wall=16.66s attempts_per_req=4.8 peak_attempts_rps=2135.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:36:06,116 variant=expjitter_x4 seed=6 wall=15.98s attempts_per_req=4.8 peak_attempts_rps=2131.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:36:24,263 variant=expjitter_x4 seed=7 wall=18.15s attempts_per_req=4.8 peak_attempts_rps=2148.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:36:42,302 variant=expjitter_x4 seed=8 wall=18.04s attempts_per_req=4.8 peak_attempts_rps=2199.0 recovery_s=∞ (never) good_pct=4.4
+2026-12-16 22:37:00,072 variant=expjitter_x4 seed=9 wall=17.77s attempts_per_req=4.8 peak_attempts_rps=2176.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:37:17,531 variant=expjitter_x4 seed=10 wall=17.46s attempts_per_req=4.8 peak_attempts_rps=2161.0 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:37:19,585 variant=expjitter_x4+budget10% seed=1 wall=2.05s attempts_per_req=1.0 peak_attempts_rps=502.0 recovery_s=99.0 good_pct=73.7
+2026-12-16 22:37:21,618 variant=expjitter_x4+budget10% seed=2 wall=2.03s attempts_per_req=1.0 peak_attempts_rps=501.0 recovery_s=93.0 good_pct=74.9
+2026-12-16 22:37:23,741 variant=expjitter_x4+budget10% seed=3 wall=2.12s attempts_per_req=1.0 peak_attempts_rps=516.0 recovery_s=99.0 good_pct=73.5
+2026-12-16 22:37:25,767 variant=expjitter_x4+budget10% seed=4 wall=2.03s attempts_per_req=1.0 peak_attempts_rps=517.0 recovery_s=98.0 good_pct=73.9
+2026-12-16 22:37:27,822 variant=expjitter_x4+budget10% seed=5 wall=2.05s attempts_per_req=1.0 peak_attempts_rps=488.0 recovery_s=88.0 good_pct=75.9
+2026-12-16 22:37:32,878 variant=expjitter_x4+budget10% seed=6 wall=5.06s attempts_per_req=1.0 peak_attempts_rps=494.0 recovery_s=101.0 good_pct=73.1
+2026-12-16 22:37:34,891 variant=expjitter_x4+budget10% seed=7 wall=2.01s attempts_per_req=1.0 peak_attempts_rps=493.0 recovery_s=89.0 good_pct=75.9
+2026-12-16 22:37:36,902 variant=expjitter_x4+budget10% seed=8 wall=2.01s attempts_per_req=1.0 peak_attempts_rps=509.0 recovery_s=86.0 good_pct=76.4
+2026-12-16 22:37:38,910 variant=expjitter_x4+budget10% seed=9 wall=2.01s attempts_per_req=1.0 peak_attempts_rps=507.0 recovery_s=94.0 good_pct=74.7
+2026-12-16 22:37:40,919 variant=expjitter_x4+budget10% seed=10 wall=2.01s attempts_per_req=1.0 peak_attempts_rps=506.0 recovery_s=104.0 good_pct=72.5
+2026-12-16 22:37:42,982 variant=expjitter+budget+breaker seed=1 wall=2.06s attempts_per_req=1.0 peak_attempts_rps=453.0 recovery_s=1.0 good_pct=94.8
+2026-12-16 22:37:44,985 variant=expjitter+budget+breaker seed=2 wall=2.00s attempts_per_req=1.0 peak_attempts_rps=467.0 recovery_s=1.0 good_pct=94.7
+2026-12-16 22:37:46,986 variant=expjitter+budget+breaker seed=3 wall=2.00s attempts_per_req=1.0 peak_attempts_rps=471.0 recovery_s=0.0 good_pct=94.8
+2026-12-16 22:37:48,986 variant=expjitter+budget+breaker seed=4 wall=2.00s attempts_per_req=1.0 peak_attempts_rps=460.0 recovery_s=1.0 good_pct=94.7
+2026-12-16 22:37:50,999 variant=expjitter+budget+breaker seed=5 wall=2.01s attempts_per_req=1.0 peak_attempts_rps=450.0 recovery_s=1.0 good_pct=94.8
+2026-12-16 22:37:52,979 variant=expjitter+budget+breaker seed=6 wall=1.98s attempts_per_req=1.0 peak_attempts_rps=460.0 recovery_s=0.0 good_pct=94.7
+2026-12-16 22:37:54,965 variant=expjitter+budget+breaker seed=7 wall=1.99s attempts_per_req=1.0 peak_attempts_rps=478.0 recovery_s=1.0 good_pct=94.8
+2026-12-16 22:37:57,001 variant=expjitter+budget+breaker seed=8 wall=2.04s attempts_per_req=1.0 peak_attempts_rps=478.0 recovery_s=2.0 good_pct=94.8
+2026-12-16 22:37:59,071 variant=expjitter+budget+breaker seed=9 wall=2.07s attempts_per_req=1.0 peak_attempts_rps=474.0 recovery_s=0.0 good_pct=94.8
+2026-12-16 22:38:01,050 variant=expjitter+budget+breaker seed=10 wall=1.98s attempts_per_req=1.0 peak_attempts_rps=456.0 recovery_s=0.0 good_pct=94.7
+2026-12-16 22:38:01,051 VERDICT PASS immediate retries amplify load ≥1.5× 3.86×
+2026-12-16 22:38:01,051 VERDICT PASS retry budget caps amplification ≤1.15× 1.03×
+2026-12-16 22:38:01,051 VERDICT PASS budget(+breaker) recovers no slower than immediate retries 1s vs infs
+2026-12-16 22:38:01,051 VERDICT PASS budget raises good% vs unlimited immediate retries 
+2026-12-16 22:38:01,144 DONE E21 in 692.4s -> results/runs/20261216-222622_resilience/E21
+
+== 1 experiments | checks passed 4 | failed 0

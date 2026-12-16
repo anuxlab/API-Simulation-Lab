@@ -1,0 +1,47 @@
+2026-12-16 22:26:28,625 START E22 | Circuit breakers during a 30 s hard outage and a cold-start restart | scale=full seeds=10 sha=d91fbb3f7b96
+2026-12-16 22:26:30,486 variant=no_breaker_retry3 seed=1 wall=1.86s backend_calls_in_outage=35.8k fail_p50_ms=167.7 recovery_s=2.0 good_pct=89.1
+2026-12-16 22:26:32,328 variant=no_breaker_retry3 seed=2 wall=1.84s backend_calls_in_outage=36.0k fail_p50_ms=167.7 recovery_s=2.0 good_pct=89.0
+2026-12-16 22:26:34,193 variant=no_breaker_retry3 seed=3 wall=1.87s backend_calls_in_outage=35.7k fail_p50_ms=167.7 recovery_s=2.0 good_pct=89.0
+2026-12-16 22:26:36,046 variant=no_breaker_retry3 seed=4 wall=1.85s backend_calls_in_outage=35.8k fail_p50_ms=167.7 recovery_s=2.0 good_pct=89.2
+2026-12-16 22:26:37,921 variant=no_breaker_retry3 seed=5 wall=1.87s backend_calls_in_outage=35.7k fail_p50_ms=167.7 recovery_s=2.0 good_pct=89.2
+2026-12-16 22:26:39,769 variant=no_breaker_retry3 seed=6 wall=1.85s backend_calls_in_outage=36.4k fail_p50_ms=167.7 recovery_s=2.0 good_pct=88.9
+2026-12-16 22:26:41,634 variant=no_breaker_retry3 seed=7 wall=1.86s backend_calls_in_outage=35.5k fail_p50_ms=164.4 recovery_s=2.0 good_pct=89.3
+2026-12-16 22:26:43,485 variant=no_breaker_retry3 seed=8 wall=1.85s backend_calls_in_outage=35.2k fail_p50_ms=167.7 recovery_s=2.0 good_pct=89.4
+2026-12-16 22:26:45,352 variant=no_breaker_retry3 seed=9 wall=1.87s backend_calls_in_outage=35.4k fail_p50_ms=167.7 recovery_s=1.0 good_pct=89.3
+2026-12-16 22:26:47,202 variant=no_breaker_retry3 seed=10 wall=1.85s backend_calls_in_outage=36.0k fail_p50_ms=167.7 recovery_s=2.0 good_pct=89.0
+2026-12-16 22:26:48,937 variant=breaker_open1s seed=1 wall=1.73s backend_calls_in_outage=66.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.3
+2026-12-16 22:26:50,672 variant=breaker_open1s seed=2 wall=1.73s backend_calls_in_outage=70.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.3
+2026-12-16 22:26:52,420 variant=breaker_open1s seed=3 wall=1.75s backend_calls_in_outage=68.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.4
+2026-12-16 22:26:54,158 variant=breaker_open1s seed=4 wall=1.74s backend_calls_in_outage=71.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.3
+2026-12-16 22:26:55,915 variant=breaker_open1s seed=5 wall=1.76s backend_calls_in_outage=64.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.4
+2026-12-16 22:26:57,720 variant=breaker_open1s seed=6 wall=1.80s backend_calls_in_outage=63.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.2
+2026-12-16 22:26:59,460 variant=breaker_open1s seed=7 wall=1.74s backend_calls_in_outage=69.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.4
+2026-12-16 22:27:01,227 variant=breaker_open1s seed=8 wall=1.77s backend_calls_in_outage=62.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.5
+2026-12-16 22:27:02,983 variant=breaker_open1s seed=9 wall=1.76s backend_calls_in_outage=67.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.5
+2026-12-16 22:27:04,729 variant=breaker_open1s seed=10 wall=1.75s backend_calls_in_outage=69.0 fail_p50_ms=0.0 recovery_s=0.0 good_pct=90.3
+2026-12-16 22:27:06,454 variant=breaker_open5s seed=1 wall=1.73s backend_calls_in_outage=35.0 fail_p50_ms=0.0 recovery_s=3.0 good_pct=88.6
+2026-12-16 22:27:08,174 variant=breaker_open5s seed=2 wall=1.72s backend_calls_in_outage=32.0 fail_p50_ms=0.0 recovery_s=3.0 good_pct=88.6
+2026-12-16 22:27:09,904 variant=breaker_open5s seed=3 wall=1.73s backend_calls_in_outage=34.0 fail_p50_ms=0.0 recovery_s=3.0 good_pct=88.6
+2026-12-16 22:27:11,630 variant=breaker_open5s seed=4 wall=1.73s backend_calls_in_outage=35.0 fail_p50_ms=0.0 recovery_s=4.0 good_pct=88.5
+2026-12-16 22:27:13,360 variant=breaker_open5s seed=5 wall=1.73s backend_calls_in_outage=33.0 fail_p50_ms=0.0 recovery_s=4.0 good_pct=88.6
+2026-12-16 22:27:15,072 variant=breaker_open5s seed=6 wall=1.71s backend_calls_in_outage=31.0 fail_p50_ms=0.0 recovery_s=3.0 good_pct=88.4
+2026-12-16 22:27:16,797 variant=breaker_open5s seed=7 wall=1.72s backend_calls_in_outage=33.0 fail_p50_ms=0.0 recovery_s=4.0 good_pct=88.6
+2026-12-16 22:27:18,508 variant=breaker_open5s seed=8 wall=1.71s backend_calls_in_outage=32.0 fail_p50_ms=0.0 recovery_s=3.0 good_pct=88.7
+2026-12-16 22:27:20,225 variant=breaker_open5s seed=9 wall=1.72s backend_calls_in_outage=32.0 fail_p50_ms=0.0 recovery_s=4.0 good_pct=88.8
+2026-12-16 22:27:21,928 variant=breaker_open5s seed=10 wall=1.70s backend_calls_in_outage=33.0 fail_p50_ms=0.0 recovery_s=3.0 good_pct=88.6
+2026-12-16 22:27:23,586 variant=breaker_open30s seed=1 wall=1.66s backend_calls_in_outage=27.0 fail_p50_ms=0.0 recovery_s=21.0 good_pct=83.2
+2026-12-16 22:27:25,242 variant=breaker_open30s seed=2 wall=1.66s backend_calls_in_outage=27.0 fail_p50_ms=0.0 recovery_s=21.0 good_pct=83.2
+2026-12-16 22:27:26,924 variant=breaker_open30s seed=3 wall=1.68s backend_calls_in_outage=26.0 fail_p50_ms=0.0 recovery_s=21.0 good_pct=83.1
+2026-12-16 22:27:28,603 variant=breaker_open30s seed=4 wall=1.68s backend_calls_in_outage=28.0 fail_p50_ms=0.0 recovery_s=22.0 good_pct=83.1
+2026-12-16 22:27:30,264 variant=breaker_open30s seed=5 wall=1.66s backend_calls_in_outage=25.0 fail_p50_ms=0.0 recovery_s=22.0 good_pct=83.2
+2026-12-16 22:27:31,929 variant=breaker_open30s seed=6 wall=1.66s backend_calls_in_outage=25.0 fail_p50_ms=0.0 recovery_s=21.0 good_pct=83.0
+2026-12-16 22:27:33,684 variant=breaker_open30s seed=7 wall=1.76s backend_calls_in_outage=26.0 fail_p50_ms=0.0 recovery_s=22.0 good_pct=83.2
+2026-12-16 22:27:35,357 variant=breaker_open30s seed=8 wall=1.67s backend_calls_in_outage=25.0 fail_p50_ms=0.0 recovery_s=21.0 good_pct=83.3
+2026-12-16 22:27:37,020 variant=breaker_open30s seed=9 wall=1.66s backend_calls_in_outage=26.0 fail_p50_ms=0.0 recovery_s=22.0 good_pct=83.3
+2026-12-16 22:27:38,682 variant=breaker_open30s seed=10 wall=1.66s backend_calls_in_outage=25.0 fail_p50_ms=0.0 recovery_s=22.0 good_pct=83.0
+2026-12-16 22:27:38,682 VERDICT PASS breaker cuts calls to the dead backend ≥3× 35758 vs 33
+2026-12-16 22:27:38,682 VERDICT PASS breaker fails faster (p50 failure latency) 
+2026-12-16 22:27:38,682 VERDICT PASS too-long open window slows recovery 22s vs 3s
+2026-12-16 22:27:38,737 DONE E22 in 70.1s -> results/runs/20261216-222622_resilience/E22
+
+== 1 experiments | checks passed 3 | failed 0

@@ -1,0 +1,31 @@
+{
+  "experiment": "E22",
+  "title": "Circuit breakers during a 30 s hard outage and a cold-start restart",
+  "level": 4,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "no_breaker_retry3",
+      "open": null
+    },
+    {
+      "name": "breaker_open1s",
+      "open": 1.0
+    },
+    {
+      "name": "breaker_open5s",
+      "open": 5.0
+    },
+    {
+      "name": "breaker_open30s",
+      "open": 30.0
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "d91fbb3f7b96",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "A breaker fails fast (protecting clients and the backend) and its half-open probing re-admits traffic gradually; its open-duration is a trade-off between protection and recovery speed.",
+  "expected": "With a breaker: far fewer calls reach the dead backend, failures return in ~0 ms; an overly long open window delays recovery after the backend is healthy again."
+}

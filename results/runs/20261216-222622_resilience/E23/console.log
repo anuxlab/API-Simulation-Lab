@@ -1,0 +1,59 @@
+2026-12-16 22:26:30,127 START E23 | Cascading failure across gateway → service A → database B, and mitigations | scale=full seeds=10 sha=d91fbb3f7b96
+2026-12-16 22:27:03,713 variant=baseline_retries_both_layers seed=1 wall=33.59s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:27:43,120 variant=baseline_retries_both_layers seed=2 wall=39.41s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:28:24,195 variant=baseline_retries_both_layers seed=3 wall=41.08s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:29:05,217 variant=baseline_retries_both_layers seed=4 wall=41.02s attempts_per_req=3.9 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:29:47,311 variant=baseline_retries_both_layers seed=5 wall=42.09s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:30:28,785 variant=baseline_retries_both_layers seed=6 wall=41.47s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:31:11,847 variant=baseline_retries_both_layers seed=7 wall=43.06s attempts_per_req=3.9 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.1
+2026-12-16 22:31:53,490 variant=baseline_retries_both_layers seed=8 wall=41.64s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:32:35,811 variant=baseline_retries_both_layers seed=9 wall=42.32s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:33:16,910 variant=baseline_retries_both_layers seed=10 wall=41.10s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:33:59,079 variant=no_inner_retry seed=1 wall=42.17s attempts_per_req=3.9 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:34:41,157 variant=no_inner_retry seed=2 wall=42.08s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:35:24,950 variant=no_inner_retry seed=3 wall=43.79s attempts_per_req=3.9 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:36:07,056 variant=no_inner_retry seed=4 wall=42.11s attempts_per_req=3.9 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:36:51,510 variant=no_inner_retry seed=5 wall=44.45s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:37:33,442 variant=no_inner_retry seed=6 wall=41.93s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.3
+2026-12-16 22:38:16,990 variant=no_inner_retry seed=7 wall=43.55s attempts_per_req=3.9 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.1
+2026-12-16 22:39:00,735 variant=no_inner_retry seed=8 wall=43.75s attempts_per_req=3.9 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:39:42,032 variant=no_inner_retry seed=9 wall=41.30s attempts_per_req=3.9 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:40:23,844 variant=no_inner_retry seed=10 wall=41.81s attempts_per_req=3.8 b_load_multiplier=1.4 recovery_s=∞ (never) good_pct=4.2
+2026-12-16 22:40:31,536 variant=backoff_budget_both seed=1 wall=7.69s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=61.0 good_pct=81.4
+2026-12-16 22:40:39,294 variant=backoff_budget_both seed=2 wall=7.76s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=62.0 good_pct=81.3
+2026-12-16 22:40:52,733 variant=backoff_budget_both seed=3 wall=13.44s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=59.0 good_pct=81.7
+2026-12-16 22:41:00,435 variant=backoff_budget_both seed=4 wall=7.70s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=60.0 good_pct=81.8
+2026-12-16 22:41:08,113 variant=backoff_budget_both seed=5 wall=7.68s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=58.0 good_pct=82.1
+2026-12-16 22:41:15,972 variant=backoff_budget_both seed=6 wall=7.86s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=62.0 good_pct=81.2
+2026-12-16 22:41:23,820 variant=backoff_budget_both seed=7 wall=7.85s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=59.0 good_pct=82.0
+2026-12-16 22:41:31,476 variant=backoff_budget_both seed=8 wall=7.66s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=57.0 good_pct=82.3
+2026-12-16 22:41:39,170 variant=backoff_budget_both seed=9 wall=7.69s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=60.0 good_pct=81.8
+2026-12-16 22:41:46,963 variant=backoff_budget_both seed=10 wall=7.79s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=62.0 good_pct=81.1
+2026-12-16 22:41:54,340 variant=breaker_at_A+budget seed=1 wall=7.38s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.5
+2026-12-16 22:42:01,863 variant=breaker_at_A+budget seed=2 wall=7.52s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.5
+2026-12-16 22:42:09,343 variant=breaker_at_A+budget seed=3 wall=7.48s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.4
+2026-12-16 22:42:16,907 variant=breaker_at_A+budget seed=4 wall=7.56s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.4
+2026-12-16 22:42:24,334 variant=breaker_at_A+budget seed=5 wall=7.43s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=1.0 good_pct=93.6
+2026-12-16 22:42:31,826 variant=breaker_at_A+budget seed=6 wall=7.49s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.5
+2026-12-16 22:42:39,335 variant=breaker_at_A+budget seed=7 wall=7.51s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.5
+2026-12-16 22:42:46,859 variant=breaker_at_A+budget seed=8 wall=7.52s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.5
+2026-12-16 22:42:54,390 variant=breaker_at_A+budget seed=9 wall=7.53s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.5
+2026-12-16 22:43:02,027 variant=breaker_at_A+budget seed=10 wall=7.64s attempts_per_req=1.0 b_load_multiplier=1.0 recovery_s=2.0 good_pct=93.4
+2026-12-16 22:43:09,543 variant=shed_at_A+short_timeouts seed=1 wall=7.52s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=3.0 good_pct=92.9
+2026-12-16 22:43:16,980 variant=shed_at_A+short_timeouts seed=2 wall=7.44s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=3.0 good_pct=93.1
+2026-12-16 22:43:24,507 variant=shed_at_A+short_timeouts seed=3 wall=7.53s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=4.0 good_pct=92.9
+2026-12-16 22:43:32,022 variant=shed_at_A+short_timeouts seed=4 wall=7.52s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=4.0 good_pct=92.9
+2026-12-16 22:43:39,519 variant=shed_at_A+short_timeouts seed=5 wall=7.50s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=4.0 good_pct=93.0
+2026-12-16 22:43:47,118 variant=shed_at_A+short_timeouts seed=6 wall=7.60s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=3.0 good_pct=93.0
+2026-12-16 22:43:54,667 variant=shed_at_A+short_timeouts seed=7 wall=7.55s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=3.0 good_pct=93.1
+2026-12-16 22:44:02,264 variant=shed_at_A+short_timeouts seed=8 wall=7.60s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=3.0 good_pct=93.1
+2026-12-16 22:44:09,805 variant=shed_at_A+short_timeouts seed=9 wall=7.54s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=4.0 good_pct=93.0
+2026-12-16 22:44:17,317 variant=shed_at_A+short_timeouts seed=10 wall=7.51s attempts_per_req=1.2 b_load_multiplier=1.0 recovery_s=4.0 good_pct=92.9
+2026-12-16 22:44:17,317 VERDICT PASS outer retries amplify load into A (>2×) 3.85×
+2026-12-16 22:44:17,317 VERDICT PASS baseline never recovers after B heals (metastable) 
+2026-12-16 22:44:17,317 VERDICT PASS inner retries are second-order (|Δgood%| < 5 pts) 4.2 vs 4.2
+2026-12-16 22:44:17,317 VERDICT PASS breaker+budget recovers (finite) with good% > 75 
+2026-12-16 22:44:17,317 VERDICT PASS shedding at A recovers with good% > 75 
+2026-12-16 22:44:17,396 DONE E23 in 1067.3s -> results/runs/20261216-222622_resilience/E23
+
+== 1 experiments | checks passed 5 | failed 0

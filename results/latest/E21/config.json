@@ -1,0 +1,36 @@
+{
+  "experiment": "E21",
+  "title": "Retry amplification & metastable failure: 30 s capacity dip at \u03c1=0.8 (headline experiment)",
+  "level": 4,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "none"
+    },
+    {
+      "name": "immediate_x3"
+    },
+    {
+      "name": "fixed100ms_x3"
+    },
+    {
+      "name": "exp_x4"
+    },
+    {
+      "name": "expjitter_x4"
+    },
+    {
+      "name": "expjitter_x4+budget10%"
+    },
+    {
+      "name": "expjitter+budget+breaker"
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "d91fbb3f7b96",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Aggressive retries during a transient capacity dip multiply offered load, create zombie work and can leave the system overloaded *after* the trigger is gone (metastable failure). Backoff + jitter helps; retry budgets and circuit breakers prevent amplification.",
+  "expected": "immediate retries: highest attempts/request and worst (possibly infinite) recovery; no-retry recovers by draining; budget(+breaker) variants bound amplification (\u2264\u22481.1\u00d7) and recover quickest."
+}

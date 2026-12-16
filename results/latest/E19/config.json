@@ -1,0 +1,45 @@
+{
+  "experiment": "E19",
+  "title": "Random server failures: success rate with and without client retries",
+  "level": 4,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "p1_none",
+      "p": 0.01,
+      "retry": "none"
+    },
+    {
+      "name": "p1_retry3",
+      "p": 0.01,
+      "retry": "retry3"
+    },
+    {
+      "name": "p5_none",
+      "p": 0.05,
+      "retry": "none"
+    },
+    {
+      "name": "p5_retry3",
+      "p": 0.05,
+      "retry": "retry3"
+    },
+    {
+      "name": "p20_none",
+      "p": 0.2,
+      "retry": "none"
+    },
+    {
+      "name": "p20_retry3",
+      "p": 0.2,
+      "retry": "retry3"
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "d91fbb3f7b96",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "Independent retries convert a per-attempt failure probability p into an end-to-end failure probability p^k \u2014 as long as the extra load does not push the server into overload.",
+  "expected": "ok% \u2248 100\u00b7(1\u2212p) without retries and \u2248 100\u00b7(1\u2212p\u00b3) with 3 attempts (\u22641 pt error at \u03c1=0.5)."
+}

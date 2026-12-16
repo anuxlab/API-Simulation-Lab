@@ -1,0 +1,67 @@
+2026-12-16 22:26:28,051 START E19 | Random server failures: success rate with and without client retries | scale=full seeds=10 sha=d91fbb3f7b96
+2026-12-16 22:26:28,550 variant=p1_none seed=1 wall=0.50s ok_pct=98.9 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:29,049 variant=p1_none seed=2 wall=0.50s ok_pct=99.0 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:29,549 variant=p1_none seed=3 wall=0.50s ok_pct=98.9 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:30,044 variant=p1_none seed=4 wall=0.50s ok_pct=99.0 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:30,542 variant=p1_none seed=5 wall=0.50s ok_pct=99.0 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:31,039 variant=p1_none seed=6 wall=0.50s ok_pct=99.0 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:31,532 variant=p1_none seed=7 wall=0.49s ok_pct=98.9 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:32,025 variant=p1_none seed=8 wall=0.49s ok_pct=99.0 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:32,511 variant=p1_none seed=9 wall=0.49s ok_pct=98.9 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:33,016 variant=p1_none seed=10 wall=0.50s ok_pct=98.9 theory_ok_pct=99.0 attempts_per_req=1.0
+2026-12-16 22:26:33,518 variant=p1_retry3 seed=1 wall=0.50s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:34,018 variant=p1_retry3 seed=2 wall=0.50s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:34,518 variant=p1_retry3 seed=3 wall=0.50s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:35,016 variant=p1_retry3 seed=4 wall=0.50s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:35,500 variant=p1_retry3 seed=5 wall=0.48s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:36,016 variant=p1_retry3 seed=6 wall=0.52s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:36,513 variant=p1_retry3 seed=7 wall=0.50s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:37,011 variant=p1_retry3 seed=8 wall=0.50s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:37,510 variant=p1_retry3 seed=9 wall=0.50s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:38,049 variant=p1_retry3 seed=10 wall=0.54s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.0
+2026-12-16 22:26:38,539 variant=p5_none seed=1 wall=0.49s ok_pct=95.0 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:39,040 variant=p5_none seed=2 wall=0.50s ok_pct=95.0 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:39,535 variant=p5_none seed=3 wall=0.50s ok_pct=94.9 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:40,013 variant=p5_none seed=4 wall=0.48s ok_pct=95.0 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:40,503 variant=p5_none seed=5 wall=0.49s ok_pct=95.0 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:41,013 variant=p5_none seed=6 wall=0.51s ok_pct=95.0 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:41,503 variant=p5_none seed=7 wall=0.49s ok_pct=95.0 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:42,003 variant=p5_none seed=8 wall=0.50s ok_pct=94.9 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:42,492 variant=p5_none seed=9 wall=0.49s ok_pct=94.9 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:42,986 variant=p5_none seed=10 wall=0.49s ok_pct=95.0 theory_ok_pct=95.0 attempts_per_req=1.0
+2026-12-16 22:26:43,493 variant=p5_retry3 seed=1 wall=0.51s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:44,005 variant=p5_retry3 seed=2 wall=0.51s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:44,530 variant=p5_retry3 seed=3 wall=0.52s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:45,041 variant=p5_retry3 seed=4 wall=0.51s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:45,550 variant=p5_retry3 seed=5 wall=0.51s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:46,064 variant=p5_retry3 seed=6 wall=0.51s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:46,606 variant=p5_retry3 seed=7 wall=0.54s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:47,110 variant=p5_retry3 seed=8 wall=0.50s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:47,620 variant=p5_retry3 seed=9 wall=0.51s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:48,131 variant=p5_retry3 seed=10 wall=0.51s ok_pct=100.0 theory_ok_pct=100.0 attempts_per_req=1.1
+2026-12-16 22:26:48,620 variant=p20_none seed=1 wall=0.49s ok_pct=79.8 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:49,123 variant=p20_none seed=2 wall=0.50s ok_pct=80.2 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:49,614 variant=p20_none seed=3 wall=0.49s ok_pct=79.9 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:50,116 variant=p20_none seed=4 wall=0.50s ok_pct=80.1 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:50,647 variant=p20_none seed=5 wall=0.53s ok_pct=80.2 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:51,136 variant=p20_none seed=6 wall=0.49s ok_pct=80.2 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:51,639 variant=p20_none seed=7 wall=0.50s ok_pct=79.9 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:52,127 variant=p20_none seed=8 wall=0.49s ok_pct=79.6 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:52,628 variant=p20_none seed=9 wall=0.50s ok_pct=79.8 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:53,140 variant=p20_none seed=10 wall=0.51s ok_pct=79.9 theory_ok_pct=80.0 attempts_per_req=1.0
+2026-12-16 22:26:53,753 variant=p20_retry3 seed=1 wall=0.61s ok_pct=99.2 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:54,330 variant=p20_retry3 seed=2 wall=0.58s ok_pct=99.2 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:54,911 variant=p20_retry3 seed=3 wall=0.58s ok_pct=99.3 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:55,486 variant=p20_retry3 seed=4 wall=0.57s ok_pct=99.2 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:56,068 variant=p20_retry3 seed=5 wall=0.58s ok_pct=99.2 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:56,644 variant=p20_retry3 seed=6 wall=0.58s ok_pct=99.2 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:57,215 variant=p20_retry3 seed=7 wall=0.57s ok_pct=99.2 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:57,787 variant=p20_retry3 seed=8 wall=0.57s ok_pct=99.2 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:58,389 variant=p20_retry3 seed=9 wall=0.60s ok_pct=99.1 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:58,998 variant=p20_retry3 seed=10 wall=0.61s ok_pct=99.2 theory_ok_pct=99.2 attempts_per_req=1.2
+2026-12-16 22:26:58,999 VERDICT PASS no-retry success ≈ 1−p (p=20%) 80.0%
+2026-12-16 22:26:58,999 VERDICT PASS 3 attempts ≈ 1−p³ (p=20%) within 1 pt 99.19 vs 99.20
+2026-12-16 22:26:58,999 VERDICT PASS retries cost extra attempts ≈ 1+p+p² 
+2026-12-16 22:26:59,049 DONE E19 in 31.0s -> results/runs/20261216-222622_resilience/E19
+
+== 1 experiments | checks passed 3 | failed 0

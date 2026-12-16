@@ -1,0 +1,30 @@
+{
+  "experiment": "E23",
+  "title": "Cascading failure across gateway \u2192 service A \u2192 database B, and mitigations",
+  "level": 4,
+  "scale": "full",
+  "seeds": 10,
+  "variants": [
+    {
+      "name": "baseline_retries_both_layers"
+    },
+    {
+      "name": "no_inner_retry"
+    },
+    {
+      "name": "backoff_budget_both"
+    },
+    {
+      "name": "breaker_at_A+budget"
+    },
+    {
+      "name": "shed_at_A+short_timeouts"
+    }
+  ],
+  "version": "0.1.0",
+  "git_sha": "d91fbb3f7b96",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "hypothesis": "A slow leaf (B) blocks A's workers, A's queue grows, callers time out and retry: a local slowdown becomes a system-wide outage. The *outer* retry layer (gateway \u2192 A, unbounded queue) dominates the collapse; A's finite worker pool acts as a bulkhead for B. Budgets, breakers and load-shedding at A contain the blast radius.",
+  "expected": "baseline: ~3.5\u00d7 attempts per request and no recovery after B heals; inner retries are second-order (|\u0394good%|<5 pts vs no-inner-retry); budget+breaker or shedding at A recover in seconds with good%>75."
+}

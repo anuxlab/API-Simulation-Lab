@@ -172,7 +172,14 @@ Each run commits `report.md`, `summary.json/csv`, `raw_per_seed.csv`, gzipped ti
 ## Latest results
 
 <!-- RESULTS:START -->
-_No runs committed yet — trigger a workflow from the **Actions** tab._
+| ID | Level | Experiment | Hypothesis checks | Scale / seeds | Latest run | Report |
+|---|---|---|---|---|---|---|
+| E19 | L4 | Random server failures: success rate with and without client retries | ✅ 3/3 | full / 10 | `20261216-222622_resilience` | [report](results/latest/E19/report.md) |
+| E20 | L4 | Client timeouts vs server behaviour: false failures, zombie work and deadline propagation | ✅ 3/3 | full / 10 | `20261216-222622_resilience` | [report](results/latest/E20/report.md) |
+| E21 | L4 | Retry amplification & metastable failure: 30 s capacity dip at ρ=0.8 (headline experiment) | ✅ 4/4 | full / 10 | `20261216-222622_resilience` | [report](results/latest/E21/report.md) |
+| E22 | L4 | Circuit breakers during a 30 s hard outage and a cold-start restart | ✅ 3/3 | full / 10 | `20261216-222622_resilience` | [report](results/latest/E22/report.md) |
+| E23 | L4 | Cascading failure across gateway → service A → database B, and mitigations | ✅ 5/5 | full / 10 | `20261216-222622_resilience` | [report](results/latest/E23/report.md) |
+| E24 | L4 | Outage recovery: backlog draining time vs utilisation, and elastic catch-up | ✅ 3/3 | full / 10 | `20261216-222622_resilience` | [report](results/latest/E24/report.md) |
 <!-- RESULTS:END -->
 
 ## Key findings

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="760" height="320" fill="#fff"/>
+<text x="64" y="20" font-size="14" font-weight="bold" fill="#222">E20 · timeout_pct (mean ± 95% CI)</text>
+<line x1="64" y1="250.0" x2="740" y2="250.0" stroke="#e5e5e5"/>
+<text x="58" y="254.0" text-anchor="end" fill="#555">0</text>
+<line x1="64" y1="207.2" x2="740" y2="207.2" stroke="#e5e5e5"/>
+<text x="58" y="211.2" text-anchor="end" fill="#555">20</text>
+<line x1="64" y1="164.4" x2="740" y2="164.4" stroke="#e5e5e5"/>
+<text x="58" y="168.4" text-anchor="end" fill="#555">40</text>
+<line x1="64" y1="121.6" x2="740" y2="121.6" stroke="#e5e5e5"/>
+<text x="58" y="125.6" text-anchor="end" fill="#555">60</text>
+<line x1="64" y1="78.8" x2="740" y2="78.8" stroke="#e5e5e5"/>
+<text x="58" y="82.8" text-anchor="end" fill="#555">80</text>
+<line x1="64" y1="36.0" x2="740" y2="36.0" stroke="#e5e5e5"/>
+<text x="58" y="40.0" text-anchor="end" fill="#555">100</text>
+<rect x="78.5" y="198.7" width="67.6" height="51.3" fill="#0072B2"/>
+<line x1="112.3" y1="197.5" x2="112.3" y2="200.0" stroke="#222"/>
+<text x="112.3" y="194.7" text-anchor="middle" fill="#222" font-size="10">24</text>
+<text transform="rotate(-25 112.3 264)" x="112.3" y="264" text-anchor="end" fill="#333">t40ms</text>
+<rect x="175.1" y="235.8" width="67.6" height="14.2" fill="#D55E00"/>
+<line x1="208.9" y1="235.2" x2="208.9" y2="236.3" stroke="#222"/>
+<text x="208.9" y="231.8" text-anchor="middle" fill="#222" font-size="10">6.65</text>
+<text transform="rotate(-25 208.9 264)" x="208.9" y="264" text-anchor="end" fill="#333">t80ms</text>
+<rect x="271.6" y="247.9" width="67.6" height="2.1" fill="#009E73"/>
+<line x1="305.4" y1="247.8" x2="305.4" y2="248.0" stroke="#222"/>
+<text x="305.4" y="243.9" text-anchor="middle" fill="#222" font-size="10">0.962</text>
+<text transform="rotate(-25 305.4 264)" x="305.4" y="264" text-anchor="end" fill="#333">t160ms</text>
+<rect x="368.2" y="250.0" width="67.6" height="0.0" fill="#CC79A7"/>
+<line x1="402.0" y1="250.0" x2="402.0" y2="250.0" stroke="#222"/>
+<text x="402.0" y="246.0" text-anchor="middle" fill="#222" font-size="10">0.0105</text>
+<text transform="rotate(-25 402.0 264)" x="402.0" y="264" text-anchor="end" fill="#333">t640ms</text>
+<rect x="464.8" y="250.0" width="67.6" height="0.0" fill="#E69F00"/>
+<text x="498.6" y="246.0" text-anchor="middle" fill="#222" font-size="10">0</text>
+<text transform="rotate(-25 498.6 264)" x="498.6" y="264" text-anchor="end" fill="#333">t2000ms</text>
+<rect x="561.3" y="47.3" width="67.6" height="202.7" fill="#56B4E9"/>
+<line x1="595.1" y1="44.0" x2="595.1" y2="50.6" stroke="#222"/>
+<text x="595.1" y="43.3" text-anchor="middle" fill="#222" font-size="10">94.7</text>
+<text transform="rotate(-25 595.1 264)" x="595.1" y="264" text-anchor="end" fill="#333">overload_t500ms_no_deadlin</text>
+<rect x="657.9" y="191.6" width="67.6" height="58.4" fill="#000000"/>
+<line x1="691.7" y1="188.7" x2="691.7" y2="194.4" stroke="#222"/>
+<text x="691.7" y="187.6" text-anchor="middle" fill="#222" font-size="10">27.3</text>
+<text transform="rotate(-25 691.7 264)" x="691.7" y="264" text-anchor="end" fill="#333">overload_t500ms_deadline_p</text>
+<line x1="64" y1="250" x2="740" y2="250" stroke="#333"/>
+<text transform="rotate(-90 14 143.0)" x="14" y="143.0" text-anchor="middle" fill="#333">timeout_pct</text>
+</svg>

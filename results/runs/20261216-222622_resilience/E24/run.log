@@ -1,0 +1,45 @@
+2026-12-16 22:26:28,870 INFO START E24 | Outage recovery: backlog draining time vs utilisation, and elastic catch-up | scale=full seeds=10 sha=d91fbb3f7b96
+2026-12-16 22:26:30,205 INFO variant=rho_0.5 seed=1 wall=1.33s drain_s=29.0 theory_drain_s=30.0 max_queue=7458.0
+2026-12-16 22:26:31,584 INFO variant=rho_0.5 seed=2 wall=1.38s drain_s=29.0 theory_drain_s=30.0 max_queue=7436.0
+2026-12-16 22:26:32,924 INFO variant=rho_0.5 seed=3 wall=1.34s drain_s=29.0 theory_drain_s=30.0 max_queue=7368.0
+2026-12-16 22:26:34,272 INFO variant=rho_0.5 seed=4 wall=1.35s drain_s=30.0 theory_drain_s=30.0 max_queue=7478.0
+2026-12-16 22:26:35,606 INFO variant=rho_0.5 seed=5 wall=1.33s drain_s=29.0 theory_drain_s=30.0 max_queue=7489.0
+2026-12-16 22:26:36,939 INFO variant=rho_0.5 seed=6 wall=1.33s drain_s=31.0 theory_drain_s=30.0 max_queue=7675.0
+2026-12-16 22:26:38,293 INFO variant=rho_0.5 seed=7 wall=1.35s drain_s=29.0 theory_drain_s=30.0 max_queue=7427.0
+2026-12-16 22:26:39,660 INFO variant=rho_0.5 seed=8 wall=1.37s drain_s=28.0 theory_drain_s=30.0 max_queue=7473.0
+2026-12-16 22:26:40,995 INFO variant=rho_0.5 seed=9 wall=1.33s drain_s=29.0 theory_drain_s=30.0 max_queue=7395.0
+2026-12-16 22:26:42,376 INFO variant=rho_0.5 seed=10 wall=1.38s drain_s=29.0 theory_drain_s=30.0 max_queue=7526.0
+2026-12-16 22:26:44,320 INFO variant=rho_0.7 seed=1 wall=1.94s drain_s=71.0 theory_drain_s=70.0 max_queue=10.6k
+2026-12-16 22:26:46,237 INFO variant=rho_0.7 seed=2 wall=1.92s drain_s=69.0 theory_drain_s=70.0 max_queue=10.6k
+2026-12-16 22:26:48,176 INFO variant=rho_0.7 seed=3 wall=1.94s drain_s=70.0 theory_drain_s=70.0 max_queue=10.4k
+2026-12-16 22:26:50,113 INFO variant=rho_0.7 seed=4 wall=1.94s drain_s=70.0 theory_drain_s=70.0 max_queue=10.5k
+2026-12-16 22:26:52,056 INFO variant=rho_0.7 seed=5 wall=1.94s drain_s=69.0 theory_drain_s=70.0 max_queue=10.3k
+2026-12-16 22:26:53,989 INFO variant=rho_0.7 seed=6 wall=1.93s drain_s=71.0 theory_drain_s=70.0 max_queue=10.6k
+2026-12-16 22:26:55,918 INFO variant=rho_0.7 seed=7 wall=1.93s drain_s=68.0 theory_drain_s=70.0 max_queue=10.3k
+2026-12-16 22:26:57,873 INFO variant=rho_0.7 seed=8 wall=1.95s drain_s=66.0 theory_drain_s=70.0 max_queue=10.3k
+2026-12-16 22:26:59,848 INFO variant=rho_0.7 seed=9 wall=1.98s drain_s=69.0 theory_drain_s=70.0 max_queue=10.3k
+2026-12-16 22:27:01,805 INFO variant=rho_0.7 seed=10 wall=1.96s drain_s=73.0 theory_drain_s=70.0 max_queue=10.5k
+2026-12-16 22:27:04,415 INFO variant=rho_0.9 seed=1 wall=2.61s drain_s=281.0 theory_drain_s=270.0 max_queue=13.5k
+2026-12-16 22:27:07,020 INFO variant=rho_0.9 seed=2 wall=2.60s drain_s=268.0 theory_drain_s=270.0 max_queue=13.4k
+2026-12-16 22:27:09,637 INFO variant=rho_0.9 seed=3 wall=2.62s drain_s=265.0 theory_drain_s=270.0 max_queue=13.7k
+2026-12-16 22:27:12,277 INFO variant=rho_0.9 seed=4 wall=2.64s drain_s=270.0 theory_drain_s=270.0 max_queue=13.6k
+2026-12-16 22:27:14,911 INFO variant=rho_0.9 seed=5 wall=2.63s drain_s=263.0 theory_drain_s=270.0 max_queue=13.3k
+2026-12-16 22:27:17,567 INFO variant=rho_0.9 seed=6 wall=2.66s drain_s=271.0 theory_drain_s=270.0 max_queue=13.5k
+2026-12-16 22:27:20,197 INFO variant=rho_0.9 seed=7 wall=2.63s drain_s=267.0 theory_drain_s=270.0 max_queue=13.5k
+2026-12-16 22:27:22,820 INFO variant=rho_0.9 seed=8 wall=2.62s drain_s=260.0 theory_drain_s=270.0 max_queue=13.4k
+2026-12-16 22:27:25,437 INFO variant=rho_0.9 seed=9 wall=2.62s drain_s=263.0 theory_drain_s=270.0 max_queue=13.3k
+2026-12-16 22:27:28,022 INFO variant=rho_0.9 seed=10 wall=2.58s drain_s=266.0 theory_drain_s=270.0 max_queue=13.4k
+2026-12-16 22:27:30,629 INFO variant=rho_0.9_catchup_2x seed=1 wall=2.61s drain_s=24.0 theory_drain_s=270.0 max_queue=13.5k
+2026-12-16 22:27:33,200 INFO variant=rho_0.9_catchup_2x seed=2 wall=2.57s drain_s=24.0 theory_drain_s=270.0 max_queue=13.4k
+2026-12-16 22:27:35,774 INFO variant=rho_0.9_catchup_2x seed=3 wall=2.57s drain_s=24.0 theory_drain_s=270.0 max_queue=13.7k
+2026-12-16 22:27:38,368 INFO variant=rho_0.9_catchup_2x seed=4 wall=2.59s drain_s=24.0 theory_drain_s=270.0 max_queue=13.6k
+2026-12-16 22:27:40,962 INFO variant=rho_0.9_catchup_2x seed=5 wall=2.59s drain_s=24.0 theory_drain_s=270.0 max_queue=13.3k
+2026-12-16 22:27:43,535 INFO variant=rho_0.9_catchup_2x seed=6 wall=2.57s drain_s=24.0 theory_drain_s=270.0 max_queue=13.5k
+2026-12-16 22:27:46,127 INFO variant=rho_0.9_catchup_2x seed=7 wall=2.59s drain_s=23.0 theory_drain_s=270.0 max_queue=13.5k
+2026-12-16 22:27:48,727 INFO variant=rho_0.9_catchup_2x seed=8 wall=2.60s drain_s=23.0 theory_drain_s=270.0 max_queue=13.4k
+2026-12-16 22:27:51,302 INFO variant=rho_0.9_catchup_2x seed=9 wall=2.57s drain_s=24.0 theory_drain_s=270.0 max_queue=13.3k
+2026-12-16 22:27:53,876 INFO variant=rho_0.9_catchup_2x seed=10 wall=2.57s drain_s=24.0 theory_drain_s=270.0 max_queue=13.4k
+2026-12-16 22:27:53,876 INFO VERDICT PASS drain time within 25% of theory (ρ=0.7) 70s vs 70s
+2026-12-16 22:27:53,877 INFO VERDICT PASS drain time explodes toward ρ→1 
+2026-12-16 22:27:53,877 INFO VERDICT PASS 2× catch-up drains >2× faster 
+2026-12-16 22:27:53,940 INFO DONE E24 in 85.1s -> results/runs/20261216-222622_resilience/E24
