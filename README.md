@@ -41,7 +41,8 @@ Traffic is increasingly produced by **machines**: cron fleets, ETL pipelines, we
 | **Experiments** | **52** in 9 levels (beginner → research), each with hypothesis, variants, seeds, 95 % CIs and **executable hypothesis checks** — **150/153** passed at `full` scale (10 seeds) on GitHub runners; the 3 misses exposed a design flaw we then fixed |
 | **Engine** | Stdlib-only DES · **10 M logical requests in 116 s, 17.8 MB RAM** (GitHub runner) · deterministic by seed |
 | **Fidelity** | Matches Erlang-C (M/M/c) mean latency within **0.2–1.5 %** (ρ 0.2–0.95, 10 seeds, GitHub runner) |
-| **Sim-to-real** | Calibrated twin predicted a real mock API's throughput within **0.8–2.0 %**, p50 within 3.5–8.5 % (k6 / stdlib on GitHub runners) — and showed that **Locust, not the server, changed** the load |
+| **Sim-to-real** | Digital twin predicts a real mock API's throughput within **0.9–1.7 %**, shed rate within 1 point and median p50 within 4–6 % for **all three** load generators (stdlib, k6, Locust) on GitHub runners — after the data showed that Locust's *arrival pattern* and *under-delivery*, not the server, had changed the load |
+| **Reproducibility** | **99.8 % of 1,111 metric means bit-identical** across independent GitHub runs two days apart; a regression test guarantees logging never changes results |
 | **Real-load tools** | stdlib open-loop generator · **k6** (`constant-arrival-rate`) · **Locust** against a mock API with 429 / 503 / 500 / lockout |
 | **Case studies** | 10 publicly documented incidents (AWS, Cloudflare, Google, GitHub, Slack, OpenAI, Stripe) mapped to experiments and prevention patterns |
 | **Patterns** | 12 overload-safety patterns as **tested** stdlib code (`examples/patterns.py`, 12 tests) + an API-contract checklist |
@@ -49,7 +50,7 @@ Traffic is increasingly produced by **machines**: cron fleets, ETL pipelines, we
 | **Agentic / pipelines** | LLM RPM/TPM quotas · runaway loops · tool fan-out · poison messages & DLQ · bulk fetching |
 | **Scaling & cost** | USL growth ceilings, cost per *good* request (compute + egress) |
 | **Automation** | 14 manual workflows + CI; matrix-parallel; raw logs + data **committed back** |
-| **Tests** | 27 unit/statistical/pattern tests |
+| **Tests** | 28 unit/statistical/pattern tests |
 
 ## Gallery
 
@@ -154,7 +155,7 @@ All manual (`workflow_dispatch`); CI also runs on pull requests. Every simulatio
 | 01 | `01-fundamentals` | E01–E06, X01, X03 | 8 |
 | 02 | `02-overload-queues` | E07–E12 | 6 |
 | 03 | `03-distributed-architecture` | E13–E18, X02 | 7 |
-| 04 | `04-resilience-chaos` | E19–E24 | 6 |
+| 04 | `04-resilience-failure-simulation` | E19–E24 | 6 |
 | 05 | `05-research-optimization` | E25–E30 | 6 |
 | 06 | `06-intelligent-systems` | E31–E33, E35, E36 | 5 |
 | 07 | `07-security-abuse-simulation` | S01–S07 | 7 |
@@ -171,40 +172,7 @@ Each run commits `report.md`, `summary.json/csv`, `raw_per_seed.csv`, gzipped ti
 ## Latest results
 
 <!-- RESULTS:START -->
-| ID | Level | Experiment | Hypothesis checks | Scale / seeds | Latest run | Report |
-|---|---|---|---|---|---|---|
-| A01 | L8 | Fleet of 60 agents vs an LLM API with RPM + TPM limits: naive retries, backoff, Retry-After, client-side pacing | ✅ 5/5 | full / 10 | `20261213-023943_agentic` | [report](results/latest/A01/report.md) |
-| A02 | L8 | Runaway agent loops and denial-of-wallet: step caps, token budgets, loop detection | ✅ 4/4 | full / 10 | `20261213-023943_agentic` | [report](results/latest/A02/report.md) |
-| A03 | L8 | Agent tool fan-out (20 parallel tool calls, heavy-tailed + 5% failing): wait-all vs quorum vs hedging | ✅ 4/4 | full / 10 | `20261213-023943_agentic` | [report](results/latest/A03/report.md) |
-| A04 | L8 | Streaming/ETL pipeline: poison messages (in-place retry vs re-queue vs DLQ), sink slowdown, elastic consumers | ✅ 6/6 | full / 10 | `20261213-023943_agentic` | [report](results/latest/A04/report.md) |
-| A05 | L8 | Bulk data fetching under an API quota: page size × parallelism × retry discipline | ✅ 5/5 | full / 10 | `20261213-023943_agentic` | [report](results/latest/A05/report.md) |
-| B-100k | L9 | Scale benchmark: 100,000 logical requests (M/M/c, ρ=0.8) | ✅ 2/2 | bench / 1 | `20261213-024719_scale-benchmark` | [report](results/latest/B-100k/report.md) |
-| B-10M | L9 | Scale benchmark: 10,000,000 logical requests (M/M/c, ρ=0.8) | ✅ 2/2 | bench / 1 | `20261213-024719_scale-benchmark` | [report](results/latest/B-10M/report.md) |
-| B-1M | L9 | Scale benchmark: 1,000,000 logical requests (M/M/c, ρ=0.8) | ✅ 2/2 | bench / 1 | `20261213-024719_scale-benchmark` | [report](results/latest/B-1M/report.md) |
-| E01 | L1 | Sequential requests (closed loop, 1 client) | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E01/report.md) |
-| E02 | L1 | Concurrent burst: 1,000 requests arrive at t=0 | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E02/report.md) |
-| E03 | L1 | Fixed-rate traffic sweep vs capacity (ρ = 0.2 … 1.2) | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E03/report.md) |
-| E04 | L1 | Variable-rate traffic: ramp, sine wave, triangle | ✅ 2/2 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E04/report.md) |
-| E05 | L1 | Request-size variation and head-of-line blocking | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E05/report.md) |
-| E06 | L1 | Service-time distributions at identical mean | ✅ 2/2 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/E06/report.md) |
-| E07 | L2 | Sudden traffic spike (100 → 3,000 rps for 6 s) — queue policy comparison | ✅ 3/3 | full / 10 | `20261215-061924_overload` | [report](results/latest/E07/report.md) |
-| E08 | L2 | Gradual overload (ramp 50 → 1,000 rps): find the knee, observe goodput collapse | ✅ 3/3 | full / 10 | `20261215-061924_overload` | [report](results/latest/E08/report.md) |
-| E09 | L2 | Queue saturation: bounded vs unbounded queue size at sustained 1.3× overload | ✅ 4/4 | full / 10 | `20261215-061924_overload` | [report](results/latest/E09/report.md) |
-| E10 | L2 | Queue discipline under overload: FIFO vs LIFO vs priority vs FIFO-with-queue-timeout | ✅ 4/4 | full / 10 | `20261215-061924_overload` | [report](results/latest/E10/report.md) |
-| E11 | L2 | Admission control: 429 rate limiting vs 503 load-shedding vs priority-aware shedding | ✅ 2/2 | full / 10 | `20261215-061924_overload` | [report](results/latest/E11/report.md) |
-| E12 | L2 | Backpressure: unbounded buffer vs drop-on-full vs blocking the producer | ✅ 5/5 | full / 10 | `20261215-061924_overload` | [report](results/latest/E12/report.md) |
-| E13 | L3 | Load-balancing algorithms on 4 identical replicas (high service-time variance) | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E13/report.md) |
-| E14 | L3 | Heterogeneous instances (2/4/8/16 workers): capacity-blind vs capacity-aware routing | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E14/report.md) |
-| E15 | L3 | Microservice fan-out: tail-latency amplification and hedged requests | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E15/report.md) |
-| E16 | L3 | Shared-database bottleneck: scaling app replicas does not scale throughput | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E16/report.md) |
-| E17 | L3 | Cache simulation: hit ratio, DB offload and latency (Zipf popularity, LRU) | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E17/report.md) |
-| E18 | L3 | Worker-pool sizing with CPU contention (8 cores, I/O-bound handlers) | ✅ 2/2 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/E18/report.md) |
-| E34 | L6 | Digital-twin validation: calibrated simulator vs a real mock API under real load (k6 / Locust / stdlib generator) | ✅ 2/2 | standard / 5 | `20261213-024251_hybrid-stdlib` | [report](results/latest/E34/report.md) |
-| E37 | L9 | Scaling with user growth: USL coordination overhead and the cost per GOOD request (compute + egress) | ✅ 6/6 | full / 10 | `20261215-054939_scaling-economics` | [report](results/latest/E37/report.md) |
-| P01-secure | L10 | Defensive security probe of the mock API (secure mode) | ✅ 1/1 | probe / 1 | `20261215-054720_security-probe` | [report](results/latest/P01-secure/report.md) |
-| P01-vulnerable | L10 | Defensive security probe of the mock API (vulnerable mode) | ✅ 1/1 | probe / 1 | `20261215-054720_security-probe` | [report](results/latest/P01-vulnerable/report.md) |
-| X01 | L1 | Open-loop vs closed-loop load generation under overload | ✅ 3/3 | full / 10 | `20261213-015819_fundamentals` | [report](results/latest/X01/report.md) |
-| X02 | L3 | Cache stampede (thundering herd) on a hot key: none vs single-flight vs stale-while-revalidate | ✅ 3/3 | standard / 5 | `20261213-021155_distributed` | [report](results/latest/X02/report.md) |
+_No runs committed yet — trigger a workflow from the **Actions** tab._
 <!-- RESULTS:END -->
 
 ## Key findings
@@ -236,7 +204,8 @@ More: **[Wiki → Innovative learnings](../../wiki/Innovative-Learnings)**.
 | M/M/1 (unit test) | 101.3 ms vs 100.0 ms analytic |
 | Request conservation (13 experiments × all seeds) | error **0.0000** |
 | Backlog drain time (E24) | simulated 70 s = theory λT/(μ−λ) |
-| Digital twin vs real mock API (local, stdlib generator) | p50 ≤ 11.5 %, p95 ≤ 8.1 %, throughput ≤ 2 % off |
+| Digital twin vs real mock API (GitHub runners; stdlib, k6, Locust) | throughput ≤ 1.7 %, shed rate ≤ 1 pt, median p50 4–6 % off — all three generators |
+| Bit-reproducibility across independent GitHub runs (E01–E12, X01) | **1,109 / 1,111** metric means identical |
 
 The first-run audit also **caught eight issues in our own experiments** (e.g. a variant that was bit-identical to another; a biased trace sampler) — all fixed and turned into regression checks.
 
@@ -247,8 +216,8 @@ The first-run audit also **caught eight issues in our own experiments** (e.g. a 
 | Logical requests | Wall time (GitHub runner) | Events/s | Peak RSS | Mean latency vs theory |
 |---|---|---|---|---|
 | 100,000 | 0.94 s | 214 k | 17.0 MB | +1.5 % |
-| 1,000,000 | **8.8 s** | 228 k | 17.7 MB | −0.2 % |
-| 10,000,000 | **115.7 s** | 173 k | **17.8 MB** | −0.1 % |
+| 1,000,000 | **6.1–8.8 s** (2 runs; runner hardware varies) | 228–330 k | 17.7 MB | −0.2 % |
+| 10,000,000 | **115.7–119.5 s** (2 runs) | 167–173 k | **17.8–18.0 MB** | −0.1 % |
 
 The runner executes this single-thread CPU-bound engine at about the same speed as a 1-vCPU laptop-class sandbox (an early claim that it was "several times faster" was wrong and has been retracted). A full 49-experiment `full`-scale suite costs ≈ 1.9 runner-hours.
 
@@ -259,7 +228,7 @@ python -m apisim list                      # experiments
 python -m apisim run <IDs|L1..L8|all> [--scale quick|standard|full] [--seeds N] [--out DIR]
 python -m apisim bench --requests 10000000 # scale benchmark
 python -m apisim report                    # rebuild results/INDEX.md + README table
-python -m unittest discover -s tests -v    # 27 tests
+python -m unittest discover -s tests -v    # 28 tests
 python tools/audit_results.py results/runs # integrity audit of committed results
 python tools/make_figures.py --src '…/{E}' --out docs/images   # regenerate the figures
 python tools/gen_catalog.py docs/catalog   # regenerate the catalogue
@@ -293,7 +262,7 @@ Hypothesis-driven, multi-seed (95 % CIs), common random numbers across variants,
 
 ## Roadmap
 
-First GitHub runs of workflow 14 and the de-synchronised Locust file · trace-driven workloads · retention tooling · stronger RL controllers · metastability early-warning · dollar-cost Pareto search. Details: **[Wiki → Roadmap](../../wiki/Roadmap-and-Research-Directions)**.
+Locust with `--processes` · E37 at 30 seeds · trace-driven workloads · retention tooling · stronger RL controllers · metastability early-warning · dollar-cost Pareto search. Details: **[Wiki → Roadmap](../../wiki/Roadmap-and-Research-Directions)**.
 
 ## References
 

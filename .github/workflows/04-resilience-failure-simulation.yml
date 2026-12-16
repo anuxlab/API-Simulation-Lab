@@ -1,0 +1,18 @@
+name: "04 · Expert — Resilience & failure simulation: retries, breakers, cascades, recovery (E19–E24)"
+on:
+  workflow_dispatch:
+    inputs:
+      scale: {description: "quick = smoke (2 seeds, short) | standard = 5 seeds | full = 10 seeds, 2x duration", type: choice, options: [quick, standard, full], default: standard}
+      seeds: {description: "Override seeds per variant (blank = scale default)", default: ""}
+      commit: {description: "Commit outputs back to the repo", type: boolean, default: true}
+permissions: {contents: write}
+jobs:
+  go:
+    permissions: {contents: write}
+    uses: ./.github/workflows/_run-sim.yml
+    with:
+      experiments: '["E19","E20","E21","E22","E23","E24"]'
+      tag: resilience
+      scale: ${{ inputs.scale }}
+      seeds: ${{ inputs.seeds }}
+      commit: ${{ inputs.commit }}

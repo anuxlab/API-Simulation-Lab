@@ -269,13 +269,17 @@ def _e34_verify(a):
 @experiment("E34", 6, "Digital-twin validation: calibrated simulator vs a real mock API under real load (k6 / Locust / stdlib generator)",
             "A queueing model with calibrated service time, worker count and queue bound predicts the latency/throughput curve of a real service within engineering tolerance — until the real system's unmodelled effects (GIL, scheduler, network) dominate.",
             "Throughput within ~12% everywhere; p50 within ~35% below 85% utilisation; larger errors near saturation are expected and are themselves a result.",
-            _hybrid_variants, primary=("p50_ms", "meas_p50_ms", "p50_err_pct", "ok_rps_err_pct"), plots=(), kind="hybrid", verify=_e34_verify)
+            _hybrid_variants, primary=("p50_ms", "meas_p50_ms", "p50_err_pct", "ok_rps_err_pct", "achieved_load_pct"), plots=(), kind="hybrid", verify=_e34_verify)
 def e34(v, seed, ctx):
     from ..registry import Result
     if v.get("skip"):
         return Result({"skipped": 1.0})
     c, pt = v["cfg"], v["pt"]
     D = 60
+    # Calibrate to the load the SERVER actually received: sent = ok/(1-err). Load generators can under-deliver (single-process Locust sent 89 % at 600 rps).
+    sent = pt["ok_rps"] / (1 - pt["err_pct"] / 100.0) if pt["err_pct"] < 99.0 else pt["rps"]
+    rps_eff = pt.get("achieved_rps", sent)
+    pt = dict(pt, rps_nominal=pt["rps"], rps=rps_eff)
     w, s = api_world(seed, D, workers=c["workers"], svc={"type": "exp", "mean": c["service_ms"] / 1000}, qcap=c["max_queue"], slo=5.0)
     cl = w.client(s.submit, timeout=pt.get("timeout_s", 5.0))
     if v["arr"] == "clustered":          # phase-locked virtual users (Locust-like): N users, one request/s each, phases within ~0.25 s
@@ -297,6 +301,7 @@ def e34(v, seed, ctx):
     sc["p95_err_pct"] = 100 * (sc["p95_ms"] - pt["p95_ms"]) / pt["p95_ms"]
     sc["ok_rps_err_pct"] = 100 * (sc["ok_rps"] - pt["ok_rps"]) / max(1e-9, pt["ok_rps"])
     sc["util_est"] = pt["rps"] * c["service_ms"] / 1000 / c["workers"]
+    sc["achieved_load_pct"] = 100.0 * pt["rps"] / pt["rps_nominal"]
     sc["rej_err_pts"] = sc["rejected_pct"] - pt["err_pct"]
     return r
 

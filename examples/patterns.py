@@ -1,4 +1,4 @@
-"""Reference implementations of the overload-protection patterns studied in API Chaos Lab.
+"""Reference implementations of the overload-protection patterns studied in API Simulation Lab.
 Stdlib only, thread-safe where it matters, clock/sleep/rng injectable so every pattern is unit-testable.
 Each pattern names the experiment(s) that demonstrate its effect."""
 import random

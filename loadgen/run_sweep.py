@@ -67,6 +67,6 @@ if __name__ == "__main__":
     overhead = max(0.0, pts[0]["mean_ms"] - a.service_ms) if pts else 0.0
     cfg = {"workers": a.workers, "service_ms": a.service_ms, "max_queue": a.max_queue}
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    arr = {"stdlib": "poisson", "k6": "constant", "locust": "clustered"}[a.tool]
+    arr = {"stdlib": "poisson", "k6": "constant", "locust": "poisson"}[a.tool]     # locustfile.py now draws exponential waits per user
     json.dump({"tool": a.tool, "arrivals": arr, "config": cfg, "overhead_ms": overhead, "points": pts}, open(a.out, "w"), indent=2)
     print(f"wrote {a.out} (calibrated overhead {overhead:.1f} ms)")

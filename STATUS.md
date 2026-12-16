@@ -1,23 +1,25 @@
-# Status — Draft 3
+# Status — Draft 4 (project renamed: **API Simulation Lab**)
 
-## Verified on GitHub-hosted runners (from the uploaded artifacts)
+## Verified on GitHub-hosted runners
 | Item | Evidence |
 |---|---|
-| Workflow 12 — all 49 experiments at `full` scale, 10 seeds | 150/153 checks; 3 failures = fault-window dilution (fixed: `win_*` metrics) |
-| Workflow 13 — E21 × 30 seeds | metastable failure in 30/30 seeds for 4 retry policies; budget+breaker 0.5 ± 0.24 s |
-| Workflows 04/05/09 | consistent with workflow 12 |
-| Workflow 08 — probe | vulnerable 7/8, secure 0/8 |
-| Workflow 10 — real load | stdlib & k6 agree; Locust diverges (phase-locked arrivals) → generator de-synchronised |
-| Workflow 11 — scale | jobs marked failed by a `tee` path bug (fixed); data valid: 10 M requests = 115.7 s, 17.8 MB |
-| Runner speed | ≈ same as the dev sandbox for single-thread CPU work (earlier "several times faster" claim retracted) |
+| Workflow 12 — 49 experiments, `full`, 10 seeds | 150/153 checks; 3 misses = fault-window dilution (fixed with `win_*` metrics) |
+| Workflow 13 — E21 × 30 seeds | metastable failure in 30/30 seeds for 4 retry policies; budget + breaker 0.5 ± 0.24 s |
+| Workflow 01 re-run incl. **X03** | X03 4/4 (shed 0 / 0 / 0 / 11.5 / 43.2 / 62.7 %); E01–E06, X01 reproduce Run 1 |
+| Workflow 02 re-run | E10 queue-timeout variant 66.7 / 66.7 / 66.8 % per class |
+| Workflow 14 — **E37** | 6/6; ceilings: shared-state 1 % good at ×32, sharded 78.6 %, shared-nothing 99.9 % |
+| Workflow 10 re-run | de-synchronised Locust: 0 % shed at 300 rps (was 42.5 %); twin validates for all 3 tools (throughput ≤ 1.7 %) |
+| Workflow 11 re-run | `tee` fix verified; 10 M = 119.5 s, 18 MB (1 M varies 6.05–8.79 s by runner) |
+| Workflow 08 (×2 runs) | vulnerable 7/8, secure 0/8 both times |
+| Reproducibility | 1,109 / 1,111 metric means bit-identical across independent runs |
 
-## Verified locally only (first GitHub execution pending)
-* X03 (arrival burstiness), E37 (USL growth/cost), workflow 14, de-synchronised `locustfile.py`, arrival-aware E34, `usl_fit`, `examples/patterns.py` (12 tests).
-* Regression gate: 27 unit tests + full quick smoke = **164 checks, 0 failures**.
+## Fixed in this draft
+* E34 calibrates to the **delivered** load (Locust under-delivers 11 % at 460–600 rps); Locust arrivals labelled Poisson.
+* Trace sampling gets its own RNG: logging can no longer change results (E08 knee back to 504.8125) + regression test.
+* Project renamed to **API Simulation Lab** (workflow 04 file renamed: **delete** the old `04-resilience-chaos.yml` from your repo).
 
-## New in Draft 3
-Wiki: Case-Studies (10 incidents from primary sources), Design-Patterns, Visual-Gallery (24 figures), Scaling-Economics-and-Research-Problems, Validation-Report-Run-2, Results-Full-Scale (auto-generated); Findings pages refreshed with authoritative numbers.
-Code: window metrics, X03, E37, patterns + tests, USL fit, figure & results-page generators, workflow 14, workflow 11 fix.
+## Verified locally only
+* Regression gate: 28 unit/statistical/pattern tests + full quick smoke.
 
 ## Please run next
-Workflows **01** (X03), **14** (E37), **10** (Locust re-test), **11** (verify the fix), then send results.
+Workflow **04** under its new file name, then optionally **12** to refresh everything on the final commit.

@@ -84,6 +84,7 @@ class Metrics:
         self.trace = []
         self.trace_limit = trace_limit
         self._rng = random.Random(seed)
+        self._trng = random.Random(seed * 2654435761 + 12345)     # independent stream: recording traces must never perturb results
 
     def inc(self, name, t, n=1):
         self.c[name][int(t / self.bin)] += n
@@ -111,7 +112,7 @@ class Metrics:
         if len(self.trace) < self.trace_limit:
             self.trace.append(entry)
         else:
-            j = self._rng.randrange(self._tn)
+            j = self._trng.randrange(self._tn)
             if j < self.trace_limit:
                 self.trace[j] = entry
 

@@ -9,7 +9,7 @@ from apisim.registry import REGISTRY, Ctx
 LEVELS = {1: ("Level 1 — Fundamentals", "Request lifecycle, arrival processes, distributions, queueing theory.", "01-fundamentals"),
           2: ("Level 2 — Overload & queue management", "Spikes, goodput collapse, bufferbloat, disciplines, admission control, backpressure.", "02-overload-queues"),
           3: ("Level 3 — Distributed architecture", "Load balancing, fan-out, shared database, caching, stampede, pool sizing.", "03-distributed-architecture"),
-          4: ("Level 4 — Resilience & chaos", "Failures, timeouts, retry storms, circuit breakers, cascades, recovery.", "04-resilience-chaos"),
+          4: ("Level 4 — Resilience & failure simulation", "Failures, timeouts, retry storms, circuit breakers, cascades, recovery.", "04-resilience-failure-simulation"),
           5: ("Level 5 — Research: adaptive control & optimisation", "Adaptive limits, gray failure, EDF, fairness, autoscaling, Pareto search.", "05-research-optimization"),
           6: ("Level 6 — Frontier: intelligent systems", "Forecasting, Q-learning controllers, digital twin, multi-region, self-healing.", "06-intelligent-systems"),
           7: ("Level 7 — Security & abuse scenarios", "Credential stuffing, complexity DoS, slowloris, cache-busting, enumeration, retry herds, fail-open.", "07-security-abuse-simulation"),

@@ -1,4 +1,4 @@
-"""Level 4 — Resilience & chaos: failures, timeouts, retry storms, circuit breakers, cascades, recovery."""
+"""Level 4 — Resilience & failure simulation: failures, timeouts, retry storms, circuit breakers, cascades, recovery."""
 from ..registry import experiment
 from ..kit import World, api_world
 from ..core import Req

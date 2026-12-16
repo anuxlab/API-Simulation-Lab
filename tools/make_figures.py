@@ -210,40 +210,49 @@ def main():
     a = agg("A01"); vs = list(a); bars(ax[5], ["naive", "backoff", "retry-after", "pacer"], [m(a, v, "p99_ms") / 1000 for v in vs], None, [C[1], C[4], C[4], C[2]], "{:.0f} s", 0); ax[5].set_title("A01 politeness costs tail latency (p99)")
     fig.suptitle("Agentic AI & pipelines: pace, budget, quorum, DLQ, backlog-aware scaling", fontweight="bold", y=1.0); fig.tight_layout(); save("F16_agentic", fig)
 
-    # ---- F17 digital twin + generator comparison (real runner data)
+    # ---- F17 digital twin on real runner data (re-run: de-synchronised Locust, twin calibrated to the load actually received)
+    NEW, OLD = f"{ex}/arch3/art/x", f"{ex}/arch2/x"
     fig, ax = plt.subplots(1, 3, figsize=(16, 4.4))
     for k, tool in enumerate(["stdlib", "k6", "locust"]):
-        meas = json.load(open(f"{ex}/arch2/x/meas-{tool}/measurements_{tool}.json"))["points"]
-        tw = json.load(open(f"{ex}/twin2_{tool}/E34/summary.json"))["aggregate"]
+        meas = json.load(open(f"{NEW}/meas-{tool}/measurements_{tool}.json"))["points"]; tw = json.load(open(f"{ex}/twin4_{tool}/E34/summary.json"))["aggregate"]
         rps = [p["rps"] for p in meas]; ax[k].plot(rps, [p["p50_ms"] for p in meas], "o-", color=C[0], label="measured p50"); ax[k].plot(rps, [p["p95_ms"] for p in meas], "o--", color=C[0], alpha=.7, label="measured p95")
         ax[k].plot(rps, [m(tw, f"rps_{r}", "p50_ms") for r in rps], "s-", color=C[1], label="twin p50"); ax[k].plot(rps, [m(tw, f"rps_{r}", "p95_ms") for r in rps], "s--", color=C[1], alpha=.7, label="twin p95")
-        ax[k].set_yscale("log"); ax[k].axvline(400, color="#888", ls=":"); ax[k].set_xlabel("offered rps (capacity 400)"); ax[k].set_title(f"{tool}: real mock API vs digital twin"); ax[k].set_ylabel("latency (ms)")
+        ax[k].set_yscale("log"); ax[k].axvline(400, color="#888", ls=":"); ax[k].set_xlabel("offered rps (capacity 400)"); ax[k].set_ylabel("latency (ms)")
+        tp = max(abs(m(tw, f"rps_{r}", "ok_rps_err_pct")) for r in rps); ax[k].set_title(f"{tool}: throughput error ≤ {tp:.1f} %")
         if k == 0: ax[k].legend(fontsize=8)
-    save("F17_digital_twin", fig)
-    fig, ax = plt.subplots(1, 2, figsize=(12, 4.3)); mk = {"stdlib": "o-", "k6": "s-", "locust": "^-"}
-    for k, tool in enumerate(["stdlib", "k6", "locust"]):
-        meas = json.load(open(f"{ex}/arch2/x/meas-{tool}/measurements_{tool}.json"))["points"]; ax[0].plot([p["rps"] for p in meas], [p["err_pct"] for p in meas], mk[tool], color=C[[0, 2, 1][k]], label=f"{tool} (measured)")
-    x03 = json.load(open(f"{ex}/x03/X03/summary.json"))["aggregate"]; ax[0].axhline(m(x03, "phase_locked_window_0.25s", "rejected_pct"), color=C[1], ls=":", lw=1); ax[0].annotate("simulated phase-locked users @300 rps: %.0f %%" % m(x03, "phase_locked_window_0.25s", "rejected_pct"), (110, m(x03, "phase_locked_window_0.25s", "rejected_pct") + 1.5), fontsize=8, color=C[1])
-    ax[0].set_xlabel("offered rps (server capacity 400)"); ax[0].set_ylabel("% of requests shed (HTTP 503)"); ax[0].set_title("Same server, same mean rate — three load generators"); ax[0].legend(fontsize=8)
-    vs = ["constant_evenly_spaced", "poisson", "phase_locked_window_1.0s", "phase_locked_window_0.5s", "phase_locked_window_0.25s", "phase_locked_window_0.1s"]
-    bars(ax[1], ["evenly\nspaced", "Poisson", "phase-locked\n1.0 s", "0.5 s", "0.25 s", "0.1 s"], [m(x03, v, "rejected_pct") for v in vs], [ci(x03, v, "rejected_pct") for v in vs], [C[2], C[2], C[4], C[4], C[1], C[1]], "{:.0f}%", 0)
-    ax[1].set_ylabel("simulated shed % at 300 rps"); ax[1].set_title("X03: arrival SHAPE decides shedding (mean fixed)"); save("F18_generator_burstiness", fig)
+    fig.suptitle("Digital twin vs real mock API on GitHub runners — all three load generators now agree with the model", fontweight="bold", y=1.02); save("F17_digital_twin", fig)
 
-    # ---- F19 scale bench
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4)); ns = ["100000", "1000000", "10000000"]; bj = [json.load(open(f"{ex}/arch2/x/bench-{n}/bench.json")) for n in ns]
-    ax[0].loglog([b["requests_offered"] for b in bj], [b["wall_s"] for b in bj], "o-", color=C[0]); [ax[0].annotate(f'{b["wall_s"]:.1f} s', (b["requests_offered"], b["wall_s"]), xytext=(6, -12), textcoords="offset points") for b in bj]
-    ax[0].set_xlabel("logical requests"); ax[0].set_ylabel("wall time (s)"); ax[0].set_title("GitHub runner: 10 M requests in 116 s")
-    bars(ax[1], ["100 k", "1 M", "10 M"], [b["peak_rss_mb"] for b in bj], None, C[:3], "{:.1f} MB", 0); ax[1].set_ylabel("peak RSS (MB)"); ax[1].set_title("Memory stays flat (log-histogram, streaming arrivals)"); ax[1].set_ylim(0, 30)
+    # ---- F18 generator burstiness: before/after the Locust fix + achieved load + X03 model
+    fig, ax = plt.subplots(1, 3, figsize=(17, 4.4)); mk = {"stdlib": ("o-", C[0]), "k6": ("s-", C[2])}
+    for tool, (st, col) in mk.items():
+        pts = json.load(open(f"{NEW}/meas-{tool}/measurements_{tool}.json"))["points"]; ax[0].plot([p["rps"] for p in pts], [p["err_pct"] for p in pts], st, color=col, label=tool)
+    old = json.load(open(f"{OLD}/meas-locust/measurements_locust.json"))["points"]; new = json.load(open(f"{NEW}/meas-locust/measurements_locust.json"))["points"]
+    ax[0].plot([p["rps"] for p in old], [p["err_pct"] for p in old], "^--", color=C[1], label="Locust, phase-locked users (before fix)"); ax[0].plot([p["rps"] for p in new], [p["err_pct"] for p in new], "^-", color=C[3], label="Locust, de-synchronised (after fix)")
+    ax[0].set_xlabel("offered rps (server capacity 400)"); ax[0].set_ylabel("% shed (HTTP 503 / errors)"); ax[0].set_title("Same server, same mean load: arrival shape decides"); ax[0].legend(fontsize=7.5)
+    for tool, st, col in [("stdlib", "o-", C[0]), ("k6", "s-", C[2]), ("locust", "^-", C[3])]:
+        pts = json.load(open(f"{NEW}/meas-{tool}/measurements_{tool}.json"))["points"]; ax[1].plot([p["rps"] for p in pts], [100 * p["ok_rps"] / (1 - p["err_pct"] / 100) / p["rps"] for p in pts], st, color=col, label=tool)
+    ax[1].axhline(100, color="#888", ls=":"); ax[1].set_ylim(80, 105); ax[1].set_xlabel("offered rps"); ax[1].set_ylabel("load actually delivered (% of nominal)"); ax[1].set_title("Single-process Locust under-delivers (89 % at 600 rps)"); ax[1].legend(fontsize=8)
+    x03 = json.load(open(f"{NEW}/results-X03/summary.json"))["aggregate"]; vs = ["constant_evenly_spaced", "poisson", "phase_locked_window_1.0s", "phase_locked_window_0.5s", "phase_locked_window_0.25s", "phase_locked_window_0.1s"]
+    bars(ax[2], ["evenly\nspaced", "Poisson", "phase-locked\n1.0 s", "0.5 s", "0.25 s", "0.1 s"], [m(x03, v, "rejected_pct") for v in vs], [ci(x03, v, "rejected_pct") for v in vs], [C[2], C[2], C[4], C[4], C[1], C[1]], "{:.0f}%", 28)
+    ax[2].set_ylabel("shed % at 300 rps (GitHub, 10 seeds)"); ax[2].set_title("X03: shedding vs arrival clustering (mean fixed)"); save("F18_generator_burstiness", fig)
+
+    # ---- F19 scale benchmark (two independent GitHub runs)
+    fig, ax = plt.subplots(1, 2, figsize=(11.5, 4.2)); ns = ["100000", "1000000", "10000000"]
+    for lab, root, st, col in [("run A", OLD, "o-", C[0]), ("run B (after workflow-11 fix)", NEW, "s--", C[1])]:
+        bj = [json.load(open(f"{root}/bench-{n}/bench.json")) for n in ns]; ax[0].loglog([b["requests_offered"] for b in bj], [b["wall_s"] for b in bj], st, color=col, label=lab)
+        [ax[0].annotate(f'{b["wall_s"]:.1f} s', (b["requests_offered"], b["wall_s"]), xytext=(6, -12 if lab == "run A" else 6), textcoords="offset points", fontsize=8, color=col) for b in bj]
+    ax[0].set_xlabel("logical requests"); ax[0].set_ylabel("wall time (s)"); ax[0].set_title("10 M requests in ≈ 2 min; 1 M varies 6–9 s by runner"); ax[0].legend(fontsize=8)
+    bj = [json.load(open(f"{NEW}/bench-{n}/bench.json")) for n in ns]; bars(ax[1], ["100 k", "1 M", "10 M"], [b["peak_rss_mb"] for b in bj], None, C[:3], "{:.1f} MB", 0); ax[1].set_ylabel("peak RSS (MB)"); ax[1].set_title("Memory stays flat (log-histogram, streamed arrivals)"); ax[1].set_ylim(0, 30)
     save("F19_scale_benchmark", fig)
 
-    # ---- F20 E37 scaling
-    a = json.load(open(f"{ex}/e37/E37/summary.json"))["aggregate"]; Gs = [1, 2, 4, 8, 16, 32]; fig, ax = plt.subplots(1, 3, figsize=(15, 4.3))
+    # ---- F20/F21 E37 scaling (GitHub, 10 seeds)
+    a = json.load(open(f"{NEW}/results-E37/summary.json"))["aggregate"]; Gs = [1, 2, 4, 8, 16, 32]; fig, ax = plt.subplots(1, 3, figsize=(15, 4.3))
     for k, (arch, l) in enumerate([("shared_state", "shared state"), ("sharded", "sharded"), ("shared_nothing_cached", "shared-nothing + cache")]):
-        ax[0].plot(Gs, [m(a, f"{arch}_x{G}", "good_pct") for G in Gs], "o-", color=C[[1, 0, 2][k]], label=l); ax[1].plot(Gs, [m(a, f"{arch}_x{G}", "usl_efficiency_pct") for G in Gs], "o-", color=C[[1, 0, 2][k]], label=l)
-        ax[2].plot(Gs, [m(a, f"{arch}_x{G}", "compute_per_M_good_usd") for G in Gs], "o-", color=C[[1, 0, 2][k]], label=l)
+        col = C[[1, 0, 2][k]]; ax[0].plot(Gs, [m(a, f"{arch}_x{G}", "good_pct") for G in Gs], "o-", color=col, label=l); ax[1].plot(Gs, [m(a, f"{arch}_x{G}", "usl_efficiency_pct") for G in Gs], "o-", color=col, label=l)
+        ax[2].plot(Gs, [m(a, f"{arch}_x{G}", "compute_per_M_good_usd") for G in Gs], "o-", color=col, label=l)
     for i in range(2): ax[i].set_xscale("log", base=2); ax[i].set_xlabel("user growth (× baseline 400 rps)")
     ax[2].set_xscale("log", base=2); ax[2].set_yscale("log"); ax[2].set_xlabel("user growth"); ax[0].set_ylabel("good %"); ax[1].set_ylabel("USL efficiency % (capacity delivered ÷ nominal)"); ax[2].set_ylabel("compute $ per million GOOD requests (log)")
-    ax[0].set_title("Every design has a growth ceiling"); ax[1].set_title("Coordination eats nominal capacity"); ax[2].set_title("…and you pay for servers that deliver little"); ax[0].legend(fontsize=8)
+    ax[0].set_title("Every design has a growth ceiling (GitHub, 10 seeds)"); ax[1].set_title("Coordination eats nominal capacity"); ax[2].set_title("…and you pay ~100× for servers that deliver little"); ax[0].legend(fontsize=8)
     save("F20_scaling_usl", fig)
     fig, ax = plt.subplots(figsize=(9.5, 4.2)); sh = "sharded_x4"
     comp = [m(a, sh, "compute_per_M_good_usd")] * 3; egr = [m(a, sh, "cost_per_M_good_usd_2KB") - comp[0], m(a, sh, "cost_per_M_good_usd") - comp[0], m(a, sh, "cost_per_M_good_usd_200KB") - comp[0]]

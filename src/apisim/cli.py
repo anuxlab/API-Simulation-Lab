@@ -31,7 +31,7 @@ def expand(tokens, reg):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="apisim", description="API Chaos Lab simulator")
+    ap = argparse.ArgumentParser(prog="apisim", description="API Simulation Lab simulator")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list")
     r = sub.add_parser("run")

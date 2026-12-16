@@ -243,11 +243,11 @@ Run it: GitHub **Actions → `03-distributed-architecture.yml` → Run workflow*
 **Primary metrics:** `db_peak_rps`, `p99_ms`, `good_pct`
 
 
-## Level 4 — Resilience & chaos
+## Level 4 — Resilience & failure simulation
 
 Failures, timeouts, retry storms, circuit breakers, cascades, recovery.
 
-Run it: GitHub **Actions → `04-resilience-chaos.yml` → Run workflow**, or locally `PYTHONPATH=src python -m apisim run L4 --scale quick`.
+Run it: GitHub **Actions → `04-resilience-failure-simulation.yml` → Run workflow**, or locally `PYTHONPATH=src python -m apisim run L4 --scale quick`.
 
 ## E19 — Random server failures: success rate with and without client retries
 
@@ -427,7 +427,7 @@ Run it: GitHub **Actions → `06-intelligent-systems.yml` → Run workflow**, or
 
 **Expected outcome.** Throughput within ~12% everywhere; p50 within ~35% below 85% utilisation; larger errors near saturation are expected and are themselves a result.
 
-**Primary metrics:** `p50_ms`, `meas_p50_ms`, `p50_err_pct`, `ok_rps_err_pct`
+**Primary metrics:** `p50_ms`, `meas_p50_ms`, `p50_err_pct`, `ok_rps_err_pct`, `achieved_load_pct`
 
 ## E35 — Multi-region failover: regional outage, spill-over cascades and headroom
 

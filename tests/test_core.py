@@ -117,5 +117,16 @@ class TestUSL(unittest.TestCase):
         self.assertAlmostEqual(k, 0.0008, delta=0.0003); self.assertAlmostEqual(nstar / 34.8, 1.0, delta=0.2)
 
 
+
+class TestLoggingIndependence(unittest.TestCase):
+    def test_results_do_not_depend_on_trace_limit(self):
+        def run(trace):
+            w, s = api_world(7, 80, workers=5, svc={"type": "exp", "mean": 0.02}, qcap=30, trace=trace)
+            w.open(constant(400), w.client(s.submit, timeout=0.5)); w.run()
+            r = w.result(); return {k: r.scalars[k] for k in ("ok_rps", "p99_ms", "rejected_pct", "timeout_pct")}, r.series["p99_ms"]
+        a, sa = run(0); b, sb = run(500)
+        self.assertEqual(a, b); self.assertEqual(sa, sb)       # bit-identical regardless of trace sampling
+
+
 if __name__ == "__main__":
     unittest.main()
